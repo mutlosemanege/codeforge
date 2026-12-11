@@ -7,9 +7,12 @@
   "scripts": {
     "predev": "node scripts/build-sandbox-react.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-sandbox-react.mjs",
+    "prebuild": "node scripts/build-sandbox-react.mjs && node scripts/generate-app-icons.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "start": "node scripts/serve-local.mjs --daemon --open-app",
+    "serve": "node scripts/serve-local.mjs",
+    "stop": "node scripts/serve-local.mjs --stop",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "CodeForge – Lernpfad, Karteikarten & Code-Tests",
+  "short_name": "CodeForge",
+  "description": "Lokale Code-Lern-App mit strukturierten Lernpfaden, 250 Spaced-Repetition-Karteikarten, Live-Code-Tests und 5-Sprachen-Playground.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0d14",
+  "theme_color": "#2563eb",
+  "categories": ["education", "developer tools", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
