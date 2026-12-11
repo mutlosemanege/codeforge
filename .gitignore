@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Production build & caches
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS & editor files (Windows & macOS)
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

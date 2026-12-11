@@ -1,0 +1,139 @@
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    /*
+     * Ink-Graphit-Rampe: ruhige, fast neutrale Flächen mit einem Hauch Nachtblau.
+     * Verteilung: ~70 % Neutralflächen, ~20 % Hairlines, ~10 % Kobalt-Akzent.
+     */
+    --bg-deep: light-dark(#eef1f5, #07080d);
+    --bg-canvas: light-dark(#f5f7fa, #0b0d14);
+    --bg-surface: light-dark(#ffffff, #11141c);
+    --bg-surface-elevated: light-dark(#fafbfc, #151924);
+    --bg-surface-muted: light-dark(#eceff4, #1a1e28);
+    --bg-surface-hover: light-dark(#e4e8ef, #222735);
+    --bg-code: light-dark(#eceff4, #0b0e14);
+
+    /* Drei Textrollen (WCAG AA >= 4.5:1 auf Canvas und Surface) */
+    --text-primary: light-dark(#111827, #eef0f5);
+    --text-secondary: light-dark(#4b5565, #a3a9b8);
+    --text-muted: light-dark(#5f687a, #8a92a6);
+
+    /* Hairlines: Primärtext bei 8 %; kräftigere Kante für Eingabefelder (>= 3:1) */
+    --border-subtle: light-dark(rgb(17 24 39 / 0.08), rgb(238 240 245 / 0.08));
+    --border-medium: light-dark(rgb(17 24 39 / 0.14), rgb(238 240 245 / 0.14));
+    --border-strong: light-dark(#8a93a4, #5d6578);
+
+    /* Kobalt-Akzent (Marke #2563eb) */
+    --brand-cobalt: #2563eb;
+    --accent: light-dark(#2563eb, oklch(0.74 0.13 262));
+    --accent-hover: light-dark(#1d4ed8, oklch(0.8 0.11 262));
+    --accent-soft: light-dark(oklch(0.95 0.025 262), oklch(0.27 0.05 262));
+    --on-accent: light-dark(#ffffff, #0b0d14);
+
+    /* Semantik: gedämpft, nur mit Bedeutung */
+    --success: light-dark(oklch(0.48 0.13 152), oklch(0.76 0.13 155));
+    --success-soft: light-dark(oklch(0.95 0.035 152), oklch(0.26 0.045 155));
+    --on-success: light-dark(#ffffff, #0b0d14);
+
+    --warning: light-dark(oklch(0.5 0.12 65), oklch(0.8 0.12 75));
+    --warning-soft: light-dark(oklch(0.96 0.035 80), oklch(0.27 0.045 70));
+
+    --danger: light-dark(oklch(0.52 0.19 27), oklch(0.72 0.16 25));
+    --danger-soft: light-dark(oklch(0.96 0.03 25), oklch(0.27 0.055 25));
+    --on-danger: light-dark(#ffffff, #0b0d14);
+
+    /* Ruhige Erklär-Streifen auf der Kartenrückseite */
+    --read-aloud-bg: light-dark(#f2f5fa, #151924);
+    --read-aloud-border: light-dark(oklch(0.62 0.1 230), oklch(0.68 0.1 225));
+
+    --why-bg: light-dark(#f7f6f2, #171820);
+    --why-border: light-dark(oklch(0.66 0.11 75), oklch(0.74 0.1 78));
+
+    --focus-ring: light-dark(#2563eb, oklch(0.8 0.12 262));
+
+    /* Heatmap: eine Serie, Kobalt-Stufen auf neutralem Grund */
+    --heat-0: light-dark(#e8ebf1, #1a1e28);
+    --heat-1: light-dark(oklch(0.88 0.05 262), oklch(0.34 0.07 262));
+    --heat-2: light-dark(oklch(0.75 0.11 262), oklch(0.46 0.11 262));
+    --heat-3: light-dark(oklch(0.61 0.17 262), oklch(0.6 0.14 262));
+    --heat-4: light-dark(oklch(0.49 0.2 262), oklch(0.76 0.12 262));
+
+    /* Sprach-Akzente (kontrastgeprüft, nur als Punkt bzw. Fortschrittsfarbe) */
+    --lang-javascript: light-dark(oklch(0.52 0.14 85), oklch(0.8 0.15 88));
+    --lang-html: light-dark(oklch(0.52 0.18 42), oklch(0.74 0.17 45));
+    --lang-css: light-dark(oklch(0.48 0.18 255), oklch(0.72 0.16 255));
+    --lang-react: light-dark(oklch(0.46 0.14 210), oklch(0.76 0.14 205));
+    --lang-typescript: light-dark(oklch(0.46 0.18 272), oklch(0.73 0.16 272));
+
+    /* IDE: immer dunkel (VS-Code-Kontrast), auch im Hellmodus */
+    --ide-bg: #0b0e14;
+    --ide-header: #11151d;
+    --ide-gutter: #0d1118;
+    --ide-line: rgb(238 240 245 / 0.08);
+    --ide-text: #d6dbe5;
+    --ide-muted: #8a93a6;
+    --ide-selection: rgb(37 99 235 / 0.35);
+
+    /* Typografie – Teams-Schriften */
+    --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+    --font-mono: 'Cascadia Code', 'Cascadia Mono', 'Consolas', ui-monospace, SFMono-Regular, monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 0.9375rem;
+    --text-lg: 1.125rem;
+    --text-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+    --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    --text-figure: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-strong: 600;
+
+    /* Abstände (4px-Raster) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    /* Radien: Keycap 6 · Control 10 · Karte 14 · Panel 18 */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --radius-full: 9999px;
+
+    /* Tiefe: hell weiche neutrale Schatten, dunkel nur Flächenstufen */
+    --shadow-color: light-dark(rgb(16 24 40 / 0.05), rgb(0 0 0 / 0));
+    --shadow-float-color: light-dark(rgb(16 24 40 / 0.08), rgb(0 0 0 / 0.4));
+    --shadow-sm: 0 1px 2px var(--shadow-color);
+    --shadow-md: 0 8px 24px var(--shadow-color);
+    --shadow-lg: 0 16px 40px var(--shadow-float-color);
+
+    /* Layout */
+    --sidebar-width: 15.5rem;
+    --header-height: 3.5rem;
+    --mobile-nav-height: 4rem;
+    --touch-target: 44px;
+
+    /* Bewegung: eine Kurve, wenige Dauern */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 160ms;
+    --duration-enter: 320ms;
+    --transition-fast: var(--duration-fast) var(--ease-out);
+  }
+}
