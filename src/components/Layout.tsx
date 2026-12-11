@@ -8,8 +8,10 @@ import {
   Library,
   Monitor,
   Moon,
+  Route,
   Sun,
   Target,
+  Terminal,
 } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import type { StatusModalMode } from './StatusModalDialog';
@@ -25,6 +27,8 @@ interface LayoutProps {
   colorScheme: ColorSchemePreference;
   onChangeColorScheme: (scheme: ColorSchemePreference) => void;
   liveMessage: string;
+  /** Anzahl fälliger SM-2-Wiederholungen im Lernpfad (optionales Badge). */
+  duePathReviewCount?: number;
   /** Aktuell geöffnetes Status-Dialogfenster (Streak oder Heute), falls vorhanden. */
   activeStatusModal?: StatusModalMode | null;
   /** Öffnet das Status-Dialogfenster („Fenster im Fenster“) für Streak oder Heute. */
@@ -39,15 +43,20 @@ interface NavItem {
   label: string;
   shortLabel: string;
   icon: typeof LayoutDashboard;
+  mobileVisible?: boolean;
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', shortLabel: 'Start', icon: LayoutDashboard },
-  { id: 'study', label: 'Lernen', shortLabel: 'Lernen', icon: Brain },
-  { id: 'tests', label: 'Code-Tests', shortLabel: 'Tests', icon: Code2 },
-  { id: 'library', label: 'Bibliothek', shortLabel: 'Karten', icon: Library },
-  { id: 'history', label: 'Historie', shortLabel: 'Historie', icon: History },
+  { id: 'dashboard', label: 'Dashboard', shortLabel: 'Start', icon: LayoutDashboard, mobileVisible: true },
+  { id: 'path', label: 'Lernpfad', shortLabel: 'Pfad', icon: Route, mobileVisible: true },
+  { id: 'study', label: 'Karteikarten', shortLabel: 'Karten', icon: Brain, mobileVisible: true },
+  { id: 'tests', label: 'Code-Tests', shortLabel: 'Tests', icon: Code2, mobileVisible: true },
+  { id: 'playground', label: 'Playground', shortLabel: 'Code', icon: Terminal, mobileVisible: false },
+  { id: 'library', label: 'Bibliothek', shortLabel: 'Bib', icon: Library, mobileVisible: true },
+  { id: 'history', label: 'Historie', shortLabel: 'Historie', icon: History, mobileVisible: false },
 ];
+
+const MOBILE_NAV_ITEMS: readonly NavItem[] = NAV_ITEMS.filter((item) => item.mobileVisible);
 
 const THEME_OPTIONS: readonly {
   id: ColorSchemePreference;
@@ -67,12 +76,14 @@ export function Layout({
   colorScheme,
   onChangeColorScheme,
   liveMessage,
+  duePathReviewCount = 0,
   activeStatusModal = null,
   onOpenStatusModal,
   hideMobileNav = false,
   children,
 }: LayoutProps) {
-  const todayUnits = streakStats.todayReviewed + streakStats.todayTests;
+  const todayUnits =
+    streakStats.todayReviewed + streakStats.todayTests + (streakStats.todayPathTasks ?? 0);
 
   return (
     <div className={`app-shell${hideMobileNav ? ' mobile-focus-active' : ''}`}>
@@ -85,7 +96,7 @@ export function Layout({
           <BrandMark size={32} />
           <div>
             <div className="brand-title">CodeForge</div>
-            <div className="brand-subtitle">Karteikarten &amp; Code-Tests</div>
+            <div className="brand-subtitle">Lernpfad, Karten &amp; Code-Tests</div>
           </div>
         </div>
 
@@ -104,6 +115,20 @@ export function Layout({
                   >
                     <Icon size={18} aria-hidden="true" />
                     <span>{item.label}</span>
+                    {item.id === 'path' && duePathReviewCount > 0 && (
+                      <span
+                        className="badge"
+                        style={{
+                          marginLeft: 'auto',
+                          fontSize: '0.6875rem',
+                          padding: '0 0.45rem',
+                          minHeight: '1.25rem',
+                        }}
+                        title={`${duePathReviewCount} schwache Themen fällig`}
+                      >
+                        {duePathReviewCount}
+                      </span>
+                    )}
                   </button>
                 </li>
               );
@@ -188,7 +213,7 @@ export function Layout({
         aria-label="Mobile Navigation"
         aria-hidden={hideMobileNav ? true : undefined}
       >
-        {NAV_ITEMS.map((item) => {
+        {MOBILE_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeView === item.id;
           return (

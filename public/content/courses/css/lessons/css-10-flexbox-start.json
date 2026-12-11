@@ -1,0 +1,119 @@
+{
+  "id": "css-10-flexbox-start",
+  "unitId": "css-u3",
+  "courseId": "css",
+  "order": 1,
+  "title": "Flexbox starten mit display: flex",
+  "subtitle": "Elemente mühelos nebeneinander anordnen",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:flexbox", "css:display-flex"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-10-sec-1",
+      "heading": "Aus gestapelten Blöcken wird eine Reihe",
+      "bodyMarkdown": "Normalerweise stehen HTML-Blöcke wie `<div>` oder `<nav>`-Elemente untereinander. Sobald du ihrem **Eltern-Container** `display: flex;` gibst, legen sich alle direkten Kinder automatisch **nebeneinander** in eine Zeile.",
+      "codeExample": {
+        "language": "css",
+        "code": ".toolbar {\n  display: flex;\n}",
+        "caption": "Alle direkten Kinder von .toolbar stehen nun in einer Reihe."
+      }
+    },
+    {
+      "id": "css-10-sec-2",
+      "heading": "Immer an den Container denken",
+      "bodyMarkdown": "Ein häufiger Anfangsstolperstein: `display: flex;` gehört **nicht** auf die einzelnen Buttons oder Karten, sondern auf den **umschließenden Container** (das Elternelement).",
+      "callout": {
+        "tone": "note",
+        "text": "Mit `display: flex;` wird der Container zum *Flex-Container* und seine direkten Kinder zu *Flex-Items*."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-10-task-1",
+      "type": "multiple-choice",
+      "title": "Wo gehört display: flex hin?",
+      "prompt": "Du hast `<div class=\"leiste\"><button>A</button><button>B</button></div>`. Auf welches Element schreibst du `display: flex;`?",
+      "conceptTag": "css:flexbox",
+      "options": [
+        {
+          "id": "opt-parent",
+          "label": "Auf den Eltern-Container .leiste",
+          "feedback": "Ganz genau! Flexbox wird immer am umschließenden Eltern-Container aktiviert, damit er seine Kinder anordnen kann."
+        },
+        {
+          "id": "opt-children",
+          "label": "Auf jedes einzelne <button>-Element",
+          "feedback": "Nicht ganz: Wenn nur die Buttons `display: flex` hätten, stünden sie trotzdem untereinander – der Eltern-Container `.leiste` muss die Richtung vorgeben."
+        },
+        {
+          "id": "opt-body",
+          "label": "Immer nur auf body",
+          "feedback": "Du kannst jeden Container zum Flex-Container machen – genau da, wo du nebeneinanderliegende Elemente brauchst (hier `.leiste`)."
+        }
+      ],
+      "correctOptionIds": ["opt-parent"],
+      "allowMultiple": false,
+      "hints": [
+        "Wer verwaltet die Anordnung der Kinder? Das umschließende Element!"
+      ],
+      "explanation": "Flexbox funktioniert immer nach dem Eltern-Kind-Prinzip: Der Eltern-Container erhält `display: flex;`."
+    },
+    {
+      "id": "css-10-task-2",
+      "type": "parsons",
+      "title": "Flex-Navigation anlegen",
+      "prompt": "Bringe die Bausteine in die richtige Reihenfolge, um eine waagerechte `.nav`-Leiste mit Links zu bauen.",
+      "conceptTag": "css:display-flex",
+      "language": "css",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": ".nav {", "indentLevel": 0 },
+        { "id": "b2", "code": "  display: flex;", "indentLevel": 1 },
+        { "id": "b3", "code": "  background-color: #ececee;", "indentLevel": 1 },
+        { "id": "b4", "code": "}", "indentLevel": 0 },
+        { "id": "b-dist", "code": "  flex: display;", "indentLevel": 1, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4"],
+      "hints": [
+        "Die CSS-Eigenschaft heißt `display`, der Wert lautet `flex`."
+      ],
+      "explanation": "Mit `display: flex;` werden die Navigationspunkte automatisch nebeneinander aufgereiht."
+    },
+    {
+      "id": "css-10-task-3",
+      "type": "code-write",
+      "title": "Werkzeugleiste in eine Reihe bringen",
+      "prompt": "Verwandle `.toolbar` in `styles.css` in einen Flex-Container (`display: flex;`), damit die drei Buttons nebeneinander erscheinen.",
+      "conceptTag": "css:display-flex",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"toolbar\">\n  <button class=\"tool\">Start</button>\n  <button class=\"tool\">Kurse</button>\n  <button class=\"tool\">Profil</button>\n</div>",
+        "styles.css": ".toolbar {\n  background-color: #ececee;\n  padding: 12px;\n}\n\n.tool {\n  padding: 8px 16px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"toolbar\">\n  <button class=\"tool\">Start</button>\n  <button class=\"tool\">Kurse</button>\n  <button class=\"tool\">Profil</button>\n</div>",
+        "styles.css": ".toolbar {\n  display: flex;\n  background-color: #ececee;\n  padding: 12px;\n}\n\n.tool {\n  padding: 8px 16px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-toolbar-flex",
+          "description": ".toolbar hat display: flex",
+          "kind": "css-computed-style",
+          "selector": ".toolbar",
+          "property": "display",
+          "expected": "flex",
+          "failureHint": "Ergänze `display: flex;` innerhalb von `.toolbar`."
+        }
+      ],
+      "hints": [
+        "Schreibe `display: flex;` in die Regel `.toolbar { ... }`."
+      ],
+      "explanation": "Ein einziger Befehl (`display: flex;`) ordnet die gesamte Werkzeugleiste sauber in einer Zeile an."
+    }
+  ],
+  "summary": "`display: flex;` auf dem Eltern-Container legt dessen direkte Kind-Elemente sofort nebeneinander."
+}

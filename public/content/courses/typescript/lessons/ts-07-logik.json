@@ -1,0 +1,138 @@
+{
+  "id": "ts-07-logik",
+  "unitId": "ts-u2",
+  "courseId": "typescript",
+  "order": 3,
+  "title": "Logische Operatoren: &&, || und !",
+  "subtitle": "Mehrere Bedingungen kombinieren oder umkehren",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:logical-operators"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-07-sec-1",
+      "heading": "UND (&&), ODER (||) und NICHT (!)",
+      "bodyMarkdown": "Oft hängt eine Entscheidung nicht nur von einer einzigen Sache ab. Mit drei kurzen Operatoren verknüpfst du Booleans:\n\n- **`&&` (UND)**: Nur `true`, wenn **beide** Seiten `true` sind.\n- **`||` (ODER)**: Schon `true`, wenn **mindestens eine** Seite `true` ist.\n- **`!` (NICHT)**: Dreht `true` in `false` um (und umgekehrt).",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const hatTicket: boolean = true;\nconst istGesperrt: boolean = false;\n\nif (hatTicket && !istGesperrt) {\n  console.log(\"Einlass gewährt\");\n}",
+        "caption": "Beide Bedingungen stimmen: Ticket vorhanden UND nicht gesperrt."
+      }
+    },
+    {
+      "id": "ts-07-sec-2",
+      "heading": "Häufige Verwechslung bei && und ||",
+      "bodyMarkdown": "Stell dir eine Haustür vor: Brauchst du *Schlüssel UND PIN*, nimm `&&`. Reicht *Schlüssel ODER Fingerabdruck*, nimm `||`.",
+      "callout": {
+        "tone": "warning",
+        "text": "Schreibe bei `||` oder `&&` immer zwei komplette Bedingungen: `tag === \"Sa\" || tag === \"So\"` – nicht `tag === \"Sa\" || \"So\"`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-07-task-1",
+      "type": "multiple-choice",
+      "title": "Wann darf jemand kostenlos ins Museum?",
+      "prompt": "Die Regel lautet: `const gratis: boolean = alter < 12 || istMitglied;` Wann wird `gratis` zu `true`?",
+      "conceptTag": "ts:logical-operators",
+      "options": [
+        {
+          "id": "opt-either",
+          "label": "Wenn die Person unter 12 ist ODER Mitglied ist (oder beides)",
+          "feedback": "Richtig! Beim logischen ODER (`||`) reicht es, wenn mindestens eine der beiden Bedingungen erfüllt ist."
+        },
+        {
+          "id": "opt-both",
+          "label": "Nur wenn die Person unter 12 UND gleichzeitig Mitglied ist",
+          "feedback": "Das wäre `&&` (UND). Hier steht aber `||` (ODER)."
+        },
+        {
+          "id": "opt-neither",
+          "label": "Nur wenn keine der beiden Aussagen stimmt",
+          "feedback": "Wenn beide falsch sind, ergibt `false || false` insgesamt `false`."
+        }
+      ],
+      "correctOptionIds": ["opt-either"],
+      "allowMultiple": false,
+      "hints": [
+        "`||` steht für „oder“."
+      ],
+      "explanation": "`||` liefert `true`, sobald links, rechts oder auf beiden Seiten `true` steht."
+    },
+    {
+      "id": "ts-07-task-2",
+      "type": "fill-blank",
+      "title": "UND, ODER und NICHT einsetzen",
+      "prompt": "Ergänze die fehlenden logischen Operatoren (`&&`, `||`, `!`).",
+      "conceptTag": "ts:logical-operators",
+      "language": "typescript",
+      "codeTemplate": "const eingeloggt: boolean = true;\nconst wartung: boolean = false;\nconst darfSpeichern: boolean = eingeloggt {{andOp}} {{notOp}}wartung;\nconst istWochenende: boolean = tag === \"Sa\" {{orOp}} tag === \"So\";",
+      "blanks": [
+        {
+          "id": "andOp",
+          "acceptedAnswers": ["&&"],
+          "placeholder": "&& / ||",
+          "caseSensitive": true
+        },
+        {
+          "id": "notOp",
+          "acceptedAnswers": ["!"],
+          "placeholder": "!",
+          "caseSensitive": true
+        },
+        {
+          "id": "orOp",
+          "acceptedAnswers": ["||"],
+          "placeholder": "&& / ||",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Speichern darf man nur, wenn man eingeloggt UND NICHT im Wartungsmodus ist.",
+        "Wochenende ist Samstag ODER Sonntag."
+      ],
+      "explanation": "Mit `&&`, `!` und `||` formulierst du Alltagsregeln direkt als präzisen Code."
+    },
+    {
+      "id": "ts-07-task-3",
+      "type": "debug",
+      "title": "Sicherheitslücke beim Türschloss beheben",
+      "prompt": "Obwohl `hatSchluessel` auf `false` steht, gibt der Code fälschlich `\"Tür offen\"` aus! Finde den falschen Operator und korrigiere die Bedingung so, dass BEIDE Voraussetzungen stimmen müssen.",
+      "conceptTag": "ts:logical-operators",
+      "language": "typescript",
+      "bugDescription": "Die Bedingung verwendet `||` statt `&&`, sodass die Tür schon allein wegen des richtigen Codes aufgeht.",
+      "starterFiles": {
+        "main.ts": "const hatSchluessel: boolean = false;\nconst codeKorrekt: boolean = true;\n\nif (hatSchluessel || codeKorrekt) {\n  console.log(\"Tür offen\");\n} else {\n  console.log(\"Zutritt verweigert\");\n}\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const hatSchluessel: boolean = false;\nconst codeKorrekt: boolean = true;\n\nif (hatSchluessel && codeKorrekt) {\n  console.log(\"Tür offen\");\n} else {\n  console.log(\"Zutritt verweigert\");\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts07-and",
+          "description": "Verknüpft beide Bedingungen mit &&",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "hatSchluessel\\s*&&\\s*codeKorrekt",
+          "failureHint": "Ersetze `||` durch `&&`, damit Schlüssel UND Code erforderlich sind."
+        },
+        {
+          "id": "a-ts07-out",
+          "description": "Gibt \"Zutritt verweigert\" aus, solange der Schlüssel fehlt",
+          "kind": "stdout-equals",
+          "expected": "Zutritt verweigert",
+          "trim": true,
+          "failureHint": "Ohne Schlüssel muss `Zutritt verweigert` ausgegeben werden."
+        }
+      ],
+      "hints": [
+        "Schau dir die `if`-Zeile an: `||` bedeutet ODER, verlangt wird aber UND."
+      ],
+      "explanation": "Mit `&&` verlangt das Schloss sowohl den Schlüssel als auch den korrekten Code – Sicherheitslücke geschlossen!"
+    }
+  ],
+  "summary": "`&&` verlangt beide Bedingungen, `||` mindestens eine, und `!` kehrt einen Wahrheitswert um."
+}

@@ -1,0 +1,166 @@
+{
+  "id": "html-09",
+  "unitId": "html-u2",
+  "courseId": "html",
+  "order": 4,
+  "title": "Sprungmarken und Navigation mit nav",
+  "subtitle": "Innerhalb einer Seite springen und das Hauptmenü auszeichnen",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:navigation",
+    "html:anchors"
+  ],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "html-09-s1",
+      "heading": "Das <nav>-Element und #id-Sprünge",
+      "bodyMarkdown": "Links können nicht nur zu anderen Dateien führen, sondern auch direkt zu einem Abschnitt **auf derselben Seite** springen.\n\nDafür bekommt der Zielbereich ein eindeutiges `id`-Attribut (z. B. `id=\"kontakt\"`), und der Link verweist mit einem Raute-Zeichen darauf: `href=\"#kontakt\"`.\n\nWichtige Navigationsleisten fasst du im `<nav>`-Element zusammen – meist mit einer Liste `<ul>` oder direkt mit Links darin.",
+      "codeExample": {
+        "language": "html",
+        "code": "<nav>\n  <a href=\"#ueber-mich\">Über mich</a>\n  <a href=\"#kontakt\">Kontakt</a>\n</nav>\n\n<h2 id=\"ueber-mich\">Über mich</h2>\n<p>Hallo! Schön, dass du hier bist.</p>",
+        "caption": "href=\"#ueber-mich\" springt genau zum Element mit id=\"ueber-mich\"."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "Jede `id` darf auf einer Seite nur **einmal** vorkommen und sollte keine Leerzeichen oder Umlaute enthalten (nutze lieber `ueber-mich`)."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-09-t1",
+      "type": "parsons",
+      "title": "Sprung-Navigation aufbauen",
+      "prompt": "Setze eine kleine Navigationsleiste und das passende Ziel in die richtige Reihenfolge. Ein Baustein hat das falsche Attribut und gehört nicht dazu.",
+      "conceptTag": "html:navigation",
+      "hints": [
+        "Oben steht das `<nav>`-Element mit dem Link `href=\"#kontakt\"`.",
+        "Das Ziel bekommt `id=\"kontakt\"` – nicht `class=\"kontakt\"`."
+      ],
+      "explanation": "Super kombiniert! `<nav>` bündelt die Links, und `id=\"kontakt\"` bildet das exakte Sprungziel für `#kontakt`.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "<h2 id=\"kontakt\">Kontakt</h2>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b2",
+          "code": "</nav>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b3",
+          "code": "<h2 class=\"kontakt\">Kontakt</h2>",
+          "indentLevel": 0,
+          "isDistractor": true
+        },
+        {
+          "id": "b4",
+          "code": "<nav>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b5",
+          "code": "  <a href=\"#kontakt\">Zum Kontakt</a>",
+          "indentLevel": 1
+        }
+      ],
+      "solutionOrder": [
+        "b4",
+        "b5",
+        "b2",
+        "b1"
+      ]
+    },
+    {
+      "id": "html-09-t2",
+      "type": "multiple-choice",
+      "title": "Sprungziel richtig benennen",
+      "prompt": "Dein Link lautet `<a href=\"#projekte\">Projekte</a>`. Welches Attribut muss die Ziel-Überschrift haben, damit der Sprung funktioniert?",
+      "conceptTag": "html:anchors",
+      "hints": [
+        "In `href` steht das `#`-Zeichen – am Ziel-Element selbst wird das `#` aber weggelassen.",
+        "Sprungmarken brauchen immer ein eindeutiges `id`-Attribut."
+      ],
+      "explanation": "Im Link steht `#projekte`, am Ziel-Element steht `id=\"projekte\"` ohne das `#`-Zeichen.",
+      "xpReward": 10,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "<h2 id=\"#projekte\">Projekte</h2>",
+          "feedback": "Fast! Das `#`-Zeichen gehört nur in `href=\"#projekte\"`, nicht in den Wert von `id`."
+        },
+        {
+          "id": "opt-b",
+          "label": "<h2 id=\"projekte\">Projekte</h2>",
+          "feedback": "Volltreffer! `href=\"#projekte\"` findet genau das Element mit `id=\"projekte\"`."
+        },
+        {
+          "id": "opt-c",
+          "label": "<h2 name=\"projekte\">Projekte</h2>",
+          "feedback": "`name` ist veraltet – moderne Sprungmarken nutzen das `id`-Attribut."
+        },
+        {
+          "id": "opt-d",
+          "label": "<h2 href=\"projekte\">Projekte</h2>",
+          "feedback": "Überschriften haben kein `href`-Attribut; nur Links zeigen mit `href` auf ein Ziel."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-b"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-09-t3",
+      "type": "code-extend",
+      "title": "Navigation um zweiten Sprunglink erweitern",
+      "prompt": "Ergänze in `index.html` innerhalb von `<nav>` einen zweiten Link `<a href=\"#hobbys\">Hobbys</a>` und gib der zweiten `<h2>`-Überschrift das passende Attribut `id=\"hobbys\"`.",
+      "conceptTag": "html:navigation",
+      "hints": [
+        "Füge in `<nav>` unter dem ersten Link `<a href=\"#hobbys\">Hobbys</a>` hinzu.",
+        "Ergänze bei `<h2>Meine Hobbys</h2>` das Attribut `id=\"hobbys\"` im öffnenden Tag."
+      ],
+      "explanation": "Perfekt! Jetzt sind beide Bereiche sauber über das `<nav>`-Menü direkt anspringbar.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<nav>\n  <a href=\"#intro\">Start</a>\n</nav>\n\n<h2 id=\"intro\">Start</h2>\n<p>Willkommen auf meiner Seite.</p>\n\n<h2>Meine Hobbys</h2>\n<p>Radfahren, Zeichnen und Programmieren.</p>\n",
+        "styles.css": "nav {\n  display: flex;\n  gap: 16px;\n  margin-bottom: 20px;\n}\nnav a {\n  color: #0a84ff;\n  text-decoration: none;\n  font-weight: 600;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<nav>\n  <a href=\"#intro\">Start</a>\n  <a href=\"#hobbys\">Hobbys</a>\n</nav>\n\n<h2 id=\"intro\">Start</h2>\n<p>Willkommen auf meiner Seite.</p>\n\n<h2 id=\"hobbys\">Meine Hobbys</h2>\n<p>Radfahren, Zeichnen und Programmieren.</p>\n",
+        "styles.css": "nav {\n  display: flex;\n  gap: 16px;\n  margin-bottom: 20px;\n}\nnav a {\n  color: #0a84ff;\n  text-decoration: none;\n  font-weight: 600;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "nav a[href='#hobbys']",
+          "minCount": 1,
+          "description": "In <nav> existiert ein Link zu #hobbys",
+          "failureHint": "Füge `<a href=\"#hobbys\">Hobbys</a>` innerhalb von `<nav>...</nav>` hinzu."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-attribute",
+          "selector": "h2:nth-of-type(2)",
+          "attribute": "id",
+          "expected": "hobbys",
+          "description": "Die zweite <h2> hat id=\"hobbys\"",
+          "failureHint": "Gib der Überschrift `Meine Hobbys` das Attribut `id=\"hobbys\"`."
+        }
+      ]
+    }
+  ],
+  "summary": "Mit `<nav>` zeichnest du Navigationsbereiche aus. Ein Link mit `href=\"#ziel\"` springt direkt zum Element mit `id=\"ziel\"`."
+}

@@ -1,0 +1,139 @@
+{
+  "id": "css-09-box-sizing",
+  "unitId": "css-u2",
+  "courseId": "css",
+  "order": 4,
+  "title": "Breite, max-width und das Box-Modell",
+  "subtitle": "Warum box-sizing: border-box das Rechnen mit Breiten einfach macht",
+  "estimatedMinutes": 5,
+  "conceptTags": ["css:box-sizing", "css:max-width"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "css-09-sec-1",
+      "heading": "width vs. max-width",
+      "bodyMarkdown": "Mit `width: 600px;` zwingst du eine Box auf exakt 600 Pixel – auf einem schmalen Handy ragt sie dann über den Rand hinaus.\n\nViel flexibler ist `max-width: 600px;`: Auf großen Bildschirmen bleibt die Box höchstens 600px breit, auf kleinen Geräten schrumpft sie automatisch mit.",
+      "codeExample": {
+        "language": "css",
+        "code": ".panel {\n  width: 100%;\n  max-width: 600px;\n  box-sizing: border-box;\n  padding: 24px;\n}",
+        "caption": "Flexibel bis maximal 600px – inklusive Innenabstand."
+      }
+    },
+    {
+      "id": "css-09-sec-2",
+      "heading": "Das Box-Modell und box-sizing: border-box",
+      "bodyMarkdown": "Standardmäßig rechnet CSS `padding` und `border` *zusätzlich* zur angegebenen `width` hinzu (`content-box`). Eine `300px`-Box mit `20px` Padding auf jeder Seite wird dann plötzlich `340px` breit!\n\nMit `box-sizing: border-box;` zählen `padding` und `border` **in** die angegebene Breite hinein – die Box bleibt genau so breit, wie du es festgelegt hast.",
+      "callout": {
+        "tone": "tip",
+        "text": "Viele Profis setzen `* { box-sizing: border-box; }` ganz oben ins Stylesheet, damit Breiten immer verlässlich bleiben."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-09-task-1",
+      "type": "predict-output",
+      "title": "Gesamtbreite berechnen",
+      "prompt": "Wie breit wird `.karte` insgesamt auf dem Bildschirm dargestellt?",
+      "conceptTag": "css:box-sizing",
+      "language": "css",
+      "code": ".karte {\n  width: 300px;\n  padding: 20px;\n  border: 5px solid #1d1d1f;\n  box-sizing: border-box;\n}",
+      "options": [
+        "Genau 300px (Padding und Rahmen liegen innerhalb)",
+        "350px (300 + 2×20 + 2×5)",
+        "250px (Padding wird abgezogen)"
+      ],
+      "expectedOutput": "Genau 300px (Padding und Rahmen liegen innerhalb)",
+      "hints": [
+        "Schau auf die letzte Zeile: `box-sizing: border-box;`!"
+      ],
+      "explanation": "Dank `box-sizing: border-box;` bleibt die Gesamtbreite exakt `300px`, weil Innenabstand und Rahmen nach innen abgezogen werden."
+    },
+    {
+      "id": "css-09-task-2",
+      "type": "multiple-choice",
+      "title": "Flexible Maximalbreite",
+      "prompt": "Warum empfiehlt sich für Text-Container meist `max-width: 600px;` statt einem festen `width: 600px;`?",
+      "conceptTag": "css:max-width",
+      "options": [
+        {
+          "id": "opt-flex",
+          "label": "Weil der Container auf schmalen Smartphones automatisch kleiner werden kann und keinen Quer-Scrollbar erzeugt",
+          "feedback": "Genau richtig! `max-width` setzt nur eine Obergrenze und passt sich nach unten flexibel an."
+        },
+        {
+          "id": "opt-center",
+          "label": "Weil `max-width` automatisch den Text zentriert",
+          "feedback": "Nicht ganz: Für Zentrierung brauchst du `margin: 0 auto;` oder Flexbox, nicht `max-width`."
+        },
+        {
+          "id": "opt-faster",
+          "label": "Weil `width` in CSS veraltet ist",
+          "feedback": "`width` ist weiterhin wichtig (z. B. `width: 100%`), aber bei starren Pixeln auf großen Containern ist `max-width` deutlich angenehmer."
+        }
+      ],
+      "correctOptionIds": ["opt-flex"],
+      "allowMultiple": false,
+      "hints": [
+        "Überlege, was auf einem `375px` breiten Smartphone passiert, wenn eine Box starr `600px` breit ist."
+      ],
+      "explanation": "`max-width: 600px;` verhindert zu lange Textzeilen auf dem Desktop und schützt gleichzeitig vor Überlauf auf Mobilgeräten."
+    },
+    {
+      "id": "css-09-task-3",
+      "type": "code-extend",
+      "title": "Box-Modell sauber absichern",
+      "prompt": "Ergänze `.box` in `styles.css` um `max-width: 600px;` und `box-sizing: border-box;`.",
+      "conceptTag": "css:box-sizing",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"box\">\n  <h2>Sauberes Box-Modell</h2>\n  <p>Mit max-width und border-box passt diese Karte auf jeden Bildschirm.</p>\n</div>",
+        "styles.css": ".box {\n  width: 100%;\n  padding: 24px;\n  border: 2px solid #0a84ff;\n  background-color: #ffffff;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"box\">\n  <h2>Sauberes Box-Modell</h2>\n  <p>Mit max-width und border-box passt diese Karte auf jeden Bildschirm.</p>\n</div>",
+        "styles.css": ".box {\n  width: 100%;\n  max-width: 600px;\n  box-sizing: border-box;\n  padding: 24px;\n  border: 2px solid #0a84ff;\n  background-color: #ffffff;\n}"
+      },
+      "focusRegion": {
+        "file": "styles.css",
+        "startLine": 1,
+        "endLine": 7
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-box-maxwidth",
+          "description": ".box hat max-width: 600px",
+          "kind": "css-computed-style",
+          "selector": ".box",
+          "property": "max-width",
+          "expected": "600px",
+          "failureHint": "Ergänze `max-width: 600px;` in `.box`."
+        },
+        {
+          "id": "a-box-sizing-style",
+          "description": ".box hat box-sizing: border-box",
+          "kind": "css-computed-style",
+          "selector": ".box",
+          "property": "box-sizing",
+          "expected": "border-box",
+          "failureHint": "Setze `box-sizing: border-box;`."
+        },
+        {
+          "id": "a-box-sizing-code",
+          "description": "box-sizing: border-box steht ausdrücklich in styles.css",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "box-sizing\\s*:\\s*border-box\\s*;",
+          "failureHint": "Schreibe `box-sizing: border-box;` direkt in die Regel `.box`."
+        }
+      ],
+      "hints": [
+        "Füge beide Eigenschaften einfach in den `.box { ... }`-Block ein."
+      ],
+      "explanation": "Jetzt bleibt die Box bei `width: 100%` innerhalb der Bildschirmbreite und übersteigt nie `600px`."
+    }
+  ],
+  "summary": "Nutze `max-width` für anpassungsfähige Container und `box-sizing: border-box;`, damit Padding und Rahmen die Gesamtbreite nicht aufblähen."
+}

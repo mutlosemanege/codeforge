@@ -1,0 +1,148 @@
+{
+  "id": "html-01",
+  "unitId": "html-u1",
+  "courseId": "html",
+  "order": 1,
+  "title": "Tags und Elemente",
+  "subtitle": "Wie HTML dem Browser zeigt, was ein Text bedeutet",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:tags"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-01-s1",
+      "heading": "Was sind HTML-Tags?",
+      "bodyMarkdown": "Mit **HTML** gibst du einer Webseite ihre Struktur. Dafür legst du kleine Etiketten um deine Inhalte – diese Etiketten heißen **Tags** und stehen immer in spitzen Klammern, zum Beispiel `<p>`.\n\nEin vollständiges **HTML-Element** besteht meist aus drei Teilen:\n- einem **öffnenden Tag**: `<p>`\n- dem eigentlichen **Inhalt**: `Hallo Welt!`\n- einem **schließenden Tag** mit Schrägstrich: `</p>`",
+      "codeExample": {
+        "language": "html",
+        "code": "<h1>Hallo CodePfad!</h1>\n<p>Das ist mein erstes HTML-Element.</p>",
+        "caption": "Jedes Element hat einen Start-Tag und einen End-Tag mit /."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Denke an Tags wie an Buchstützen: Links steht `<tag>` und rechts schließt `</tag>` den Inhalt sauber ein."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-01-t1",
+      "type": "multiple-choice",
+      "title": "Aufbau eines HTML-Elements",
+      "prompt": "Welcher der folgenden Bausteine ist ein **vollständiges** HTML-Element mit sauberem schließendem Tag?",
+      "conceptTag": "html:tags",
+      "hints": [
+        "Ein schließender Tag beginnt immer mit einem Schrägstrich nach der öffnenden Klammer.",
+        "Vergleiche `<p>` am Anfang und `</p>` am Ende – beide Buchstaben müssen zusammenpassen."
+      ],
+      "explanation": "Ein vollständiges Element beginnt mit `<p>` und endet mit `</p>`. Der Schrägstrich `/` markiert das Ende des Elements.",
+      "xpReward": 5,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "<p>Willkommen bei HTML<p>",
+          "feedback": "Fast richtig! Am Ende fehlt jedoch der Schrägstrich `/` im schließenden Tag (`</p>`), sonst denkt der Browser, es beginnt ein neuer Absatz."
+        },
+        {
+          "id": "opt-b",
+          "label": "<p>Willkommen bei HTML</p>",
+          "feedback": "Genau richtig! `<p>` öffnet das Element, der Text steht dazwischen und `</p>` schließt es wieder."
+        },
+        {
+          "id": "opt-c",
+          "label": "</p>Willkommen bei HTML<p>",
+          "feedback": "Hier sind Start und Ende vertauscht. Das öffnende Tag ohne Schrägstrich gehört immer an den Anfang."
+        },
+        {
+          "id": "opt-d",
+          "label": "(p)Willkommen bei HTML(/p)",
+          "feedback": "HTML verwendet spitze Klammern (`<` und `>`), keine runden Klammern."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-b"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-01-t2",
+      "type": "fill-blank",
+      "title": "Element vervollständigen",
+      "prompt": "Ergänze die Lücken so, dass ein vollständiges `<h1>`-Element mit dem Text `Meine erste Seite` entsteht.",
+      "conceptTag": "html:tags",
+      "hints": [
+        "Im ersten Feld fehlt nur der Tag-Name `h1`.",
+        "Im zweiten Feld brauchst du den schließenden Tag inklusive `/`."
+      ],
+      "explanation": "Zwischen `<h1>` und `</h1>` erkennt der Browser den Text als Hauptüberschrift.",
+      "xpReward": 10,
+      "language": "html",
+      "codeTemplate": "<{{openTag}}>Meine erste Seite{{closeTag}}",
+      "blanks": [
+        {
+          "id": "openTag",
+          "acceptedAnswers": [
+            "h1"
+          ],
+          "placeholder": "Tag-Name",
+          "caseSensitive": false
+        },
+        {
+          "id": "closeTag",
+          "acceptedAnswers": [
+            "</h1>"
+          ],
+          "placeholder": "End-Tag",
+          "caseSensitive": false
+        }
+      ]
+    },
+    {
+      "id": "html-01-t3",
+      "type": "code-write",
+      "title": "Dein erstes HTML-Element schreiben",
+      "prompt": "Schreibe in `index.html` ein `<p>`-Element mit dem Text `Hallo HTML!`.",
+      "conceptTag": "html:tags",
+      "hints": [
+        "Beginne mit `<p>` und beende die Zeile mit `</p>`.",
+        "Achte genau auf die Schreibweise: `Hallo HTML!`."
+      ],
+      "explanation": "Prima! Du hast dein erstes HTML-Element geschrieben und siehst direkt in der Vorschau, wie der Browser es darstellt.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<!-- Schreibe darunter dein erstes <p>-Element -->\n",
+        "styles.css": "body {\n  font-family: sans-serif;\n  color: #1c1c1e;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<!-- Schreibe darunter dein erstes <p>-Element -->\n<p>Hallo HTML!</p>\n",
+        "styles.css": "body {\n  font-family: sans-serif;\n  color: #1c1c1e;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "p",
+          "minCount": 1,
+          "description": "Ein <p>-Element ist vorhanden",
+          "failureHint": "Füge ein öffnendes `<p>` und ein schließendes `</p>` in index.html ein."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-text-contains",
+          "selector": "p",
+          "expected": "Hallo HTML!",
+          "description": "Der Absatz enthält den Text „Hallo HTML!“",
+          "failureHint": "Schreibe zwischen `<p>` und `</p>` genau `Hallo HTML!`."
+        }
+      ]
+    }
+  ],
+  "summary": "HTML-Elemente bestehen meist aus `<tag>Inhalt</tag>`. Der Schrägstrich im zweiten Tag zeigt dem Browser, wo das Element endet."
+}

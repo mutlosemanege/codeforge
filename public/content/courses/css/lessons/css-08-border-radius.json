@@ -1,0 +1,167 @@
+{
+  "id": "css-08-border-radius",
+  "unitId": "css-u2",
+  "courseId": "css",
+  "order": 3,
+  "title": "Rahmen und abgerundete Ecken",
+  "subtitle": "Karten und Buttons mit border und border-radius verfeinern",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:border", "css:border-radius"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-08-sec-1",
+      "heading": "Ein Rahmen in drei Angaben",
+      "bodyMarkdown": "Mit `border` zeichnest du eine Linie um ein Element. Die Kurzform braucht immer **drei Werte**:\n1. **Dicke**: z. B. `2px` oder `1px`\n2. **Stil**: meist `solid` (durchgezogen) oder `dashed` (gestrichelt)\n3. **Farbe**: z. B. `#0a84ff`",
+      "codeExample": {
+        "language": "css",
+        "code": ".box {\n  border: 2px solid #0a84ff;\n  border-radius: 12px;\n}",
+        "caption": "2px durchgezogener blauer Rahmen mit weichen 12px-Ecken."
+      }
+    },
+    {
+      "id": "css-08-sec-2",
+      "heading": "Weiche Ecken mit border-radius",
+      "bodyMarkdown": "Mit `border-radius` rundest du die Ecken ab – das funktioniert übrigens auch dann, wenn eine Box nur eine `background-color` und gar keinen sichtbaren Rahmen hat.",
+      "callout": {
+        "tone": "warning",
+        "text": "Ohne den Stil (z. B. `solid`) zeichnet der Browser keinen Rahmen – auch wenn Dicke und Farbe angegeben sind!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-08-task-1",
+      "type": "fill-blank",
+      "title": "Rahmen und Ecken ergänzen",
+      "prompt": "Vervollständige die Regel so, dass `.info` einen `2px` breiten, durchgezogenen blauen Rahmen und `12px` abgerundete Ecken bekommt.",
+      "conceptTag": "css:border",
+      "language": "css",
+      "codeTemplate": ".info {\n  border: 2px {{style}} #0a84ff;\n  {{radius}}: 12px;\n}",
+      "blanks": [
+        {
+          "id": "style",
+          "acceptedAnswers": ["solid"],
+          "placeholder": "Linienart",
+          "caseSensitive": false
+        },
+        {
+          "id": "radius",
+          "acceptedAnswers": ["border-radius"],
+          "placeholder": "Eigenschaft",
+          "caseSensitive": false
+        }
+      ],
+      "hints": [
+        "Eine durchgezogene Linie heißt auf Englisch `solid`.",
+        "Die Eigenschaft für runde Ecken beginnt mit `border-`."
+      ],
+      "explanation": "`solid` aktiviert die durchgezogene Rahmenlinie, und `border-radius` rundet alle vier Ecken um `12px` ab."
+    },
+    {
+      "id": "css-08-task-2",
+      "type": "debug",
+      "title": "Unsichtbaren Rahmen reparieren",
+      "prompt": "Warum ist um `.alert` kein Rahmen zu sehen? Finde den fehlenden Bestandteil in `border` und ergänze außerdem `border-radius: 10px;`.",
+      "conceptTag": "css:border",
+      "language": "css",
+      "bugDescription": "Die `border`-Angabe enthält Dicke und Farbe, aber keinen Stil (`solid`).",
+      "starterFiles": {
+        "index.html": "<div class=\"alert\">Hinweis: Deine Änderungen wurden lokal gespeichert.</div>",
+        "styles.css": ".alert {\n  padding: 16px;\n  border: 2px #0a84ff;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"alert\">Hinweis: Deine Änderungen wurden lokal gespeichert.</div>",
+        "styles.css": ".alert {\n  padding: 16px;\n  border: 2px solid #0a84ff;\n  border-radius: 10px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-alert-width",
+          "description": ".alert hat einen 2px breiten Rahmen",
+          "kind": "css-computed-style",
+          "selector": ".alert",
+          "property": "border-width",
+          "expected": "2px",
+          "failureHint": "Achte darauf, dass `border: 2px solid #0a84ff;` drei Werte hat."
+        },
+        {
+          "id": "a-alert-style",
+          "description": ".alert hat einen durchgezogenen Rahmen (solid)",
+          "kind": "css-computed-style",
+          "selector": ".alert",
+          "property": "border-style",
+          "expected": "solid",
+          "failureHint": "Füge `solid` zwischen `2px` und `#0a84ff` ein."
+        },
+        {
+          "id": "a-alert-radius",
+          "description": ".alert hat border-radius: 10px",
+          "kind": "css-computed-style",
+          "selector": ".alert",
+          "property": "border-radius",
+          "expected": "10px",
+          "failureHint": "Ergänze `border-radius: 10px;`."
+        }
+      ],
+      "hints": [
+        "Bei `border: 2px #0a84ff;` fehlt die Linienart in der Mitte.",
+        "Schreibe `border: 2px solid #0a84ff;` und darunter `border-radius: 10px;`."
+      ],
+      "explanation": "Erst mit `solid` weiß der Browser, wie der Rahmen gezeichnet werden soll."
+    },
+    {
+      "id": "css-08-task-3",
+      "type": "code-write",
+      "title": "Abgerundete Profil-Badge gestalten",
+      "prompt": "Gib `.pill` einen `1px` breiten durchgezogenen Rahmen in `#0a84ff`, eine Hintergrundfarbe `#ffffff`, `padding: 8px 16px;` und `border-radius: 16px;`.",
+      "conceptTag": "css:border-radius",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<span class=\"pill\">CSS Grundlagen</span>",
+        "styles.css": ".pill {\n  display: inline-block;\n  color: #0a84ff;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<span class=\"pill\">CSS Grundlagen</span>",
+        "styles.css": ".pill {\n  display: inline-block;\n  color: #0a84ff;\n  background-color: #ffffff;\n  border: 1px solid #0a84ff;\n  padding: 8px 16px;\n  border-radius: 16px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-pill-border-width",
+          "description": ".pill hat einen 1px Rahmen",
+          "kind": "css-computed-style",
+          "selector": ".pill",
+          "property": "border-width",
+          "expected": "1px",
+          "failureHint": "Setze `border: 1px solid #0a84ff;`."
+        },
+        {
+          "id": "a-pill-border-color",
+          "description": ".pill Rahmenfarbe ist #0a84ff",
+          "kind": "css-computed-style",
+          "selector": ".pill",
+          "property": "border-color",
+          "expected": "#0a84ff",
+          "failureHint": "Nutze `#0a84ff` als Rahmenfarbe."
+        },
+        {
+          "id": "a-pill-radius",
+          "description": ".pill hat border-radius: 16px",
+          "kind": "css-computed-style",
+          "selector": ".pill",
+          "property": "border-radius",
+          "expected": "16px",
+          "failureHint": "Ergänze `border-radius: 16px;`."
+        }
+      ],
+      "hints": [
+        "Kombiniere `border: 1px solid #0a84ff;` mit `border-radius: 16px;`."
+      ],
+      "explanation": "Rahmen + Innenabstand + `border-radius` ergeben im Handumdrehen ein modernes Tag-Abzeichen."
+    }
+  ],
+  "summary": "`border: Breite Stil Farbe;` zeichnet Rahmen (z. B. `2px solid #0a84ff`), `border-radius` rundet Ecken weich ab."
+}

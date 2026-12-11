@@ -1,0 +1,150 @@
+{
+  "id": "css-17-variablen",
+  "unitId": "css-u4",
+  "courseId": "css",
+  "order": 3,
+  "title": "Wiederverwendbare CSS-Variablen",
+  "subtitle": "Farben zentral in :root speichern und mit var(--name) abrufen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["css:variables", "css:custom-properties"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "css-17-sec-1",
+      "heading": "Ein Ort für deine Markenfarben",
+      "bodyMarkdown": "Stell dir vor, deine Akzentfarbe `#0a84ff` steht an zwanzig Stellen im Stylesheet – und plötzlich möchtest du sie ändern. Mit **CSS-Variablen** (*Custom Properties*) speicherst du Werte einmal zentral unter `:root`.\n\nJeder Variablenname beginnt mit zwei Bindestrichen `--`, zum Beispiel `--primary: #0a84ff;`.",
+      "codeExample": {
+        "language": "css",
+        "code": ":root {\n  --primary: #0a84ff;\n  --surface: #1c1c1e;\n}\n\n.btn {\n  background-color: var(--primary);\n}",
+        "caption": "Über var(--primary) greifst du überall auf dieselbe Farbe zu."
+      }
+    },
+    {
+      "id": "css-17-sec-2",
+      "heading": "Werte mit var(...) einsetzen",
+      "bodyMarkdown": "Immer wenn du eine gespeicherte Variable verwenden willst, schreibst du `var(--variablenname)`. Änderst du später die eine Zeile in `:root`, aktualisiert sich sofort deine gesamte Webseite.",
+      "callout": {
+        "tone": "note",
+        "text": "CSS-Variablen eignen sich nicht nur für Farben, sondern auch für Abstände (`--space-md: 16px;`) oder Radien (`--radius: 12px;`)."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-17-task-1",
+      "type": "multiple-choice",
+      "title": "Vorteil von CSS-Variablen",
+      "prompt": "Warum legen moderne Web-Apps ihre Farbpalette im `:root`-Block als `--variablen` ab?",
+      "conceptTag": "css:variables",
+      "options": [
+        {
+          "id": "opt-central",
+          "label": "Weil man eine Farbe an einer einzigen Stelle ändern kann und sie überall automatisch aktuell bleibt",
+          "feedback": "Genau richtig! Eine zentrale Wahrheit in `:root` spart Suchen und Ersetzen und hält Designs konsistent."
+        },
+        {
+          "id": "opt-speed",
+          "label": "Weil Hex-Codes sonst im Browser nicht mehr funktionieren",
+          "feedback": "Hex-Codes funktionieren natürlich weiterhin – CSS-Variablen machen dein Stylesheet nur viel wartbarer."
+        },
+        {
+          "id": "opt-html",
+          "label": "Weil HTML-Tags ohne `:root` keine Farben annehmen",
+          "feedback": "HTML lässt sich auch direkt stylen, aber `:root` ist der beste zentrale Platz für globale Variablen."
+        }
+      ],
+      "correctOptionIds": ["opt-central"],
+      "allowMultiple": false,
+      "hints": [
+        "Denke an den Fall, dass du deine Hauptfarbe auf 30 Elementen gleichzeitig wechseln möchtest."
+      ],
+      "explanation": "Mit CSS-Variablen pflegst du dein Design-System an einem einzigen Ort – das macht auch Dark-Mode-Themes kinderleicht."
+    },
+    {
+      "id": "css-17-task-2",
+      "type": "fill-blank",
+      "title": "Variable definieren und abrufen",
+      "prompt": "Ergänze die Definition von `--accent` in `:root` und den Aufruf über `var(...)` in `.badge`.",
+      "conceptTag": "css:custom-properties",
+      "language": "css",
+      "codeTemplate": ":root {\n  {{defName}}: #0a84ff;\n}\n\n.badge {\n  background-color: {{callVar}};\n}",
+      "blanks": [
+        {
+          "id": "defName",
+          "acceptedAnswers": ["--accent"],
+          "placeholder": "--name",
+          "caseSensitive": true
+        },
+        {
+          "id": "callVar",
+          "acceptedAnswers": ["var(--accent)"],
+          "placeholder": "var(...)",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Eigene Variablen beginnen immer mit zwei Minuszeichen: `--accent`.",
+        "Zum Abrufen wickelst du den Namen in `var(--accent)` ein."
+      ],
+      "explanation": "`--accent` speichert den Wert in `:root`, und `var(--accent)` liest ihn in `.badge` wieder aus."
+    },
+    {
+      "id": "css-17-task-3",
+      "type": "code-write",
+      "title": "Design-Tokens mit :root umsetzen",
+      "prompt": "Definiere in `:root` die Variablen `--primary: #0a84ff;` und `--surface: #1c1c1e;`. Nutze `var(--surface)` als `background-color` für `.card` und `var(--primary)` als `background-color` für `.btn`.",
+      "conceptTag": "css:variables",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"card\">\n  <h2>Variable Palette</h2>\n  <p>Alles nutzt zentrale Farb-Tokens.</p>\n  <button class=\"btn\">Los geht's</button>\n</div>",
+        "styles.css": ":root {\n  \n}\n\n.card {\n  color: #f5f5f7;\n  padding: 24px;\n  border-radius: 12px;\n}\n\n.btn {\n  color: #ffffff;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 8px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"card\">\n  <h2>Variable Palette</h2>\n  <p>Alles nutzt zentrale Farb-Tokens.</p>\n  <button class=\"btn\">Los geht's</button>\n</div>",
+        "styles.css": ":root {\n  --primary: #0a84ff;\n  --surface: #1c1c1e;\n}\n\n.card {\n  background-color: var(--surface);\n  color: #f5f5f7;\n  padding: 24px;\n  border-radius: 12px;\n}\n\n.btn {\n  background-color: var(--primary);\n  color: #ffffff;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 8px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-root-primary",
+          "description": ":root definiert --primary: #0a84ff",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "--primary\\s*:\\s*#0a84ff\\s*;",
+          "failureHint": "Schreibe `--primary: #0a84ff;` in `:root`."
+        },
+        {
+          "id": "a-root-surface",
+          "description": ":root definiert --surface: #1c1c1e",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "--surface\\s*:\\s*#1c1c1e\\s*;",
+          "failureHint": "Schreibe `--surface: #1c1c1e;` in `:root`."
+        },
+        {
+          "id": "a-var-surface",
+          "description": ".card nutzt var(--surface)",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "var\\(\\s*--surface\\s*\\)",
+          "failureHint": "Setze `background-color: var(--surface);` in `.card`."
+        },
+        {
+          "id": "a-var-primary",
+          "description": ".btn nutzt var(--primary)",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "var\\(\\s*--primary\\s*\\)",
+          "failureHint": "Setze `background-color: var(--primary);` in `.btn`."
+        }
+      ],
+      "hints": [
+        "Definiere beide Variablen zuerst oben in `:root { ... }`.",
+        "Trage danach `background-color: var(--surface);` in `.card` und `background-color: var(--primary);` in `.btn` ein."
+      ],
+      "explanation": "Perfekt! Damit hast du genau dieselbe Technik angewendet, die auch professionelle Design-Systeme nutzen."
+    }
+  ],
+  "summary": "In `:root` definierst du Variablen mit `--name: wert;` und verwendest sie überall per `var(--name)`."
+}

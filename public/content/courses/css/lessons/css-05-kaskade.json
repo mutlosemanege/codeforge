@@ -1,0 +1,119 @@
+{
+  "id": "css-05-kaskade",
+  "unitId": "css-u1",
+  "courseId": "css",
+  "order": 5,
+  "title": "Kaskade und Spezifität",
+  "subtitle": "Welche CSS-Regel gewinnt, wenn mehrere passen?",
+  "estimatedMinutes": 5,
+  "conceptTags": ["css:cascade", "css:specificity"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "css-05-sec-1",
+      "heading": "Das letzte Wort – die Kaskade",
+      "bodyMarkdown": "CSS steht für *Cascading Style Sheets*: Regeln fließen von oben nach unten. Treffen **zwei gleich starke** Regeln auf dasselbe Element, gewinnt die Regel, die **weiter unten** in der Datei steht.",
+      "codeExample": {
+        "language": "css",
+        "code": "p { color: #515154; }\np { color: #0a84ff; } /* Gewinnt! */",
+        "caption": "Beide Selektoren sind gleich stark – die spätere Regel überschreibt die frühere."
+      }
+    },
+    {
+      "id": "css-05-sec-2",
+      "heading": "Wer ist genauer? – die Spezifität",
+      "bodyMarkdown": "Sind Selektoren unterschiedlich genau, gewinnt immer der **spezifischere** Selektor – egal, ob er weiter oben oder weiter unten steht:\n1. **Element-Selektor** (`p`): am schwächsten\n2. **Klassen-Selektor** (`.hinweis`): stärker als Elemente\n3. **ID-Selektor** (`#alarm`): stärker als Klassen",
+      "callout": {
+        "tone": "note",
+        "text": "Deshalb gewinnt `.hinweis` sogar dann gegen `p`, wenn `p` weiter unten in der Datei steht!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-05-task-1",
+      "type": "predict-output",
+      "title": "Welche Farbe gewinnt?",
+      "prompt": "Das HTML lautet `<p class=\"wichtig\">Achtung!</p>`. Welche Textfarbe bekommt der Absatz?",
+      "conceptTag": "css:specificity",
+      "language": "css",
+      "code": ".wichtig {\n  color: #d70015;\n}\n\np {\n  color: #1d1d1f;\n}",
+      "options": [
+        "Rot (#d70015), weil eine Klasse spezifischer ist als ein Element",
+        "Dunkelgrau (#1d1d1f), weil p weiter unten steht",
+        "Beide Farben mischen sich zu Dunkelrot"
+      ],
+      "expectedOutput": "Rot (#d70015), weil eine Klasse spezifischer ist als ein Element",
+      "hints": [
+        "Vergleiche die Genauigkeit beider Selektoren: `.wichtig` (Klasse) gegen `p` (Element)."
+      ],
+      "explanation": "Eine Klasse ist spezifischer als ein allgemeines HTML-Element. Deshalb setzt sich `.wichtig` durch, obwohl `p` darunter steht."
+    },
+    {
+      "id": "css-05-task-2",
+      "type": "multiple-choice",
+      "title": "Stärkster Selektor",
+      "prompt": "Ein Element hat sowohl `<button id=\"kauf\" class=\"btn\">Jetzt starten</button>`. Welche Regel setzt sich bei der Hintergrundfarbe durch?",
+      "conceptTag": "css:specificity",
+      "options": [
+        {
+          "id": "opt-id",
+          "label": "#kauf { background-color: #1e8e3e; }",
+          "feedback": "Volltreffer! Ein ID-Selektor (`#kauf`) ist spezifischer als Klassen- und Element-Selektoren."
+        },
+        {
+          "id": "opt-class",
+          "label": ".btn { background-color: #0a84ff; }",
+          "feedback": "Fast – `.btn` schlägt zwar `button`, unterliegt aber einer ID wie `#kauf`."
+        },
+        {
+          "id": "opt-tag",
+          "label": "button { background-color: #6e6e73; }",
+          "feedback": "Nicht ganz: Ein einzelner Tag-Selektor (`button`) hat die niedrigste Spezifität."
+        }
+      ],
+      "correctOptionIds": ["opt-id"],
+      "allowMultiple": false,
+      "hints": [
+        "Merke dir die Reihenfolge: Element < Klasse < ID."
+      ],
+      "explanation": "Die Rangfolge lautet `button` (Element) < `.btn` (Klasse) < `#kauf` (ID)."
+    },
+    {
+      "id": "css-05-task-3",
+      "type": "debug",
+      "title": "Überschriebene Warnfarbe retten",
+      "prompt": "Der Absatz `<p class=\"warnung\">` sollte rot (`#d70015`) erscheinen, wird aber durch die zweite `.warnung`-Regel versehentlich grau überschrieben. Korrigiere die Reihenfolge oder entferne die falsche Überschreibung, sodass `.warnung` die Textfarbe `#d70015` behält!",
+      "conceptTag": "css:cascade",
+      "language": "css",
+      "bugDescription": "Die Warnung erscheint grau (`#515154`) statt rot (`#d70015`).",
+      "starterFiles": {
+        "index.html": "<p>Normaler Hinweistext.</p>\n<p class=\"warnung\">Bitte überprüfe deine Eingabe.</p>",
+        "styles.css": "p {\n  color: #515154;\n}\n\n.warnung {\n  color: #d70015;\n}\n\n.warnung {\n  color: #515154;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<p>Normaler Hinweistext.</p>\n<p class=\"warnung\">Bitte überprüfe deine Eingabe.</p>",
+        "styles.css": "p {\n  color: #515154;\n}\n\n.warnung {\n  color: #d70015;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-warn-red",
+          "description": ".warnung hat die Textfarbe #d70015",
+          "kind": "css-computed-style",
+          "selector": ".warnung",
+          "property": "color",
+          "expected": "#d70015",
+          "failureHint": "Sorge dafür, dass `.warnung` am Ende `color: #d70015;` erhält und nicht wieder überschrieben wird."
+        }
+      ],
+      "hints": [
+        "Schau dir die letzte Regel in `styles.css` an – sie überschreibt `.warnung` direkt wieder.",
+        "Entferne die doppelte Regel unten oder ändere ihren Farbwert."
+      ],
+      "explanation": "Bei gleicher Spezifität gewinnt immer die letzte Regel in der Datei. Wenn du versehentliche Doppelungen vermeidest, bleibt deine Kaskade sauber."
+    }
+  ],
+  "summary": "Bei gleich starken Regeln gewinnt die spätere Regel (Kaskade). Bei unterschiedlich genauen Selektoren gewinnt die höhere Spezifität: Element < Klasse < ID."
+}

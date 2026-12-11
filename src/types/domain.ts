@@ -288,6 +288,7 @@ export interface DailyActivity {
   cardsAgain: number;
   testsAttempted: number;
   testsPassed: number;
+  pathTasksSolved?: number;
   studyMinutes: number;
   user_id: string;
   created_at: string;

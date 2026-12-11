@@ -1143,7 +1143,7 @@ describe('CodeForge – Echte Kompilierung & Ausführung aller Musterlösungen',
     }
   }, 20000);
 
-  it('bestätigt, dass src/ und mini-projekt/ im Parent-Ordner unverändert existieren', async () => {
+  it('bestätigt, dass der gemergte Lernpfad-Katalog unter public/content/ existiert', async () => {
     const fsModName = 'node:fs';
     const pathModName = 'node:path';
     const urlModName = 'node:url';
@@ -1161,14 +1161,13 @@ describe('CodeForge – Echte Kompilierung & Ausführung aller Musterlösungen',
     };
 
     const testDir = path.dirname(url.fileURLToPath(import.meta.url));
-    const parentRoot = path.resolve(testDir, '..', '..', '..');
-    const legacySrc = path.join(parentRoot, 'src');
-    const legacyMiniProjekt = path.join(parentRoot, 'mini-projekt');
+    const appRoot = path.resolve(testDir, '..', '..');
+    const learningPathJson = path.join(appRoot, 'public', 'content', 'learning-path.json');
+    const coursesDir = path.join(appRoot, 'public', 'content', 'courses');
 
-    expect(fs.existsSync(legacySrc)).toBe(true);
-    expect(fs.statSync(legacySrc).isDirectory()).toBe(true);
-    expect(fs.existsSync(legacyMiniProjekt)).toBe(true);
-    expect(fs.statSync(legacyMiniProjekt).isDirectory()).toBe(true);
+    expect(fs.existsSync(learningPathJson)).toBe(true);
+    expect(fs.existsSync(coursesDir)).toBe(true);
+    expect(fs.statSync(coursesDir).isDirectory()).toBe(true);
   });
 });
 
@@ -1234,7 +1233,10 @@ describe('CodeForge – UI-Upgrade Komponenten & Assets', () => {
     expect(indexHtml).toContain('/src/main.tsx');
 
     const mainTsx = fs.readFileSync(path.join(appRoot, 'src', 'main.tsx'), 'utf-8');
-    expect(mainTsx).toContain('./styles/app.css');
+    expect(mainTsx).toContain('./index.css');
+
+    const indexCss = fs.readFileSync(path.join(appRoot, 'src', 'index.css'), 'utf-8');
+    expect(indexCss).toContain('./styles/app.css');
 
     const appCss = fs.readFileSync(path.join(appRoot, 'src', 'styles', 'app.css'), 'utf-8');
     expect(appCss).toContain('./tokens.css');

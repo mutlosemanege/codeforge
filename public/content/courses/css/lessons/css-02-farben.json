@@ -1,0 +1,125 @@
+{
+  "id": "css-02-farben",
+  "unitId": "css-u1",
+  "courseId": "css",
+  "order": 2,
+  "title": "Text- und Hintergrundfarben",
+  "subtitle": "Mit color, background-color und Hex-Codes gestalten",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:colors", "css:hex"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-02-sec-1",
+      "heading": "Textfarbe vs. Hintergrundfarbe",
+      "bodyMarkdown": "Für Farben nutzt du in CSS zwei Eigenschaften:\n- `color`: färbt den **Text** eines Elements.\n- `background-color`: färbt den **Hintergrund** der Fläche hinter dem Element.\n\nAchte immer auf guten Kontrast, damit Text auf seinem Hintergrund leicht lesbar bleibt.",
+      "codeExample": {
+        "language": "css",
+        "code": ".banner {\n  background-color: #1c1c1e;\n  color: #f5f5f7;\n}",
+        "caption": "Heller Text auf dunklem Hintergrund ist angenehm lesbar."
+      }
+    },
+    {
+      "id": "css-02-sec-2",
+      "heading": "Hex-Farben kurz erklärt",
+      "bodyMarkdown": "Ein **Hex-Code** beginnt immer mit `#` gefolgt von sechs Zeichen für Rot, Grün und Blau (zum Beispiel `#ffffff` für reines Weiß, `#1c1c1e` für dunkles Graphit oder `#0a84ff` für klares Blau).",
+      "callout": {
+        "tone": "note",
+        "text": "Du musst Hex-Codes nicht auswendig lernen – wähle einfach klare, kontrastreiche Farben oder übernimm Vorgaben aus deinem Design."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-02-task-1",
+      "type": "predict-output",
+      "title": "Farbwirkung vorhersagen",
+      "prompt": "Wie sieht der Absatz `<p>` mit dieser CSS-Regel in der Vorschau aus?",
+      "conceptTag": "css:colors",
+      "language": "css",
+      "code": "p {\n  background-color: #0a84ff;\n  color: #ffffff;\n}",
+      "options": [
+        "Weiße Schrift auf blauem Hintergrund",
+        "Blaue Schrift auf weißem Hintergrund",
+        "Beides wird weiß und unsichtbar"
+      ],
+      "expectedOutput": "Weiße Schrift auf blauem Hintergrund",
+      "hints": [
+        "`background-color` bestimmt die Fläche, `color` bestimmt die Buchstaben."
+      ],
+      "explanation": "`#0a84ff` färbt den Hintergrund blau und `#ffffff` macht die Buchstaben weiß."
+    },
+    {
+      "id": "css-02-task-2",
+      "type": "fill-blank",
+      "title": "Farbeigenschaften ergänzen",
+      "prompt": "Fülle die beiden Lücken so aus, dass der Hinweis-Block einen dunklen Hintergrund und hellen Text bekommt.",
+      "conceptTag": "css:colors",
+      "language": "css",
+      "codeTemplate": "section {\n  {{bg}}: #1c1c1e;\n  {{fg}}: #f5f5f7;\n}",
+      "blanks": [
+        {
+          "id": "bg",
+          "acceptedAnswers": ["background-color"],
+          "placeholder": "Hintergrund",
+          "caseSensitive": false
+        },
+        {
+          "id": "fg",
+          "acceptedAnswers": ["color"],
+          "placeholder": "Textfarbe",
+          "caseSensitive": false
+        }
+      ],
+      "hints": [
+        "Die erste Eigenschaft setzt die Hintergrundfarbe.",
+        "Für die Textfarbe heißt die Eigenschaft einfach `color`."
+      ],
+      "explanation": "`background-color` setzt die Hintergrundfläche, `color` setzt die Schriftfarbe."
+    },
+    {
+      "id": "css-02-task-3",
+      "type": "code-write",
+      "title": "Ein dunkles Banner gestalten",
+      "prompt": "Gib dem `<header>` in `styles.css` die Hintergrundfarbe `#1c1c1e` und die Textfarbe `#ffffff`.",
+      "conceptTag": "css:colors",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<header>\n  <h1>Nachtmodus-Banner</h1>\n  <p>Klarer Kontrast macht Texte gut lesbar.</p>\n</header>",
+        "styles.css": "header {\n  \n}"
+      },
+      "solutionFiles": {
+        "index.html": "<header>\n  <h1>Nachtmodus-Banner</h1>\n  <p>Klarer Kontrast macht Texte gut lesbar.</p>\n</header>",
+        "styles.css": "header {\n  background-color: #1c1c1e;\n  color: #ffffff;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-header-bg",
+          "description": "header hat die Hintergrundfarbe #1c1c1e",
+          "kind": "css-computed-style",
+          "selector": "header",
+          "property": "background-color",
+          "expected": "#1c1c1e",
+          "failureHint": "Setze `background-color: #1c1c1e;` im `header`-Selektor."
+        },
+        {
+          "id": "a-header-color",
+          "description": "header hat die Textfarbe #ffffff",
+          "kind": "css-computed-style",
+          "selector": "header",
+          "property": "color",
+          "expected": "#ffffff",
+          "failureHint": "Setze `color: #ffffff;` im `header`-Selektor."
+        }
+      ],
+      "hints": [
+        "Schreibe beide Anweisungen in die geschweiften Klammern von `header { ... }`.",
+        "Achte auf Doppelpunkt und Semikolon in jeder Zeile."
+      ],
+      "explanation": "Mit `background-color: #1c1c1e;` und `color: #ffffff;` entsteht sofort ein kontraststarkes Banner."
+    }
+  ],
+  "summary": "`color` färbt Text, `background-color` färbt den Hintergrund – am besten immer mit gutem Kontrast über Hex-Codes wie `#1c1c1e` und `#ffffff`."
+}

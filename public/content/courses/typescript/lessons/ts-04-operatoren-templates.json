@@ -1,0 +1,120 @@
+{
+  "id": "ts-04-operatoren-templates",
+  "unitId": "ts-u1",
+  "courseId": "typescript",
+  "order": 4,
+  "title": "Rechnen & Template-Strings",
+  "subtitle": "Mit Zahlen rechnen und Werte elegant in Texte einbauen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:operators", "ts:template-strings"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-04-sec-1",
+      "heading": "Rechnen mit +, -, *, / und %",
+      "bodyMarkdown": "Mit `number`-Variablen kannst du rechnen wie auf dem Taschenrechner: `+` (plus), `-` (minus), `*` (mal) und `/` (geteilt). Ein praktischer Zusatz ist `%` (*Modulo*), der den **Rest** einer Division liefert – etwa `7 % 2` ergibt `1`.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const preis: number = 12;\nconst menge: number = 3;\nconst summe: number = preis * menge;",
+        "caption": "summe erhält automatisch das Ergebnis 36."
+      }
+    },
+    {
+      "id": "ts-04-sec-2",
+      "heading": "Texte + Variablen sauber verbinden mit Backticks",
+      "bodyMarkdown": "Statt Texte umständlich mit `+` zusammenzustückeln, nutzt du in modernem TypeScript **Template-Strings** mit **Backticks** (`` `...` ``). Darin fügst du jede Variable oder Rechnung über `${...}` direkt ein.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const name: string = \"Lena\";\nconst punkte: number = 40;\nconsole.log(`Hallo ${name}, du hast ${punkte + 10} Punkte!`);",
+        "caption": "Ausgabe: Hallo Lena, du hast 50 Punkte!"
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Auf einer deutschen Tastatur tippst du Backticks `` ` `` mit `Shift` + der Taste rechts neben `ß` (gefolgt von der Leertaste)."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-04-task-1",
+      "type": "predict-output",
+      "title": "Ergebnis im Template-String vorhersagen",
+      "prompt": "Was gibt dieser Code genau in der Konsole aus?",
+      "conceptTag": "ts:template-strings",
+      "language": "typescript",
+      "code": "const a: number = 8;\nconst b: number = 4;\nconsole.log(`Summe: ${a + b}`);",
+      "expectedOutput": "Summe: 12",
+      "hints": [
+        "Innerhalb von `${...}` wird zuerst `a + b` ausgerechnet."
+      ],
+      "explanation": "`a + b` ergibt `12`, und der Template-String setzt diesen Wert direkt an Stelle von `${a + b}` ein."
+    },
+    {
+      "id": "ts-04-task-2",
+      "type": "fill-blank",
+      "title": "Template-String vervollständigen",
+      "prompt": "Setze die Platzhalter im Template-String so ein, dass `\"Artikel: Buch, Anzahl: 2\"` ausgegeben wird.",
+      "conceptTag": "ts:template-strings",
+      "language": "typescript",
+      "codeTemplate": "const artikel: string = \"Buch\";\nconst anzahl: number = 2;\nconsole.log(`Artikel: {{p1}}, Anzahl: {{p2}}`);",
+      "blanks": [
+        {
+          "id": "p1",
+          "acceptedAnswers": ["${artikel}"],
+          "placeholder": "${...}",
+          "caseSensitive": true
+        },
+        {
+          "id": "p2",
+          "acceptedAnswers": ["${anzahl}"],
+          "placeholder": "${...}",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "In Template-Strings schreibst du Variablen immer in `${variablenName}`."
+      ],
+      "explanation": "Mit `${artikel}` und `${anzahl}` ersetzt TypeScript die Platzhalter automatisch durch ihre aktuellen Werte."
+    },
+    {
+      "id": "ts-04-task-3",
+      "type": "code-write",
+      "title": "Gesamtpreis berechnen und formatieren",
+      "prompt": "Lege `const preis: number = 12;` und `const anzahl: number = 3;` an, berechne `const gesamt: number = preis * anzahl;` und gib mit einem Template-String genau `\"Gesamt: 36 Euro\"` aus.",
+      "conceptTag": "ts:operators",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "const preis: number = 12;\nconst anzahl: number = 3;\n// Berechne gesamt und gib \"Gesamt: 36 Euro\" per Template-String aus\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const preis: number = 12;\nconst anzahl: number = 3;\nconst gesamt: number = preis * anzahl;\nconsole.log(`Gesamt: ${gesamt} Euro`);\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts04-template",
+          "description": "Verwendet einen Template-String mit `${...}`",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "`[^`]*\\$\\{[^}]+\\}[^`]*`",
+          "failureHint": "Nutze Backticks `` `...` `` und `${gesamt}` für die Ausgabe."
+        },
+        {
+          "id": "a-ts04-out",
+          "description": "Gibt genau \"Gesamt: 36 Euro\" in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "Gesamt: 36 Euro",
+          "trim": true,
+          "failureHint": "Prüfe, ob `preis * anzahl` berechnet und `Gesamt: 36 Euro` ausgegeben wird."
+        }
+      ],
+      "hints": [
+        "Multipliziere mit `*`: `const gesamt: number = preis * anzahl;`.",
+        "Schreibe ``console.log(`Gesamt: ${gesamt} Euro`);``."
+      ],
+      "explanation": "Mit `*` rechnest du sauber, und Template-Strings machen die Textausgabe direkt lesbar."
+    }
+  ],
+  "summary": "Mit `+ - * / %` rechnest du direkt im Code, und Backticks `` `${...}` `` fügen Werte elegant in Texte ein."
+}

@@ -1,0 +1,120 @@
+{
+  "id": "css-11-justify-content",
+  "unitId": "css-u3",
+  "courseId": "css",
+  "order": 2,
+  "title": "Ausrichten entlang der Hauptachse",
+  "subtitle": "Platz mit justify-content verteilen (center, space-between, flex-end)",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:justify-content", "css:flexbox"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-11-sec-1",
+      "heading": "Freien Raum auf der Hauptachse nutzen",
+      "bodyMarkdown": "Wenn dein Flex-Container breiter ist als seine Kinder, bleibt freier Platz übrig. Mit `justify-content` bestimmst du, wie die Kinder entlang der **Hauptachse** (standardmäßig waagerecht) verteilt werden:\n- `flex-start`: alle links (Standard)\n- `center`: alle gemeinsam in der Mitte\n- `flex-end`: alle rechts\n- `space-between`: erstes Element ganz links, letztes ganz rechts, gleicher Abstand dazwischen",
+      "codeExample": {
+        "language": "css",
+        "code": ".navbar {\n  display: flex;\n  justify-content: space-between;\n}",
+        "caption": "Perfekt für Kopfzeilen mit Logo links und Menü rechts."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-11-task-1",
+      "type": "predict-output",
+      "title": "Wirkung von space-between",
+      "prompt": "In `.kopfzeile` liegen genau zwei Elemente: ein Logo und ein Login-Button. Wo stehen sie mit `justify-content: space-between;`?",
+      "conceptTag": "css:justify-content",
+      "language": "css",
+      "code": ".kopfzeile {\n  display: flex;\n  justify-content: space-between;\n}",
+      "options": [
+        "Das Logo ganz links, der Login-Button ganz rechts",
+        "Beide kleben direkt in der Mitte nebeneinander",
+        "Beide stehen untereinander"
+      ],
+      "expectedOutput": "Das Logo ganz links, der Login-Button ganz rechts",
+      "hints": [
+        "`space-between` legt den gesamten freien Raum *zwischen* die Elemente."
+      ],
+      "explanation": "Bei zwei Kindern schiebt `space-between` das erste an den linken und das zweite an den rechten Rand."
+    },
+    {
+      "id": "css-11-task-2",
+      "type": "fill-blank",
+      "title": "Buttons mittig ausrichten",
+      "prompt": "Ergänze die fehlende Eigenschaft und den Wert, damit die Buttons im Flex-Container waagerecht **zentriert** werden.",
+      "conceptTag": "css:justify-content",
+      "language": "css",
+      "codeTemplate": ".button-gruppe {\n  display: flex;\n  {{prop}}: {{val}};\n}",
+      "blanks": [
+        {
+          "id": "prop",
+          "acceptedAnswers": ["justify-content"],
+          "placeholder": "Eigenschaft",
+          "caseSensitive": false
+        },
+        {
+          "id": "val",
+          "acceptedAnswers": ["center"],
+          "placeholder": "Wert",
+          "caseSensitive": false
+        }
+      ],
+      "hints": [
+        "Für die Ausrichtung entlang der Hauptachse nutzt du `justify-content`.",
+        "Für die Mitte heißt der Wert `center`."
+      ],
+      "explanation": "`justify-content: center;` schiebt alle Flex-Kinder gemeinsam in die Mitte der Zeile."
+    },
+    {
+      "id": "css-11-task-3",
+      "type": "code-extend",
+      "title": "Kopfzeile mit space-between aufbauen",
+      "prompt": "Ergänze `.navbar` in `styles.css` um `justify-content: space-between;`, sodass der Titel links und das Menü rechts sitzt.",
+      "conceptTag": "css:justify-content",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<header class=\"navbar\">\n  <strong class=\"brand\">CodePfad</strong>\n  <a href=\"#kurse\">Kurse</a>\n</header>",
+        "styles.css": ".navbar {\n  display: flex;\n  background-color: #ececee;\n  padding: 16px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<header class=\"navbar\">\n  <strong class=\"brand\">CodePfad</strong>\n  <a href=\"#kurse\">Kurse</a>\n</header>",
+        "styles.css": ".navbar {\n  display: flex;\n  justify-content: space-between;\n  background-color: #ececee;\n  padding: 16px;\n}"
+      },
+      "focusRegion": {
+        "file": "styles.css",
+        "startLine": 1,
+        "endLine": 5
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-navbar-flex",
+          "description": ".navbar bleibt ein Flex-Container",
+          "kind": "css-computed-style",
+          "selector": ".navbar",
+          "property": "display",
+          "expected": "flex",
+          "failureHint": "Behalte `display: flex;` auf `.navbar` bei."
+        },
+        {
+          "id": "a-navbar-justify",
+          "description": ".navbar nutzt justify-content: space-between",
+          "kind": "css-computed-style",
+          "selector": ".navbar",
+          "property": "justify-content",
+          "expected": "space-between",
+          "failureHint": "Füge `justify-content: space-between;` in `.navbar` hinzu."
+        }
+      ],
+      "hints": [
+        "Schreibe `justify-content: space-between;` direkt in `.navbar { ... }`."
+      ],
+      "explanation": "Schon hast du eine klassische Web-Navigationsleiste mit sauberem Abstand zwischen Marke und Link."
+    }
+  ],
+  "summary": "`justify-content` verteilt Flex-Elemente entlang der Hauptachse – zum Beispiel mit `center`, `flex-end` oder `space-between`."
+}

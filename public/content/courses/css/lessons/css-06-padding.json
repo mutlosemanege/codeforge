@@ -1,0 +1,160 @@
+{
+  "id": "css-06-padding",
+  "unitId": "css-u2",
+  "courseId": "css",
+  "order": 1,
+  "title": "Innenabstand mit padding",
+  "subtitle": "Elementen zwischen Inhalt und Rand Platz zum Atmen geben",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:padding", "css:box-model"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-06-sec-1",
+      "heading": "Luft im Inneren einer Box",
+      "bodyMarkdown": "Ohne Abstand klebt Text direkt am Rand einer farbigen Box oder eines Buttons. Mit `padding` schaffst du **Innenabstand** zwischen dem Inhalt und der äußeren Kante.\n\nDa `padding` zum Inneren der Box gehört, wird auch die Hintergrundfarbe in diesem Bereich mitgezeichnet.",
+      "codeExample": {
+        "language": "css",
+        "code": ".karte {\n  background-color: #ececee;\n  padding: 24px;\n}",
+        "caption": "Ein Wert setzt 24px Innenabstand auf allen vier Seiten."
+      }
+    },
+    {
+      "id": "css-06-sec-2",
+      "heading": "Verschiedene Abstände für oben/unten und links/rechts",
+      "bodyMarkdown": "Oft soll ein Button seitlich mehr Luft haben als oben und unten. Mit **zwei Werten** klappt das sofort:\n- `padding: 12px 24px;` → `12px` oben & unten, `24px` links & rechts.\n\nOder du nimmst gezielte Eigenschaften wie `padding-top`, `padding-right`, `padding-bottom` und `padding-left`.",
+      "callout": {
+        "tone": "tip",
+        "text": "Merkbrücke für zwei Werte: Erst **vertikal** (oben/unten), dann **horizontal** (links/rechts)."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-06-task-1",
+      "type": "multiple-choice",
+      "title": "Wirkung von padding",
+      "prompt": "Eine Box hat `background-color: #0a84ff;` und bekommt `padding: 20px;`. Was passiert?",
+      "conceptTag": "css:padding",
+      "options": [
+        {
+          "id": "opt-inner",
+          "label": "Zwischen Text und Kante entsteht innen 20px Platz, der ebenfalls blau gefärbt ist",
+          "feedback": "Ganz genau! Innenabstand (`padding`) liegt innerhalb der Box und zeigt deshalb deren Hintergrundfarbe."
+        },
+        {
+          "id": "opt-outer",
+          "label": "Die blaue Box bleibt gleich groß und rückt nur 20px von den Nachbarn weg",
+          "feedback": "Das wäre `margin` (Außenabstand). `padding` wirkt dagegen *innerhalb* der Box."
+        },
+        {
+          "id": "opt-font",
+          "label": "Die Schriftgröße wird automatisch um 20px größer",
+          "feedback": "Nicht ganz: `padding` ändert nur den Abstand zum Rand, nicht die Schriftgröße (`font-size`)."
+        }
+      ],
+      "correctOptionIds": ["opt-inner"],
+      "allowMultiple": false,
+      "hints": [
+        "Denke an ein Kissen (*padding* = Polsterung) *in* der Schachtel um den Inhalt herum."
+      ],
+      "explanation": "`padding` polstert den Inhalt nach innen ab und vergrößert den sichtbaren Hintergrundbereich rund um den Text."
+    },
+    {
+      "id": "css-06-task-2",
+      "type": "fill-blank",
+      "title": "Button angenehm polstern",
+      "prompt": "Ergänze `styles.css` so, dass `.btn` oben und unten `12px` sowie links und rechts `24px` Innenabstand bekommt.",
+      "conceptTag": "css:padding",
+      "language": "css",
+      "codeTemplate": ".btn {\n  background-color: #0a84ff;\n  color: #ffffff;\n  {{prop}}: {{vert}} {{horiz}};\n}",
+      "blanks": [
+        {
+          "id": "prop",
+          "acceptedAnswers": ["padding"],
+          "placeholder": "Eigenschaft",
+          "caseSensitive": false
+        },
+        {
+          "id": "vert",
+          "acceptedAnswers": ["12px"],
+          "placeholder": "oben/unten",
+          "caseSensitive": false
+        },
+        {
+          "id": "horiz",
+          "acceptedAnswers": ["24px"],
+          "placeholder": "links/rechts",
+          "caseSensitive": false
+        }
+      ],
+      "hints": [
+        "Die Eigenschaft für Innenabstand heißt `padding`.",
+        "Der erste Wert gilt für oben und unten (`12px`), der zweite für links und rechts (`24px`)."
+      ],
+      "explanation": "Mit `padding: 12px 24px;` bekommt ein Button typische, griffige Proportionen."
+    },
+    {
+      "id": "css-06-task-3",
+      "type": "code-write",
+      "title": "Karte und Button mit Innenabstand",
+      "prompt": "Gib `.karte` einen einheitlichen Innenabstand von `24px` (`padding: 24px;`) und `.aktion` einen Innenabstand von `12px` oben/unten sowie `20px` links/rechts.",
+      "conceptTag": "css:padding",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"karte\">\n  <h2>Projekt-Update</h2>\n  <p>Alle Tests laufen lokal und sicher.</p>\n  <button class=\"aktion\">Details ansehen</button>\n</div>",
+        "styles.css": ".karte {\n  background-color: #ececee;\n}\n\n.aktion {\n  background-color: #0a84ff;\n  color: #ffffff;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"karte\">\n  <h2>Projekt-Update</h2>\n  <p>Alle Tests laufen lokal und sicher.</p>\n  <button class=\"aktion\">Details ansehen</button>\n</div>",
+        "styles.css": ".karte {\n  background-color: #ececee;\n  padding: 24px;\n}\n\n.aktion {\n  background-color: #0a84ff;\n  color: #ffffff;\n  padding: 12px 20px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-card-pad-top",
+          "description": ".karte hat 24px Innenabstand oben",
+          "kind": "css-computed-style",
+          "selector": ".karte",
+          "property": "padding-top",
+          "expected": "24px",
+          "failureHint": "Ergänze `padding: 24px;` bei `.karte`."
+        },
+        {
+          "id": "a-card-pad-left",
+          "description": ".karte hat 24px Innenabstand links",
+          "kind": "css-computed-style",
+          "selector": ".karte",
+          "property": "padding-left",
+          "expected": "24px",
+          "failureHint": "Mit `padding: 24px;` werden alle vier Seiten auf `24px` gesetzt."
+        },
+        {
+          "id": "a-btn-pad-top",
+          "description": ".aktion hat 12px Innenabstand oben",
+          "kind": "css-computed-style",
+          "selector": ".aktion",
+          "property": "padding-top",
+          "expected": "12px",
+          "failureHint": "Setze `padding: 12px 20px;` bei `.aktion`."
+        },
+        {
+          "id": "a-btn-pad-left",
+          "description": ".aktion hat 20px Innenabstand links",
+          "kind": "css-computed-style",
+          "selector": ".aktion",
+          "property": "padding-left",
+          "expected": "20px",
+          "failureHint": "Der zweite Wert in `padding: 12px 20px;` regelt links und rechts."
+        }
+      ],
+      "hints": [
+        "Schreibe `padding: 24px;` in `.karte`.",
+        "Schreibe `padding: 12px 20px;` in `.aktion`."
+      ],
+      "explanation": "Sofort kleben weder Text noch Button-Beschriftung am Rand – die gesamte Karte wirkt ruhig und aufgeräumt."
+    }
+  ],
+  "summary": "`padding` schafft Innenabstand zwischen Inhalt und Rand; mit `padding: 12px 24px;` setzt du oben/unten und links/rechts getrennt."
+}

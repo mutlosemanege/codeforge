@@ -1,0 +1,123 @@
+{
+  "id": "css-13-flex-direction-wrap",
+  "unitId": "css-u3",
+  "courseId": "css",
+  "order": 4,
+  "title": "Richtung & Zeilenumbruch in Flexbox",
+  "subtitle": "Stapeln mit flex-direction: column und Umbrechen mit flex-wrap: wrap",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:flex-direction", "css:flex-wrap"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-13-sec-1",
+      "heading": "Spalte statt Zeile: flex-direction",
+      "bodyMarkdown": "Standardmäßig laufen Flex-Items waagerecht (`row`). Mit `flex-direction: column;` drehst du die Hauptachse um 90 Grad – die Kinder stapeln sich ordentlich **untereinander**, behalten aber Vorteile wie `gap` und `align-items`!",
+      "codeExample": {
+        "language": "css",
+        "code": ".stack {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n}",
+        "caption": "Ein vertikaler Stapel mit einheitlichem gap zwischen allen Elementen."
+      }
+    },
+    {
+      "id": "css-13-sec-2",
+      "heading": "Kein Quetschen dank flex-wrap: wrap",
+      "bodyMarkdown": "Wenn viele Tags oder Karten in einer Reihe nicht mehr nebeneinander passen, quetscht Flexbox sie standardmäßig in eine Zeile. Mit `flex-wrap: wrap;` dürfen Elemente stattdessen sauber in die **nächste Zeile umbrechen**.",
+      "callout": {
+        "tone": "note",
+        "text": "Bei `flex-direction: column;` wirkt `gap` automatisch als vertikaler Abstand zwischen den Zeilen."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-13-task-1",
+      "type": "predict-output",
+      "title": "Wirkung von flex-direction: column",
+      "prompt": "Wie ordnen sich drei `<button>`-Elemente innerhalb von `.menu` an?",
+      "conceptTag": "css:flex-direction",
+      "language": "css",
+      "code": ".menu {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}",
+      "options": [
+        "Senkrecht untereinander mit jeweils 10px Abstand dazwischen",
+        "Waagerecht nebeneinander in einer einzigen Zeile",
+        "In zwei Spalten nebeneinander"
+      ],
+      "expectedOutput": "Senkrecht untereinander mit jeweils 10px Abstand dazwischen",
+      "hints": [
+        "`column` bedeutet Spalte – die Elemente wandern also von oben nach unten."
+      ],
+      "explanation": "`flex-direction: column;` stapelt alle Kinder senkrecht und nutzt `gap: 10px;` als Abstand zwischen ihnen."
+    },
+    {
+      "id": "css-13-task-2",
+      "type": "parsons",
+      "title": "Umbrechende Tag-Wolke sortieren",
+      "prompt": "Setze die Bausteine so zusammen, dass `.tags` eine umbrechende Flex-Zeile mit `12px` Abstand bildet.",
+      "conceptTag": "css:flex-wrap",
+      "language": "css",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": ".tags {", "indentLevel": 0 },
+        { "id": "b2", "code": "  display: flex;", "indentLevel": 1 },
+        { "id": "b3", "code": "  flex-wrap: wrap;", "indentLevel": 1 },
+        { "id": "b4", "code": "  gap: 12px;", "indentLevel": 1 },
+        { "id": "b5", "code": "}", "indentLevel": 0 }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5"],
+      "hints": [
+        "Aktiviere erst `display: flex;`, dann `flex-wrap: wrap;` und `gap: 12px;`."
+      ],
+      "explanation": "Mit `flex-wrap: wrap;` rutschen überschüssige Tags einfach auf die nächste Zeile, statt abgeschnitten zu werden."
+    },
+    {
+      "id": "css-13-task-3",
+      "type": "code-extend",
+      "title": "Seitenleiste stapeln und Tags umbrechen",
+      "prompt": "Ergänze `styles.css`: Gib `.sidebar` die Richtung `flex-direction: column;` und aktiviere bei `.tag-list` den Zeilenumbruch mit `flex-wrap: wrap;`.",
+      "conceptTag": "css:flex-direction",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<aside class=\"sidebar\">\n  <a href=\"#ueber\">Über mich</a>\n  <a href=\"#projekte\">Projekte</a>\n  <a href=\"#kontakt\">Kontakt</a>\n</aside>\n<div class=\"tag-list\">\n  <span class=\"chip\">HTML</span>\n  <span class=\"chip\">CSS</span>\n  <span class=\"chip\">Flexbox</span>\n  <span class=\"chip\">Grid</span>\n  <span class=\"chip\">Variablen</span>\n  <span class=\"chip\">Responsive</span>\n</div>",
+        "styles.css": ".sidebar {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 20px;\n}\n\n.tag-list {\n  display: flex;\n  gap: 8px;\n  max-width: 240px;\n}\n\n.chip {\n  background-color: #ececee;\n  padding: 6px 12px;\n  border-radius: 8px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<aside class=\"sidebar\">\n  <a href=\"#ueber\">Über mich</a>\n  <a href=\"#projekte\">Projekte</a>\n  <a href=\"#kontakt\">Kontakt</a>\n</aside>\n<div class=\"tag-list\">\n  <span class=\"chip\">HTML</span>\n  <span class=\"chip\">CSS</span>\n  <span class=\"chip\">Flexbox</span>\n  <span class=\"chip\">Grid</span>\n  <span class=\"chip\">Variablen</span>\n  <span class=\"chip\">Responsive</span>\n</div>",
+        "styles.css": ".sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin-bottom: 20px;\n}\n\n.tag-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n  max-width: 240px;\n}\n\n.chip {\n  background-color: #ececee;\n  padding: 6px 12px;\n  border-radius: 8px;\n}"
+      },
+      "focusRegion": {
+        "file": "styles.css",
+        "startLine": 1,
+        "endLine": 12
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-sidebar-col",
+          "description": ".sidebar hat flex-direction: column",
+          "kind": "css-computed-style",
+          "selector": ".sidebar",
+          "property": "flex-direction",
+          "expected": "column",
+          "failureHint": "Ergänze `flex-direction: column;` in `.sidebar`."
+        },
+        {
+          "id": "a-taglist-wrap",
+          "description": ".tag-list hat flex-wrap: wrap",
+          "kind": "css-computed-style",
+          "selector": ".tag-list",
+          "property": "flex-wrap",
+          "expected": "wrap",
+          "failureHint": "Ergänze `flex-wrap: wrap;` in `.tag-list`."
+        }
+      ],
+      "hints": [
+        "Setze `flex-direction: column;` in `.sidebar`.",
+        "Setze `flex-wrap: wrap;` in `.tag-list`."
+      ],
+      "explanation": "Die Links in `.sidebar` stehen jetzt ordentlich untereinander, während die Chips in `.tag-list` bei `240px` Breite sauber umbrechen."
+    }
+  ],
+  "summary": "`flex-direction: column;` stapelt Elemente vertikal, und `flex-wrap: wrap;` erlaubt den sauberen Umbruch in die nächste Zeile."
+}

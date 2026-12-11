@@ -1,0 +1,30 @@
+@layer reset, tokens, theme, base, layout, components, utilities;
+
+@import "tailwindcss";
+
+/*
+ * Dark-Mode-Variante für Tailwind v4:
+ * Reagiert sowohl auf die Klasse `.dark` als auch auf `data-theme="dark"` am Wurzelelement.
+ */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@import "./styles/app.css";
+
+/*
+ * Token-Brücke für die Lernpfad-/Monaco-/Runner-Komponenten (CodePfad -> CodeForge):
+ * Alle CodePfad-Tokens greifen automatisch die Ink-Graphit- & Kobalt-Palette von CodeForge auf.
+ */
+@layer tokens {
+  :root {
+    --bg-deepest: var(--bg-deep);
+    --bg-elevated: var(--bg-surface-muted);
+    --bg-raised: var(--bg-surface-elevated);
+    --bg-subtle: var(--bg-surface-hover);
+    --border-default: var(--border-medium);
+    --accent-primary: #2563eb;
+    --accent-primary-hover: #1d4ed8;
+    --shadow-control: 0 1px 2px rgb(0 0 0 / 0.08), 0 0 0 0.5px var(--border-subtle);
+    --shadow-sheet: 0 12px 32px rgb(0 0 0 / 0.12), 0 0 0 1px var(--border-subtle);
+    --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "html-03",
+  "unitId": "html-u1",
+  "courseId": "html",
+  "order": 3,
+  "title": "Absätze mit p",
+  "subtitle": "Fließtext strukturieren und verstehen, wie der Browser Leerzeichen liest",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:paragraphs"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-03-s1",
+      "heading": "Text in Absätze unterteilen",
+      "bodyMarkdown": "Für normalen Fließtext verwendest du das `<p>`-Element (englisch für *Paragraph* = Absatz). Jeder `<p>`-Block bekommt vom Browser automatisch einen kleinen Abstand nach oben und unten.\n\n**Wichtig zu wissen:** Einfache Zeilenumbrüche oder mehrere Leerzeichen in deinem HTML-Code ignoriert der Browser beim Anzeigen – er fasst sie zu einem einzigen Leerzeichen zusammen. Wenn du einen neuen Absatz möchtest, brauchst du ein neues `<p>...</p>`.",
+      "codeExample": {
+        "language": "html",
+        "code": "<p>Erster Absatz über meine Reise.</p>\n<p>Zweiter Absatz mit neuen Eindrücken.</p>",
+        "caption": "Zwei getrennte <p>-Elemente erzeugen zwei sichtbare Absätze."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Du kannst lange Sätze im Code ruhig auf mehrere Zeilen verteilen, um besser lesen zu können – in der Vorschau bleiben sie trotzdem ein zusammenhängender Absatz."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-03-t1",
+      "type": "predict-output",
+      "title": "Zeilenumbrüche im HTML-Code",
+      "prompt": "Wie zeigt der Browser diesen HTML-Code in der Vorschau an?",
+      "conceptTag": "html:paragraphs",
+      "hints": [
+        "Schau, wie viele `<p>`-Elemente es tatsächlich gibt.",
+        "Normale Zeilenumbrüche im Editor werden im Fließtext wie ein Leerzeichen behandelt."
+      ],
+      "explanation": "Da alles in einem einzigen `<p>`-Element steht, fasst der Browser den Zeilenumbruch und die vielen Leerzeichen zu einem normalen Leerzeichen zusammen.",
+      "xpReward": 5,
+      "language": "html",
+      "code": "<p>Hallo\n   Welt!</p>",
+      "options": [
+        "Hallo Welt! (in einer Zeile mit einem Leerzeichen)",
+        "Hallo und darunter in einer neuen Zeile Welt!",
+        "Hallo   Welt! (mit drei Leerzeichen)",
+        "Gar nichts, weil Zeilenumbrüche in <p> verboten sind"
+      ],
+      "expectedOutput": "Hallo Welt! (in einer Zeile mit einem Leerzeichen)"
+    },
+    {
+      "id": "html-03-t2",
+      "type": "fill-blank",
+      "title": "Zwei saubere Absätze bilden",
+      "prompt": "Vervollständige die beiden Absätze, damit zwei eigenständige Textblöcke entstehen.",
+      "conceptTag": "html:paragraphs",
+      "hints": [
+        "Ein Absatz startet mit `<p>` und endet mit `</p>`.",
+        "Auch der zweite Satz braucht ein eigenes `<p>` am Anfang."
+      ],
+      "explanation": "Mit zwei separaten `<p>`-Elementen erhält jeder Gedankenblock seinen eigenen Raum.",
+      "xpReward": 10,
+      "language": "html",
+      "codeTemplate": "<p>HTML gibt Inhalten Struktur.{{close1}}\n{{open2}}Danach kümmert sich CSS um das Aussehen.</p>",
+      "blanks": [
+        {
+          "id": "close1",
+          "acceptedAnswers": [
+            "</p>"
+          ],
+          "placeholder": "Ende 1",
+          "caseSensitive": false
+        },
+        {
+          "id": "open2",
+          "acceptedAnswers": [
+            "<p>"
+          ],
+          "placeholder": "Start 2",
+          "caseSensitive": false
+        }
+      ]
+    },
+    {
+      "id": "html-03-t3",
+      "type": "code-write",
+      "title": "Kurzvorstellung schreiben",
+      "prompt": "Erstelle in `index.html` eine `<h1>`-Überschrift mit `Über mich` und darunter **zwei** separate `<p>`-Absätze (Inhalt frei wählbar, z. B. zu deinen Hobbys).",
+      "conceptTag": "html:paragraphs",
+      "hints": [
+        "Schreibe zuerst `<h1>Über mich</h1>`.",
+        "Füge darunter zweimal `<p>...</p>` mit jeweils einem kurzen Satz ein."
+      ],
+      "explanation": "Klasse! Überschrift plus zwei klar getrennte `<p>`-Absätze sind das klassische Grundmuster für fast jede Textseite.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<!-- Schreibe hier deine Überschrift und zwei Absätze -->\n",
+        "styles.css": "h1 {\n  font-size: 1.5rem;\n}\np {\n  color: #334155;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<h1>Über mich</h1>\n<p>Ich lerne gerade die Grundlagen von HTML.</p>\n<p>In meiner Freizeit koche und fotografiere ich gern.</p>\n",
+        "styles.css": "h1 {\n  font-size: 1.5rem;\n}\np {\n  color: #334155;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-text-contains",
+          "selector": "h1",
+          "expected": "Über mich",
+          "description": "<h1> enthält „Über mich“",
+          "failureHint": "Füge `<h1>Über mich</h1>` ein."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-exists",
+          "selector": "p",
+          "minCount": 2,
+          "description": "Es gibt mindestens zwei <p>-Absätze",
+          "failureHint": "Erstelle zwei getrennte `<p>...</p>`-Elemente."
+        }
+      ]
+    }
+  ],
+  "summary": "Mit `<p>` teilst du Fließtext in lesbare Absätze auf. Mehrfache Leerzeichen und Zeilenumbrüche im Code fasst der Browser automatisch zusammen."
+}

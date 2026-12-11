@@ -1,0 +1,139 @@
+{
+  "id": "css-15-interaktive-zustaende",
+  "unitId": "css-u4",
+  "courseId": "css",
+  "order": 1,
+  "title": "Interaktive Zustände (:hover & :focus-visible)",
+  "subtitle": "Buttons und Links für Maus und Tastatur spürbar machen",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:hover", "css:focus-visible"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-15-sec-1",
+      "heading": "Reaktion beim Überfahren mit :hover",
+      "bodyMarkdown": "Wenn ein Mauszeiger über einen Button gleitet, erwarten Nutzer eine klare Rückmeldung. Mit der Pseudoklasse `:hover` hinter dem Selektor definierst du Stile, die nur beim Darüberschweben gelten.",
+      "codeExample": {
+        "language": "css",
+        "code": ".btn {\n  background-color: #0071e3;\n  color: #ffffff;\n}\n\n.btn:hover {\n  background-color: #0077ed;\n}\n\n.btn:focus-visible {\n  outline: 2px solid #0a84ff;\n  outline-offset: 2px;\n}",
+        "caption": "Deutliches Feedback für Mauszeiger (:hover) und Tastatur (:focus-visible)."
+      }
+    },
+    {
+      "id": "css-15-sec-2",
+      "heading": "Barrierefreiheit mit :focus-visible",
+      "bodyMarkdown": "Viele Menschen bedienen Webseiten per `Tab`-Taste statt mit der Maus. `:focus-visible` zeigt einen klaren Fokusrahmen (`outline`) genau dann, wenn ein Element per Tastatur angesteuert wird – ohne beim normalen Mausklick zu stören.",
+      "callout": {
+        "tone": "warning",
+        "text": "Schalte den Fokusrahmen (`outline: none`) niemals ersatzlos aus, sondern gestalte ihn lieber sauber mit `:focus-visible`!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-15-task-1",
+      "type": "multiple-choice",
+      "title": "Warum :focus-visible nutzen?",
+      "prompt": "Wann wird ein Stil mit `.btn:focus-visible` im Browser sichtbar?",
+      "conceptTag": "css:focus-visible",
+      "options": [
+        {
+          "id": "opt-kbd",
+          "label": "Wenn der Button per Tastatur (z. B. Tab-Taste) ausgewählt wird",
+          "feedback": "Richtig! `:focus-visible` zeigt den Fokusring gezielt bei Tastaturnavigation und hält die Seite für alle bedienbar."
+        },
+        {
+          "id": "opt-load",
+          "label": "Sofort beim Laden der Seite auf allen Buttons gleichzeitig",
+          "feedback": "Nein, nur das aktuell fokussierte Element bekommt diesen Zustand."
+        },
+        {
+          "id": "opt-hover",
+          "label": "Sobald der Mauszeiger den Button berührt",
+          "feedback": "Das wäre `:hover`. `:focus-visible` kümmert sich speziell um Tastatur-Fokus."
+        }
+      ],
+      "correctOptionIds": ["opt-kbd"],
+      "allowMultiple": false,
+      "hints": [
+        "`focus` beschreibt, welches Eingabeelement gerade per Tastatur aktiv ist."
+      ],
+      "explanation": "Während `:hover` auf die Maus reagiert, macht `:focus-visible` deine Seite für Tastatur-Nutzer klar navigierbar."
+    },
+    {
+      "id": "css-15-task-2",
+      "type": "fill-blank",
+      "title": "Pseudoklassen korrekt anhängen",
+      "prompt": "Ergänze die fehlenden Pseudoklassen für Maus-Hover und Tastatur-Fokus.",
+      "conceptTag": "css:hover",
+      "language": "css",
+      "codeTemplate": ".link{{hoverState}} {\n  color: #0077ed;\n}\n\n.link{{focusState}} {\n  outline: 2px solid #0a84ff;\n}",
+      "blanks": [
+        {
+          "id": "hoverState",
+          "acceptedAnswers": [":hover"],
+          "placeholder": ":...",
+          "caseSensitive": false
+        },
+        {
+          "id": "focusState",
+          "acceptedAnswers": [":focus-visible"],
+          "placeholder": ":...",
+          "caseSensitive": false
+        }
+      ],
+      "hints": [
+        "Pseudoklassen beginnen immer mit einem Doppelpunkt `:` ohne Leerzeichen dazwischen.",
+        "Für Tastaturfokus heißt die moderne Pseudoklasse `:focus-visible`."
+      ],
+      "explanation": "Zwischen `.link` und `:hover` bzw. `:focus-visible` steht kein Leerzeichen."
+    },
+    {
+      "id": "css-15-task-3",
+      "type": "code-extend",
+      "title": "Button mit :hover und :focus-visible ausstatten",
+      "prompt": "Ergänze `styles.css` um eine `.btn:hover`-Regel (Hintergrundfarbe `#0077ed`) und eine `.btn:focus-visible`-Regel mit `outline: 2px solid #0a84ff;`.",
+      "conceptTag": "css:hover",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<button class=\"btn\">Änderungen speichern</button>",
+        "styles.css": ".btn {\n  background-color: #0071e3;\n  color: #ffffff;\n  padding: 12px 20px;\n  border: none;\n  border-radius: 10px;\n  cursor: pointer;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<button class=\"btn\">Änderungen speichern</button>",
+        "styles.css": ".btn {\n  background-color: #0071e3;\n  color: #ffffff;\n  padding: 12px 20px;\n  border: none;\n  border-radius: 10px;\n  cursor: pointer;\n}\n\n.btn:hover {\n  background-color: #0077ed;\n}\n\n.btn:focus-visible {\n  outline: 2px solid #0a84ff;\n  outline-offset: 2px;\n}\n"
+      },
+      "focusRegion": {
+        "file": "styles.css",
+        "startLine": 9,
+        "endLine": 16
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-btn-hover",
+          "description": ".btn:hover ändert background-color auf #0077ed",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "\\.btn:hover\\s*\\{[^}]*background-color\\s*:\\s*#0077ed",
+          "failureHint": "Füge `.btn:hover { background-color: #0077ed; }` hinzu."
+        },
+        {
+          "id": "a-btn-focus",
+          "description": ".btn:focus-visible setzt ein sichtbares outline",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "\\.btn:focus-visible\\s*\\{[^}]*outline\\s*:",
+          "failureHint": "Ergänze `.btn:focus-visible { outline: 2px solid #0a84ff; }`."
+        }
+      ],
+      "hints": [
+        "Schreibe `.btn:hover` ohne Leerzeichen vor dem Doppelpunkt.",
+        "Nutze in `.btn:focus-visible` die Eigenschaft `outline: 2px solid #0a84ff;`."
+      ],
+      "explanation": "Fahre in der Live-Vorschau über den Button oder springe mit Tab dorthin – beide Zustände reagieren sofort!"
+    }
+  ],
+  "summary": "Mit `:hover` gestaltest du Maus-Feedback und mit `:focus-visible` einen klaren Fokusrahmen für die Tastaturbedienung."
+}

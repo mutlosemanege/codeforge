@@ -1,0 +1,254 @@
+{
+  "id": "html-project-profile",
+  "courseId": "html",
+  "unitId": "html-u4",
+  "title": "Eigene Profilseite",
+  "description": "Baue deine persönliche Profilseite Schritt für Schritt mit sauberem, barrierefreiem HTML – von der Navigation über dein Profilbild bis zum Kontaktformular.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "conceptTags": [
+    "html:semantics",
+    "html:navigation",
+    "html:images",
+    "html:lists",
+    "html:forms",
+    "html:accessibility"
+  ],
+  "solutionUnlockAfterAttempts": 1,
+  "starterFiles": {
+    "index.html": "<!--\n  Willkommen im Abschlussprojekt „Eigene Profilseite“!\n  Kopiere dir für Schritt 2 gerne diese lokale Profilbild-URL in dein <img>-Tag:\n  data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI4IiBmaWxsPSIjMGE4NGZmIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0NiIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMjYgMTA0YzQtMjAgMTgtMzAgMzQtMzBzMzAgMTAgMzQgMzAiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=\n-->\n\n<!-- Schritt 1: <header> mit <h1> und <nav> -->\n\n<!-- Schritte 2 bis 4: <main> mit den Bereichen #ueber-mich, #faehigkeiten und #kontakt -->\n\n<!-- Schritt 5: <footer> mit Hinweis und mailto:-Link -->\n",
+    "styles.css": "body {\n  max-width: 720px;\n  margin: 0 auto;\n  padding: 24px 16px;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  color: #0f172a;\n  background-color: #f8fafc;\n}\nheader {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding: 16px 20px;\n  border-radius: 14px;\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  margin-bottom: 18px;\n}\nheader h1 {\n  margin: 0;\n  font-size: 1.4rem;\n}\nnav {\n  display: flex;\n  gap: 14px;\n}\nnav a {\n  color: #0a84ff;\n  text-decoration: none;\n  font-weight: 600;\n}\nsection {\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  border-radius: 14px;\n  padding: 20px;\n  margin-bottom: 16px;\n}\nsection h2 {\n  margin-top: 0;\n}\nfigure {\n  margin: 0 0 12px;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n}\nfigure img {\n  width: 84px;\n  height: 84px;\n  border-radius: 18px;\n}\nfigcaption {\n  font-size: 0.9rem;\n  color: #475569;\n}\nform {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 420px;\n}\ninput, textarea, button {\n  padding: 9px 12px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  font: inherit;\n}\nbutton {\n  border: none;\n  background-color: #c24d2c;\n  color: #ffffff;\n  font-weight: 600;\n  cursor: pointer;\n}\nfooter {\n  padding: 14px 4px;\n  color: #475569;\n  font-size: 0.9rem;\n}\nfooter a {\n  color: #0a84ff;\n}\n"
+  },
+  "solutionFiles": {
+    "index.html": "<header>\n  <h1>Alex Muster</h1>\n  <nav>\n    <a href=\"#ueber-mich\">Über mich</a>\n    <a href=\"#faehigkeiten\">Fähigkeiten</a>\n    <a href=\"#kontakt\">Kontakt</a>\n  </nav>\n</header>\n\n<main>\n  <section id=\"ueber-mich\">\n    <h2>Über mich</h2>\n    <figure>\n      <img\n        src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI4IiBmaWxsPSIjMGE4NGZmIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0NiIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMjYgMTA0YzQtMjAgMTgtMzAgMzQtMzBzMzAgMTAgMzQgMzAiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=\"\n        alt=\"Profilbild von Alex Muster\"\n      />\n      <figcaption>Angehende Webentwicklerin aus Berlin</figcaption>\n    </figure>\n    <p>Ich lerne mit CodePfad Schritt für Schritt modernes, barrierefreies HTML und baue meine ersten eigenen Webprojekte.</p>\n  </section>\n\n  <section id=\"faehigkeiten\">\n    <h2>Meine Fähigkeiten</h2>\n    <ul>\n      <li>HTML5-Dokumente logisch gliedern</li>\n      <li>Semantische Bereiche und Listen einsetzen</li>\n      <li>Barrierefreie Bilder und Formulare schreiben</li>\n    </ul>\n  </section>\n\n  <section id=\"kontakt\">\n    <h2>Kontakt</h2>\n    <form>\n      <label for=\"kontakt-name\">Name</label>\n      <input id=\"kontakt-name\" type=\"text\" required />\n\n      <label for=\"kontakt-email\">E-Mail</label>\n      <input id=\"kontakt-email\" type=\"email\" required />\n\n      <label for=\"kontakt-nachricht\">Nachricht</label>\n      <textarea id=\"kontakt-nachricht\" rows=\"4\"></textarea>\n\n      <button type=\"submit\">Nachricht senden</button>\n    </form>\n  </section>\n</main>\n\n<footer>\n  <p>Erstellt im HTML-Kurs · <a href=\"mailto:alex@beispiel.de\">Direkt per E-Mail schreiben</a></p>\n</footer>\n",
+    "styles.css": "body {\n  max-width: 720px;\n  margin: 0 auto;\n  padding: 24px 16px;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  color: #0f172a;\n  background-color: #f8fafc;\n}\nheader {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n  padding: 16px 20px;\n  border-radius: 14px;\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  margin-bottom: 18px;\n}\nheader h1 {\n  margin: 0;\n  font-size: 1.4rem;\n}\nnav {\n  display: flex;\n  gap: 14px;\n}\nnav a {\n  color: #0a84ff;\n  text-decoration: none;\n  font-weight: 600;\n}\nsection {\n  background-color: #ffffff;\n  border: 1px solid #e2e8f0;\n  border-radius: 14px;\n  padding: 20px;\n  margin-bottom: 16px;\n}\nsection h2 {\n  margin-top: 0;\n}\nfigure {\n  margin: 0 0 12px;\n  display: flex;\n  align-items: center;\n  gap: 14px;\n}\nfigure img {\n  width: 84px;\n  height: 84px;\n  border-radius: 18px;\n}\nfigcaption {\n  font-size: 0.9rem;\n  color: #475569;\n}\nform {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 420px;\n}\ninput, textarea, button {\n  padding: 9px 12px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  font: inherit;\n}\nbutton {\n  border: none;\n  background-color: #c24d2c;\n  color: #ffffff;\n  font-weight: 600;\n  cursor: pointer;\n}\nfooter {\n  padding: 14px 4px;\n  color: #475569;\n  font-size: 0.9rem;\n}\nfooter a {\n  color: #0a84ff;\n}\n"
+  },
+  "xpReward": 75,
+  "steps": [
+    {
+      "id": "html-proj-s1",
+      "order": 1,
+      "title": "Kopfbereich und Navigation anlegen",
+      "instruction": "Erstelle oben einen `<header>` mit deinem Namen als `<h1>` und einer `<nav>`-Leiste mit drei internen Sprunglinks zu `#ueber-mich`, `#faehigkeiten` und `#kontakt`.",
+      "conceptTag": "html:navigation",
+      "hints": [
+        "Beginne mit `<header><h1>Dein Name</h1><nav>...</nav></header>`.",
+        "Setze in `<nav>` drei Links: `<a href=\"#ueber-mich\">Über mich</a>`, `<a href=\"#faehigkeiten\">Fähigkeiten</a>` und `<a href=\"#kontakt\">Kontakt</a>`."
+      ],
+      "assertions": [
+        {
+          "id": "p1-a1",
+          "kind": "dom-exists",
+          "selector": "header h1",
+          "minCount": 1,
+          "description": "<header> enthält eine <h1>-Überschrift",
+          "failureHint": "Schreibe eine `<h1>`-Überschrift mit deinem Namen in `<header>`."
+        },
+        {
+          "id": "p1-a2",
+          "kind": "dom-exists",
+          "selector": "header nav a[href='#ueber-mich']",
+          "minCount": 1,
+          "description": "Navigationslink zu #ueber-mich ist vorhanden",
+          "failureHint": "Füge `<a href=\"#ueber-mich\">Über mich</a>` in `<nav>` hinzu."
+        },
+        {
+          "id": "p1-a3",
+          "kind": "dom-exists",
+          "selector": "header nav a[href='#faehigkeiten']",
+          "minCount": 1,
+          "description": "Navigationslink zu #faehigkeiten ist vorhanden",
+          "failureHint": "Füge `<a href=\"#faehigkeiten\">Fähigkeiten</a>` in `<nav>` hinzu."
+        },
+        {
+          "id": "p1-a4",
+          "kind": "dom-exists",
+          "selector": "header nav a[href='#kontakt']",
+          "minCount": 1,
+          "description": "Navigationslink zu #kontakt ist vorhanden",
+          "failureHint": "Füge `<a href=\"#kontakt\">Kontakt</a>` in `<nav>` hinzu."
+        }
+      ]
+    },
+    {
+      "id": "html-proj-s2",
+      "order": 2,
+      "title": "Über-mich-Bereich mit Profilbild",
+      "instruction": "Lege darunter `<main>` an und erstelle darin `<section id=\"ueber-mich\">` mit einer `<h2>`-Überschrift, einem `<figure>` (darin das lokale `<img>` aus dem Kommentar oben mit nicht-leerem `alt`-Text sowie eine `<figcaption>`) und einem kurzen `<p>`-Vorstellungstext.",
+      "conceptTag": "html:images",
+      "hints": [
+        "Öffne `<main><section id=\"ueber-mich\"><h2>Über mich</h2>...</section></main>`.",
+        "Kopiere für das `<img>` einfach die `data:image/svg+xml;base64,...`-Adresse aus dem Kommentar ganz oben und vergiss nicht `alt=\"...\"` sowie `<figcaption>...</figcaption>`."
+      ],
+      "assertions": [
+        {
+          "id": "p2-a1",
+          "kind": "dom-exists",
+          "selector": "main section#ueber-mich h2",
+          "minCount": 1,
+          "description": "<section id=\"ueber-mich\"> in <main> hat eine <h2>",
+          "failureHint": "Erstelle `<section id=\"ueber-mich\">` mit `<h2>Über mich</h2>` innerhalb von `<main>`."
+        },
+        {
+          "id": "p2-a2",
+          "kind": "dom-exists",
+          "selector": "main section#ueber-mich figure img[alt]:not([alt=''])",
+          "minCount": 1,
+          "description": "Profilbild in <figure> hat ein ausgefülltes alt-Attribut",
+          "failureHint": "Lege `<figure><img src=\"data:image/svg+xml;base64,...\" alt=\"Profilbild\" /><figcaption>...</figcaption></figure>` an."
+        },
+        {
+          "id": "p2-a3",
+          "kind": "code-matches",
+          "file": "index.html",
+          "pattern": "src=[\"']data:image/svg\\+xml",
+          "description": "Das Profilbild nutzt eine lokale SVG-Datenadresse",
+          "failureHint": "Nutze die `data:image/svg+xml;base64,...`-Adresse aus dem Starter-Kommentar als `src`."
+        },
+        {
+          "id": "p2-a4",
+          "kind": "dom-exists",
+          "selector": "main section#ueber-mich figure figcaption",
+          "minCount": 1,
+          "description": "Bildunterschrift <figcaption> ist vorhanden",
+          "failureHint": "Füge `<figcaption>...</figcaption>` innerhalb von `<figure>` hinzu."
+        },
+        {
+          "id": "p2-a5",
+          "kind": "dom-exists",
+          "selector": "main section#ueber-mich p",
+          "minCount": 1,
+          "description": "Ein Vorstellungstext <p> ist vorhanden",
+          "failureHint": "Ergänze einen `<p>`-Absatz über dich in `#ueber-mich`."
+        }
+      ]
+    },
+    {
+      "id": "html-proj-s3",
+      "order": 3,
+      "title": "Fähigkeiten als Liste vorstellen",
+      "instruction": "Ergänze innerhalb von `<main>` eine zweite `<section id=\"faehigkeiten\">` mit einer `<h2>`-Überschrift und einer `<ul>`-Liste mit mindestens **3** `<li>`-Punkten.",
+      "conceptTag": "html:lists",
+      "hints": [
+        "Setze `<section id=\"faehigkeiten\">` direkt nach dem Schließen von `#ueber-mich`, noch vor `</main>`.",
+        "Schreibe eine `<h2>` und darunter `<ul>` mit drei `<li>...</li>`-Einträgen."
+      ],
+      "assertions": [
+        {
+          "id": "p3-a1",
+          "kind": "dom-exists",
+          "selector": "main section#faehigkeiten h2",
+          "minCount": 1,
+          "description": "<section id=\"faehigkeiten\"> enthält eine <h2>",
+          "failureHint": "Füge `<section id=\"faehigkeiten\"><h2>Meine Fähigkeiten</h2>...</section>` in `<main>` ein."
+        },
+        {
+          "id": "p3-a2",
+          "kind": "dom-exists",
+          "selector": "main section#faehigkeiten ul > li",
+          "minCount": 3,
+          "description": "<ul> enthält mindestens 3 <li>-Fähigkeiten",
+          "failureHint": "Liste mindestens drei Fähigkeiten als `<li>...</li>` innerhalb von `<ul>` auf."
+        }
+      ]
+    },
+    {
+      "id": "html-proj-s4",
+      "order": 4,
+      "title": "Barrierefreies Kontaktformular bauen",
+      "instruction": "Füge innerhalb von `<main>` eine `<section id=\"kontakt\">` mit `<h2>` und einem `<form>` hinzu. Das Formular braucht verknüpfte `<label>` + Felder für:\n- Name (`id=\"kontakt-name\"`, `type=\"text\"`)\n- E-Mail (`id=\"kontakt-email\"`, `type=\"email\"`)\n- Nachricht (`<textarea id=\"kontakt-nachricht\">...</textarea>`)\n- sowie `<button type=\"submit\">`.",
+      "conceptTag": "html:forms",
+      "hints": [
+        "Achte bei allen drei Feldern darauf, dass `<label for=\"...\">` exakt zur jeweiligen `id` passt (`kontakt-name`, `kontakt-email`, `kontakt-nachricht`).",
+        "Vergiss am Ende des Formulars nicht `<button type=\"submit\">Nachricht senden</button>`."
+      ],
+      "assertions": [
+        {
+          "id": "p4-a1",
+          "kind": "dom-exists",
+          "selector": "main section#kontakt form label[for='kontakt-name']",
+          "minCount": 1,
+          "description": "<label for=\"kontakt-name\"> ist vorhanden",
+          "failureHint": "Ergänze `<label for=\"kontakt-name\">Name</label>` im Kontaktformular."
+        },
+        {
+          "id": "p4-a2",
+          "kind": "dom-exists",
+          "selector": "main section#kontakt form input#kontakt-name[type='text']",
+          "minCount": 1,
+          "description": "<input id=\"kontakt-name\" type=\"text\"> ist vorhanden",
+          "failureHint": "Füge `<input id=\"kontakt-name\" type=\"text\" required />` hinzu."
+        },
+        {
+          "id": "p4-a3",
+          "kind": "dom-exists",
+          "selector": "main section#kontakt form label[for='kontakt-email']",
+          "minCount": 1,
+          "description": "<label for=\"kontakt-email\"> ist vorhanden",
+          "failureHint": "Ergänze `<label for=\"kontakt-email\">E-Mail</label>`."
+        },
+        {
+          "id": "p4-a4",
+          "kind": "dom-exists",
+          "selector": "main section#kontakt form input#kontakt-email[type='email']",
+          "minCount": 1,
+          "description": "<input id=\"kontakt-email\" type=\"email\"> ist vorhanden",
+          "failureHint": "Füge `<input id=\"kontakt-email\" type=\"email\" required />` hinzu."
+        },
+        {
+          "id": "p4-a5",
+          "kind": "dom-exists",
+          "selector": "main section#kontakt form label[for='kontakt-nachricht']",
+          "minCount": 1,
+          "description": "<label for=\"kontakt-nachricht\"> ist vorhanden",
+          "failureHint": "Ergänze `<label for=\"kontakt-nachricht\">Nachricht</label>`."
+        },
+        {
+          "id": "p4-a6",
+          "kind": "dom-exists",
+          "selector": "main section#kontakt form textarea#kontakt-nachricht",
+          "minCount": 1,
+          "description": "<textarea id=\"kontakt-nachricht\"> ist vorhanden",
+          "failureHint": "Füge `<textarea id=\"kontakt-nachricht\" rows=\"4\"></textarea>` hinzu."
+        },
+        {
+          "id": "p4-a7",
+          "kind": "dom-exists",
+          "selector": "main section#kontakt form button[type='submit']",
+          "minCount": 1,
+          "description": "<button type=\"submit\"> ist vorhanden",
+          "failureHint": "Schließe das Formular mit `<button type=\"submit\">Nachricht senden</button>` ab."
+        }
+      ]
+    },
+    {
+      "id": "html-proj-s5",
+      "order": 5,
+      "title": "Fußbereich mit E-Mail-Link abschließen",
+      "instruction": "Erstelle unterhalb von `</main>` einen `<footer>` mit einem `<p>`-Absatz und einem direkten E-Mail-Link (`<a href=\"mailto:...\">`).",
+      "conceptTag": "html:semantics",
+      "hints": [
+        "Setze `<footer>...</footer>` ganz ans Ende der Datei, außerhalb von `</main>`.",
+        "Schreibe darin zum Beispiel `<p>Erstellt mit CodePfad · <a href=\"mailto:name@beispiel.de\">E-Mail schreiben</a></p>`."
+      ],
+      "assertions": [
+        {
+          "id": "p5-a1",
+          "kind": "dom-exists",
+          "selector": "footer p",
+          "minCount": 1,
+          "description": "<footer> enthält einen <p>-Absatz",
+          "failureHint": "Lege unterhalb von `</main>` ein `<footer><p>...</p></footer>` an."
+        },
+        {
+          "id": "p5-a2",
+          "kind": "dom-exists",
+          "selector": "footer a[href^='mailto:']",
+          "minCount": 1,
+          "description": "<footer> enthält einen mailto:-Link",
+          "failureHint": "Füge im `<footer>` einen Link wie `<a href=\"mailto:name@beispiel.de\">E-Mail schreiben</a>` hinzu."
+        }
+      ]
+    }
+  ]
+}

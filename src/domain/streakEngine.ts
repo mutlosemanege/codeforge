@@ -5,6 +5,7 @@ export interface HeatmapDay {
   count: number;
   cardsReviewed: number;
   testsPassed: number;
+  pathTasksSolved?: number;
   goalMet: boolean;
   level: 0 | 1 | 2 | 3 | 4;
 }
@@ -14,6 +15,7 @@ export interface StreakStats {
   longestStreak: number;
   todayReviewed: number;
   todayTests: number;
+  todayPathTasks?: number;
   isGoalMetToday: boolean;
   heatmapDays: HeatmapDay[];
 }
@@ -53,7 +55,7 @@ function getActivityUnits(activity: DailyActivity | undefined): number {
   if (!activity || activity.is_deleted) {
     return 0;
   }
-  return activity.cardsReviewed + activity.testsPassed;
+  return activity.cardsReviewed + activity.testsPassed + (activity.pathTasksSolved ?? 0);
 }
 
 function computeIntensityLevel(count: number, dailyGoal: number): 0 | 1 | 2 | 3 | 4 {
@@ -75,7 +77,7 @@ function computeIntensityLevel(count: number, dailyGoal: number): 0 | 1 | 2 | 3 
 
 /**
  * Berechnet aktuelle Serie, längste Serie, heutige Statistik und die 84-Tage-Heatmap.
- * Ein Tagesziel gilt als erfüllt, wenn `cardsReviewed + testsPassed >= dailyGoal`.
+ * Ein Tagesziel gilt als erfüllt, wenn `cardsReviewed + testsPassed + pathTasksSolved >= dailyGoal`.
  */
 export function calculateStreakStats(
   activities: Record<string, DailyActivity>,
@@ -86,6 +88,7 @@ export function calculateStreakStats(
   const todayActivity = activities[todayKey];
   const todayReviewed = todayActivity?.cardsReviewed ?? 0;
   const todayTests = todayActivity?.testsPassed ?? 0;
+  const todayPathTasks = todayActivity?.pathTasksSolved ?? 0;
   const isGoalMetToday = getActivityUnits(todayActivity) >= safeGoal;
 
   // Aktuelle Serie: Läuft ab heute (falls Tagesziel heute erfüllt) oder ab gestern,
@@ -129,12 +132,14 @@ export function calculateStreakStats(
     const entry = activities[dateKey];
     const cardsReviewed = entry?.cardsReviewed ?? 0;
     const testsPassed = entry?.testsPassed ?? 0;
+    const pathTasksSolved = entry?.pathTasksSolved ?? 0;
     const count = getActivityUnits(entry);
     heatmapDays.push({
       dateKey,
       count,
       cardsReviewed,
       testsPassed,
+      pathTasksSolved,
       goalMet: count >= safeGoal,
       level: computeIntensityLevel(count, safeGoal),
     });
@@ -145,6 +150,7 @@ export function calculateStreakStats(
     longestStreak,
     todayReviewed,
     todayTests,
+    todayPathTasks,
     isGoalMetToday,
     heatmapDays,
   };

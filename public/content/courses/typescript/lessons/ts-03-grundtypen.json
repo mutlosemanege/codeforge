@@ -1,0 +1,136 @@
+{
+  "id": "ts-03-grundtypen",
+  "unitId": "ts-u1",
+  "courseId": "typescript",
+  "order": 3,
+  "title": "Grundtypen: string, number, boolean",
+  "subtitle": "Deinen Variablen klare Typ-Etiketten geben",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:primitives"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-03-sec-1",
+      "heading": "Drei Bausteine für fast alle Daten",
+      "bodyMarkdown": "Jetzt kommt die Superkraft von TypeScript! Hinter den Variablennamen kannst du mit einem Doppelpunkt `:` schreiben, welche Art von Wert erlaubt ist:\n\n- **`string`**: Zeichenketten (Texte in Anführungszeichen, z. B. `\"Mia\"`)\n- **`number`**: Ganze Zahlen und Kommazahlen mit Punkt (z. B. `42` oder `3.5`)\n- **`boolean`**: Wahrheitswerte – genau `true` (wahr) oder `false` (falsch)",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const vorname: string = \"Mia\";\nconst alter: number = 24;\nconst istOnline: boolean = true;\n\nconsole.log(vorname, alter, istOnline);",
+        "caption": "Jede Variable hat eine klare Typ-Annotation nach dem Doppelpunkt."
+      }
+    },
+    {
+      "id": "ts-03-sec-2",
+      "heading": "Warum Typen dir Ärger ersparen",
+      "bodyMarkdown": "Wenn du versehentlich `\"100\"` (einen Text) statt `100` (eine Zahl) in eine `number`-Variable schreibst, warnt dich TypeScript **sofort beim Tippen** – noch bevor das Programm überhaupt startet.",
+      "callout": {
+        "tone": "warning",
+        "text": "Achtung: `\"true\"` in Anführungszeichen ist ein `string` (Text), kein `boolean`! Ein echter `boolean` steht immer ohne Anführungszeichen: `true` oder `false`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-03-task-1",
+      "type": "parsons",
+      "title": "Typisierte Variablen zusammensetzen",
+      "prompt": "Bringe die Zeilen in eine sinnvolle Reihenfolge, um Kursname, Lektionen-Anzahl, Abschlussstatus und eine Ausgabe zu definieren. Ein Baustein hat einen falschen Typnamen.",
+      "conceptTag": "ts:primitives",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "const kurs: string = \"TypeScript\";", "indentLevel": 0 },
+        { "id": "b2", "code": "const lektionen: number = 20;", "indentLevel": 0 },
+        { "id": "b3", "code": "const gestartet: boolean = true;", "indentLevel": 0 },
+        { "id": "b4", "code": "console.log(kurs, lektionen, gestartet);", "indentLevel": 0 },
+        { "id": "b-dist", "code": "const lektionen: integer = 20;", "indentLevel": 0, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4"],
+      "hints": [
+        "In TypeScript heißt der Zahlentyp immer `number` (nicht `integer`).",
+        "Das `console.log(...)` gehört ganz ans Ende, nachdem alle drei Variablen angelegt wurden."
+      ],
+      "explanation": "In TypeScript stehen genau die drei Grundtypen `string`, `number` und `boolean` zur Verfügung."
+    },
+    {
+      "id": "ts-03-task-2",
+      "type": "fill-blank",
+      "title": "Passende Grundtypen eintragen",
+      "prompt": "Ergänze hinter den Variablennamen jeweils den passenden TypeScript-Typ (`string`, `number` oder `boolean`).",
+      "conceptTag": "ts:primitives",
+      "language": "typescript",
+      "codeTemplate": "const produkt: {{t1}} = \"Kopfhörer\";\nconst preis: {{t2}} = 79.99;\nconst aufLager: {{t3}} = false;",
+      "blanks": [
+        {
+          "id": "t1",
+          "acceptedAnswers": ["string"],
+          "placeholder": "Typ",
+          "caseSensitive": true
+        },
+        {
+          "id": "t2",
+          "acceptedAnswers": ["number"],
+          "placeholder": "Typ",
+          "caseSensitive": true
+        },
+        {
+          "id": "t3",
+          "acceptedAnswers": ["boolean"],
+          "placeholder": "Typ",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Text in Anführungszeichen -> `string`, Kommazahl -> `number`, `false` -> `boolean`."
+      ],
+      "explanation": "Genau so: In TypeScript werden Typnamen komplett kleingeschrieben (`string`, `number`, `boolean`)."
+    },
+    {
+      "id": "ts-03-task-3",
+      "type": "debug",
+      "title": "Typfehler bei Zahl und Boolean beheben",
+      "prompt": "Jemand hat Anführungszeichen zu viel gesetzt, sodass `punkte` und `bereit` fälschlich Texte sind. Entferne die falschen Anführungszeichen, damit TypeScript zufrieden ist!",
+      "conceptTag": "ts:primitives",
+      "language": "typescript",
+      "bugDescription": "`punkte` ist `\"100\"` statt `100` und `bereit` ist `\"true\"` statt `true`.",
+      "starterFiles": {
+        "main.ts": "let punkte: number = \"100\";\nlet bereit: boolean = \"true\";\nconsole.log(punkte, bereit);\n"
+      },
+      "solutionFiles": {
+        "main.ts": "let punkte: number = 100;\nlet bereit: boolean = true;\nconsole.log(punkte, bereit);\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts03-num",
+          "description": "punkte ist eine echte Zahl (100 ohne Anführungszeichen)",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "punkte\\s*:\\s*number\\s*=\\s*100\\b",
+          "failureHint": "Schreibe `let punkte: number = 100;` ohne Anführungszeichen um 100."
+        },
+        {
+          "id": "a-ts03-bool",
+          "description": "bereit ist ein echter boolean (true ohne Anführungszeichen)",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "bereit\\s*:\\s*boolean\\s*=\\s*true\\b",
+          "failureHint": "Schreibe `let bereit: boolean = true;` ohne Anführungszeichen um true."
+        },
+        {
+          "id": "a-ts03-out",
+          "description": "Gibt 100 und true in der Konsole aus",
+          "kind": "stdout-contains",
+          "expected": "100 true",
+          "failureHint": "Behalte `console.log(punkte, bereit);` bei."
+        }
+      ],
+      "hints": [
+        "Zahlen und `true`/`false` stehen nie in Anführungszeichen."
+      ],
+      "explanation": "Ohne Anführungszeichen passen die Werte exakt zu `: number` und `: boolean`."
+    }
+  ],
+  "summary": "Mit `: string`, `: number` und `: boolean` legst du fest, welche Art Wert eine Variable speichern darf."
+}

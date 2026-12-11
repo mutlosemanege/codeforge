@@ -1,0 +1,160 @@
+{
+  "id": "html-04",
+  "unitId": "html-u1",
+  "courseId": "html",
+  "order": 4,
+  "title": "Textbetonung: strong, em und code",
+  "subtitle": "Wichtige Wörter, Betonungen und Code-Schnipsel sinnvoll auszeichnen",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:emphasis"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-04-s1",
+      "heading": "Bedeutung innerhalb von Sätzen zeigen",
+      "bodyMarkdown": "Manchmal möchtest du einzelne Wörter in einem Absatz hervorheben. Dafür gibt es drei besonders nützliche Tags:\n\n- `<strong>` für **starke Wichtigkeit** (z. B. eine Warnung oder Kernaussage – meist fett dargestellt)\n- `<em>` für **sprachliche Betonung** (*Emphasis*, meist kursiv – verändert beim Vorlesen die Satzmelodie)\n- `<code>` für **kurze Code-Ausdrücke** wie `index.html` oder `<h1>` (wird in einer Schreibmaschinenschrift angezeigt)",
+      "codeExample": {
+        "language": "html",
+        "code": "<p>\n  <strong>Wichtig:</strong> Speichere deine Datei als\n  <code>index.html</code> und drücke <em>sofort</em> auf Vorschau.\n</p>",
+        "caption": "Alle drei Elemente dürfen sauber innerhalb eines <p>-Absatzes stehen."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "Beachte die richtige Verschachtelung: Ein Element, das innerhalb eines `<p>` geöffnet wurde, muss auch vor `</p>` wieder geschlossen werden!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-04-t1",
+      "type": "multiple-choice",
+      "title": "Das passende Tag wählen",
+      "prompt": "Du erklärst in einem Satz den Dateinamen `styles.css`. Welches Tag beschreibt diesen Ausdruck inhaltlich am besten?",
+      "conceptTag": "html:emphasis",
+      "hints": [
+        "Es geht weder um eine Warnung noch um gesprochene Betonung, sondern um einen technischen Namen.",
+        "Schau dir die Liste der drei Tags aus der Erklärung noch einmal an."
+      ],
+      "explanation": "`<code>` zeichnet Dateinamen, Befehle und Code-Schnipsel semantisch als Code aus.",
+      "xpReward": 5,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "<code>styles.css</code>",
+          "feedback": "Richtig! Dateinamen und Befehle sind technische Ausdrücke und gehören in `<code>`."
+        },
+        {
+          "id": "opt-b",
+          "label": "<em>styles.css</em>",
+          "feedback": "`<em>` steht für sprachliche Betonung (z. B. *genau dieses* Wort), nicht für technischen Code."
+        },
+        {
+          "id": "opt-c",
+          "label": "<h1>styles.css</h1>",
+          "feedback": "`<h1>` ist eine Seitenüberschrift und darf nicht mitten in einem Satz als Betonung genutzt werden."
+        },
+        {
+          "id": "opt-d",
+          "label": "<strong>styles.css</strong>",
+          "feedback": "`<strong>` markiert besonders wichtige Aussagen oder Warnungen, während `<code>` speziell für Dateinamen und Code gedacht ist."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-a"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-04-t2",
+      "type": "code-extend",
+      "title": "Hinweis im Absatz hervorheben",
+      "prompt": "Erweitere den vorhandenen Absatz in `index.html`: Setze das Wort `Hinweis:` in `<strong>...</strong>` und `Alt + S` in `<code>...</code>`.",
+      "conceptTag": "html:emphasis",
+      "hints": [
+        "Umschließe `Hinweis:` direkt mit `<strong>Hinweis:</strong>`.",
+        "Umschließe `Alt + S` direkt mit `<code>Alt + S</code>`."
+      ],
+      "explanation": "Wunderbar! Jetzt erkennt man auf einen Blick, was besonders wichtig ist und was eine Tastenkombination darstellt.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<p>Hinweis: Mit Alt + S speicherst du deine Arbeit schnell ab.</p>\n",
+        "styles.css": "code {\n  background-color: #f1f5f9;\n  padding: 2px 6px;\n  border-radius: 4px;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<p><strong>Hinweis:</strong> Mit <code>Alt + S</code> speicherst du deine Arbeit schnell ab.</p>\n",
+        "styles.css": "code {\n  background-color: #f1f5f9;\n  padding: 2px 6px;\n  border-radius: 4px;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-text-contains",
+          "selector": "p strong",
+          "expected": "Hinweis:",
+          "description": "„Hinweis:“ steht innerhalb von <strong>",
+          "failureHint": "Setze `<strong>Hinweis:</strong>` um das erste Wort."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-text-contains",
+          "selector": "p code",
+          "expected": "Alt + S",
+          "description": "„Alt + S“ steht innerhalb von <code>",
+          "failureHint": "Setze `<code>Alt + S</code>` um die Tastenkombination."
+        }
+      ]
+    },
+    {
+      "id": "html-04-t3",
+      "type": "debug",
+      "title": "Verschachtelung reparieren",
+      "prompt": "In diesem Absatz sind die Tags über Kreuz geschlossen worden, sodass viel zu viel Text betont wird. Repariere die Verschachtelung von `<p>` und `<em>`.",
+      "conceptTag": "html:emphasis",
+      "bugDescription": "`</p>` steht vor `</em>`, wodurch die Reihenfolge nicht mehr stimmt.",
+      "hints": [
+        "Was zuletzt geöffnet wurde (`<em>`), muss zuerst wieder geschlossen werden (`</em>`).",
+        "Schiebe `</em>` direkt hinter das Wort `wirklich`, noch vor `</p>`."
+      ],
+      "explanation": "Genau so funktioniert saubere Verschachtelung: Immer von innen nach außen schließen!",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<p>Das ist <em>wirklich</p></em> praktisch!\n",
+        "styles.css": "p {\n  font-size: 1.1rem;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<p>Das ist <em>wirklich</em> praktisch!</p>\n",
+        "styles.css": "p {\n  font-size: 1.1rem;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-text-contains",
+          "selector": "p em",
+          "expected": "wirklich",
+          "description": "<em> umschließt „wirklich“ innerhalb von <p>",
+          "failureHint": "Achte darauf, dass `<em>wirklich</em>` komplett innerhalb von `<p>...</p>` liegt."
+        },
+        {
+          "id": "a2",
+          "kind": "code-matches",
+          "file": "index.html",
+          "pattern": "<p>Das ist <em>wirklich</em> praktisch!</p>",
+          "description": "Tags sind sauber von innen nach außen geschlossen",
+          "failureHint": "Schließe erst `</em>` nach `wirklich` und ganz am Ende `</p>`."
+        }
+      ]
+    }
+  ],
+  "summary": "`<strong>` markiert Wichtiges, `<em>` betont Wörter und `<code>` hebt Code hervor. Verschachtelte Tags werden immer von innen nach außen geschlossen."
+}

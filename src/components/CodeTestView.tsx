@@ -14,6 +14,7 @@ import {
   ChevronDown,
   ExternalLink,
   FileCode2,
+  History,
   Lightbulb,
   Play,
   RotateCcw,
@@ -46,6 +47,7 @@ export interface CodeTestViewProps {
   studioOverride: StudioOverride | null;
   onClearOverride: () => void;
   onRecordAttempt: (attempt: TestAttempt) => Promise<TestAttempt>;
+  onOpenHistory?: () => void;
 }
 
 type DesktopOutputPane = 'preview' | 'results';
@@ -144,6 +146,7 @@ export function CodeTestView({
   studioOverride,
   onClearOverride,
   onRecordAttempt,
+  onOpenHistory,
 }: CodeTestViewProps) {
   const [languageFilter, setLanguageFilter] = useState<LanguageId>(
     () => challenges[0]?.language ?? 'javascript',
@@ -539,6 +542,12 @@ export function CodeTestView({
             <kbd>Strg</kbd>+<kbd>Enter</kbd> = Ausführen)
           </p>
         </div>
+        {onOpenHistory && (
+          <button type="button" className="btn btn-sm" onClick={onOpenHistory}>
+            <History size={15} aria-hidden="true" />
+            Test-Historie
+          </button>
+        )}
       </div>
 
       {/* Mobile (< 768px): Kompakte Challenge-Auswahl-Pill + Mimo Segmented Tabs */}

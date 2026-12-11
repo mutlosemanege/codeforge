@@ -1,0 +1,127 @@
+{
+  "id": "ts-16-objekt-arrays",
+  "unitId": "ts-u4",
+  "courseId": "typescript",
+  "order": 4,
+  "title": "Objekt-Arrays filtern & zählen",
+  "subtitle": "Listen vom Typ Todo[] souverän durchsuchen und auswerten",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:object-arrays"],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "ts-16-sec-1",
+      "heading": "Arrays und Interfaces kombinieren: Todo[]",
+      "bodyMarkdown": "Jetzt verbinden wir Einheit 3 und 4! Wenn du hinter ein `interface` eckige Klammern `[]` setzt – etwa `Todo[]` –, erhältst du eine **Liste von Objekten**, die alle exakt zum Bauplan `Todo` passen.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "interface Todo {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nconst todos: Todo[] = [\n  { id: 1, title: \"HTML lernen\", done: true },\n  { id: 2, title: \"TS üben\", done: false },\n];",
+        "caption": "Jeder Eintrag in `todos` besitzt garantiert `id`, `title` und `done`."
+      }
+    },
+    {
+      "id": "ts-16-sec-2",
+      "heading": "Offene Aufgaben zählen und Titel herausziehen",
+      "bodyMarkdown": "Mit `.filter(...)` und `.map(...)` wendest du jetzt direkte Bedingungen auf Objekteigenschaften an:\n\n- `todos.filter((t) => !t.done)` behält nur alle noch **offenen** Todos (`done === false`).\n- `.length` zählt, wie viele das sind.\n- `.map((t) => t.title)` zieht nur die Titel als `string[]` heraus.",
+      "callout": {
+        "tone": "tip",
+        "text": "Da TypeScript weiß, dass `todos` vom Typ `Todo[]` ist, schlägt es dir im Editor nach `t.` sofort `id`, `title` und `done` vor!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-16-task-1",
+      "type": "predict-output",
+      "title": "Offene Todos zählen",
+      "prompt": "Welchen Wert gibt `console.log(offen.length);` aus?",
+      "conceptTag": "ts:object-arrays",
+      "language": "typescript",
+      "code": "interface Todo {\n  title: string;\n  done: boolean;\n}\n\nconst liste: Todo[] = [\n  { title: \"Kaffee\", done: true },\n  { title: \"Code\", done: false },\n  { title: \"Test\", done: false }\n];\n\nconst offen: Todo[] = liste.filter((t) => !t.done);\nconsole.log(offen.length);",
+      "expectedOutput": "2",
+      "hints": [
+        "`!t.done` ist genau dann `true`, wenn `t.done` auf `false` steht."
+      ],
+      "explanation": "Zwei Aufgaben haben `done: false` (`\"Code\"` und `\"Test\"`), daher hat `offen` die Länge `2`."
+    },
+    {
+      "id": "ts-16-task-2",
+      "type": "debug",
+      "title": "Falschen Filter für offene Todos korrigieren",
+      "prompt": "Die Funktion `zaehleOffene(liste: Todo[]): number` soll zählen, wie viele Aufgaben noch **nicht** erledigt sind (`done === false`). Aktuell zählt sie genau falsch herum die erledigten! Behebe den Bug.",
+      "conceptTag": "ts:object-arrays",
+      "language": "typescript",
+      "bugDescription": "Im Filter wird `t.done` statt `!t.done` geprüft.",
+      "starterFiles": {
+        "main.ts": "interface Todo {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nconst aufgaben: Todo[] = [\n  { id: 1, title: \"Planen\", done: true },\n  { id: 2, title: \"Bauen\", done: false },\n  { id: 3, title: \"Prüfen\", done: false },\n];\n\nfunction zaehleOffene(liste: Todo[]): number {\n  return liste.filter((t) => t.done).length;\n}\n\nconsole.log(zaehleOffene(aufgaben));\n"
+      },
+      "solutionFiles": {
+        "main.ts": "interface Todo {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nconst aufgaben: Todo[] = [\n  { id: 1, title: \"Planen\", done: true },\n  { id: 2, title: \"Bauen\", done: false },\n  { id: 3, title: \"Prüfen\", done: false },\n];\n\nfunction zaehleOffene(liste: Todo[]): number {\n  return liste.filter((t) => !t.done).length;\n}\n\nconsole.log(zaehleOffene(aufgaben));\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts16-count",
+          "description": "zaehleOffene(aufgaben) gibt 2 zurück",
+          "kind": "expression-equals",
+          "expression": "zaehleOffene(aufgaben)",
+          "expected": 2,
+          "failureHint": "Prüfe mit `!t.done` auf unerledigte Aufgaben."
+        },
+        {
+          "id": "a-ts16-out",
+          "description": "Gibt 2 in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "2",
+          "trim": true,
+          "failureHint": "Mit `!t.done` bleiben 2 offene Aufgaben übrig."
+        }
+      ],
+      "hints": [
+        "Ein Ausrufezeichen `!` vor `t.done` dreht die Bedingung um: `!t.done` heißt „nicht erledigt“."
+      ],
+      "explanation": "Mit `!t.done` filterst du genau die noch offenen Aufgaben heraus und zählst sie mit `.length`."
+    },
+    {
+      "id": "ts-16-task-3",
+      "type": "code-extend",
+      "title": "Titel aller offenen Aufgaben herausziehen",
+      "prompt": "Erweitere `main.ts` um eine Funktion `offeneTitel(liste: Todo[]): string[]`, die zuerst auf `!t.done` filtert und dann mit `.map((t) => t.title)` nur die Titel zurückgibt. Gib anschließend `offeneTitel(aufgaben).join(\", \")` in der Konsole aus.",
+      "conceptTag": "ts:object-arrays",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "interface Todo {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nconst aufgaben: Todo[] = [\n  { id: 1, title: \"Lesen\", done: true },\n  { id: 2, title: \"Üben\", done: false },\n  { id: 3, title: \"Feiern\", done: false },\n];\n\n// Schreibe function offeneTitel(liste: Todo[]): string[]\n"
+      },
+      "solutionFiles": {
+        "main.ts": "interface Todo {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nconst aufgaben: Todo[] = [\n  { id: 1, title: \"Lesen\", done: true },\n  { id: 2, title: \"Üben\", done: false },\n  { id: 3, title: \"Feiern\", done: false },\n];\n\nfunction offeneTitel(liste: Todo[]): string[] {\n  return liste.filter((t) => !t.done).map((t) => t.title);\n}\n\nconsole.log(offeneTitel(aufgaben).join(\", \"));\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts16-fn",
+          "description": "offeneTitel(aufgaben) liefert [\"Üben\", \"Feiern\"]",
+          "kind": "expression-equals",
+          "expression": "offeneTitel(aufgaben).join(\", \")",
+          "expected": "Üben, Feiern",
+          "failureHint": "Kombiniere `liste.filter((t) => !t.done).map((t) => t.title)`."
+        },
+        {
+          "id": "a-ts16-out",
+          "description": "Gibt \"Üben, Feiern\" in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "Üben, Feiern",
+          "trim": true,
+          "failureHint": "Rufe `console.log(offeneTitel(aufgaben).join(\", \"));` auf."
+        }
+      ],
+      "hints": [
+        "Du kannst `.filter(...)` und `.map(...)` direkt hintereinander verketten.",
+        "`return liste.filter((t) => !t.done).map((t) => t.title);`"
+      ],
+      "explanation": "Genau so arbeitet man in echten Web-Apps mit Datenmodellen – ab der nächsten Einheit verbinden wir das mit HTML und dem Browser!"
+    }
+  ],
+  "summary": "Mit `Todo[]`, `.filter(...)` und `.map(...)` wertest du Objekt-Listen typsicher und kompakt aus."
+}

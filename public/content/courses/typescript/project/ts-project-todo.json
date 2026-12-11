@@ -1,0 +1,156 @@
+{
+  "id": "ts-project-todo",
+  "courseId": "typescript",
+  "unitId": "ts-u5",
+  "title": "Interaktive To-do-Liste",
+  "description": "Baue Schritt für Schritt eine echte, typsichere To-do-App mit eigenem Todo-Interface, dynamischem DOM-Rendering, Formular-Eingabe, Abhaken, Löschen und Filter.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 25,
+  "conceptTags": [
+    "ts:interfaces",
+    "ts:object-arrays",
+    "ts:dom-query",
+    "ts:events-click",
+    "ts:inputs-forms",
+    "ts:create-element"
+  ],
+  "xpReward": 120,
+  "solutionUnlockAfterAttempts": 1,
+  "starterFiles": {
+    "index.html": "<main class=\"todo-app\">\n  <header class=\"todo-header\">\n    <h1>Meine To-do-Liste</h1>\n    <p class=\"subtitle\">Organisiere deine Aufgaben mit TypeScript</p>\n  </header>\n\n  <form id=\"todo-form\" class=\"todo-form\">\n    <input id=\"todo-input\" type=\"text\" placeholder=\"Neue Aufgabe eingeben...\" />\n    <button type=\"submit\">Hinzufügen</button>\n  </form>\n\n  <div class=\"toolbar\">\n    <span id=\"todo-count\" class=\"todo-count\">0 offen</span>\n    <div class=\"filters\">\n      <button id=\"filter-all\" type=\"button\" class=\"filter-btn active\">Alle</button>\n      <button id=\"filter-open\" type=\"button\" class=\"filter-btn\">Offen</button>\n    </div>\n  </div>\n\n  <ul id=\"todo-list\" class=\"todo-list\"></ul>\n</main>",
+    "styles.css": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  background-color: #f5f5f7;\n  color: #1d1d1f;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  padding: 24px;\n}\n\n.todo-app {\n  max-width: 520px;\n  margin: 0 auto;\n  background-color: #ffffff;\n  border: 1px solid #e5e5ea;\n  border-radius: 16px;\n  padding: 24px;\n  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);\n}\n\n.todo-header h1 {\n  margin: 0;\n  font-size: 22px;\n}\n\n.subtitle {\n  margin: 4px 0 18px;\n  color: #6e6e73;\n  font-size: 14px;\n}\n\n.todo-form {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 16px;\n}\n\n#todo-input {\n  flex: 1;\n  padding: 10px 12px;\n  border: 1px solid #d2d2d7;\n  border-radius: 10px;\n  font-size: 14px;\n}\n\n.todo-form button {\n  padding: 10px 16px;\n  border: none;\n  border-radius: 10px;\n  background-color: #0a84ff;\n  color: #ffffff;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.toolbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n  font-size: 14px;\n}\n\n.todo-count {\n  color: #515154;\n  font-weight: 500;\n}\n\n.filters {\n  display: flex;\n  gap: 6px;\n}\n\n.filter-btn {\n  padding: 6px 12px;\n  border: 1px solid #d2d2d7;\n  border-radius: 8px;\n  background-color: #ffffff;\n  cursor: pointer;\n  font-size: 13px;\n}\n\n.filter-btn.active {\n  background-color: #0a84ff;\n  border-color: #0a84ff;\n  color: #ffffff;\n}\n\n.todo-list {\n  list-style: none;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.todo-item {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 10px 12px;\n  border: 1px solid #e5e5ea;\n  border-radius: 10px;\n  cursor: pointer;\n}\n\n.todo-item.done .todo-title {\n  text-decoration: line-through;\n  color: #8e8e93;\n}\n\n.delete-btn {\n  padding: 4px 10px;\n  border: 1px solid #ffd1d1;\n  border-radius: 6px;\n  background-color: #fff2f2;\n  color: #c62828;\n  font-size: 12px;\n  cursor: pointer;\n}\n",
+    "main.ts": "// Schritt 1: Definiere hier `interface Todo` und deine Start-Todos\n\n"
+  },
+  "solutionFiles": {
+    "index.html": "<main class=\"todo-app\">\n  <header class=\"todo-header\">\n    <h1>Meine To-do-Liste</h1>\n    <p class=\"subtitle\">Organisiere deine Aufgaben mit TypeScript</p>\n  </header>\n\n  <form id=\"todo-form\" class=\"todo-form\">\n    <input id=\"todo-input\" type=\"text\" placeholder=\"Neue Aufgabe eingeben...\" />\n    <button type=\"submit\">Hinzufügen</button>\n  </form>\n\n  <div class=\"toolbar\">\n    <span id=\"todo-count\" class=\"todo-count\">0 offen</span>\n    <div class=\"filters\">\n      <button id=\"filter-all\" type=\"button\" class=\"filter-btn active\">Alle</button>\n      <button id=\"filter-open\" type=\"button\" class=\"filter-btn\">Offen</button>\n    </div>\n  </div>\n\n  <ul id=\"todo-list\" class=\"todo-list\"></ul>\n</main>",
+    "styles.css": "* {\n  box-sizing: border-box;\n}\n\nbody {\n  background-color: #f5f5f7;\n  color: #1d1d1f;\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  padding: 24px;\n}\n\n.todo-app {\n  max-width: 520px;\n  margin: 0 auto;\n  background-color: #ffffff;\n  border: 1px solid #e5e5ea;\n  border-radius: 16px;\n  padding: 24px;\n  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);\n}\n\n.todo-header h1 {\n  margin: 0;\n  font-size: 22px;\n}\n\n.subtitle {\n  margin: 4px 0 18px;\n  color: #6e6e73;\n  font-size: 14px;\n}\n\n.todo-form {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 16px;\n}\n\n#todo-input {\n  flex: 1;\n  padding: 10px 12px;\n  border: 1px solid #d2d2d7;\n  border-radius: 10px;\n  font-size: 14px;\n}\n\n.todo-form button {\n  padding: 10px 16px;\n  border: none;\n  border-radius: 10px;\n  background-color: #0a84ff;\n  color: #ffffff;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.toolbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 14px;\n  font-size: 14px;\n}\n\n.todo-count {\n  color: #515154;\n  font-weight: 500;\n}\n\n.filters {\n  display: flex;\n  gap: 6px;\n}\n\n.filter-btn {\n  padding: 6px 12px;\n  border: 1px solid #d2d2d7;\n  border-radius: 8px;\n  background-color: #ffffff;\n  cursor: pointer;\n  font-size: 13px;\n}\n\n.filter-btn.active {\n  background-color: #0a84ff;\n  border-color: #0a84ff;\n  color: #ffffff;\n}\n\n.todo-list {\n  list-style: none;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.todo-item {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 10px 12px;\n  border: 1px solid #e5e5ea;\n  border-radius: 10px;\n  cursor: pointer;\n}\n\n.todo-item.done .todo-title {\n  text-decoration: line-through;\n  color: #8e8e93;\n}\n\n.delete-btn {\n  padding: 4px 10px;\n  border: 1px solid #ffd1d1;\n  border-radius: 6px;\n  background-color: #fff2f2;\n  color: #c62828;\n  font-size: 12px;\n  cursor: pointer;\n}\n",
+    "main.ts": "interface Todo {\n  id: number;\n  title: string;\n  done: boolean;\n}\n\nlet todos: Todo[] = [\n  { id: 1, title: \"TypeScript lernen\", done: false },\n  { id: 2, title: \"Erste Web-App bauen\", done: true },\n];\n\nlet nextId: number = 3;\nlet activeFilter: \"all\" | \"open\" = \"all\";\n\nconsole.log(todos);\n\nconst todoForm = document.querySelector(\"#todo-form\");\nconst todoInput = document.querySelector(\"#todo-input\") as HTMLInputElement | null;\nconst todoList = document.querySelector(\"#todo-list\");\nconst todoCount = document.querySelector(\"#todo-count\");\nconst filterAllBtn = document.querySelector(\"#filter-all\");\nconst filterOpenBtn = document.querySelector(\"#filter-open\");\n\nfunction renderTodos(): void {\n  if (todoList === null || todoCount === null) return;\n\n  todoList.innerHTML = \"\";\n  const visibleTodos: Todo[] = activeFilter === \"open\" ? todos.filter((t) => !t.done) : todos;\n\n  for (const todo of visibleTodos) {\n    const li = document.createElement(\"li\");\n    li.className = todo.done ? \"todo-item done\" : \"todo-item\";\n\n    const titleSpan = document.createElement(\"span\");\n    titleSpan.className = \"todo-title\";\n    titleSpan.textContent = todo.title;\n\n    const deleteBtn = document.createElement(\"button\");\n    deleteBtn.type = \"button\";\n    deleteBtn.className = \"delete-btn\";\n    deleteBtn.textContent = \"Löschen\";\n\n    li.addEventListener(\"click\", (event) => {\n      const target = event.target as HTMLElement | null;\n      if (target !== null && target.tagName === \"BUTTON\") return;\n      todo.done = !todo.done;\n      renderTodos();\n    });\n\n    deleteBtn.addEventListener(\"click\", (event) => {\n      event.stopPropagation();\n      todos = todos.filter((item) => item.id !== todo.id);\n      renderTodos();\n    });\n\n    li.appendChild(titleSpan);\n    li.appendChild(deleteBtn);\n    todoList.appendChild(li);\n  }\n\n  const openCount: number = todos.filter((t) => !t.done).length;\n  todoCount.textContent = `${openCount} offen`;\n}\n\nif (todoForm !== null && todoInput !== null) {\n  todoForm.addEventListener(\"submit\", (event) => {\n    event.preventDefault();\n    const title: string = todoInput.value.trim();\n    if (title.length === 0) return;\n\n    todos.push({ id: nextId, title, done: false });\n    nextId++;\n    todoInput.value = \"\";\n    renderTodos();\n  });\n}\n\nif (filterAllBtn !== null && filterOpenBtn !== null) {\n  filterAllBtn.addEventListener(\"click\", () => {\n    activeFilter = \"all\";\n    filterAllBtn.classList.add(\"active\");\n    filterOpenBtn.classList.remove(\"active\");\n    renderTodos();\n  });\n\n  filterOpenBtn.addEventListener(\"click\", () => {\n    activeFilter = \"open\";\n    filterOpenBtn.classList.add(\"active\");\n    filterAllBtn.classList.remove(\"active\");\n    renderTodos();\n  });\n}\n\nrenderTodos();\n"
+  },
+  "steps": [
+    {
+      "id": "ts-proj-step-1",
+      "order": 1,
+      "title": "Datenmodell & Start-Todos anlegen",
+      "instruction": "Definiere in `main.ts` ein `interface Todo` mit `id: number`, `title: string` und `done: boolean`. Lege anschließend ein Array `todos: Todo[]` mit mindestens zwei Start-Aufgaben an (z. B. eine offen, eine erledigt) und gib `todos` per `console.log(todos);` in der Konsole aus.",
+      "conceptTag": "ts:interfaces",
+      "hints": [
+        "Schreibe `interface Todo { id: number; title: string; done: boolean; }` ganz oben in `main.ts`.",
+        "Nutze `let todos: Todo[] = [ { id: 1, title: \"...\", done: false }, { id: 2, title: \"...\", done: true } ];` (mit `let`, damit wir die Liste später filtern/löschen können)."
+      ],
+      "assertions": [
+        {
+          "id": "ts-p1-iface",
+          "description": "Definiert interface Todo mit id, title und done",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "interface\\s+Todo\\s*\\{[\\s\\S]*id\\s*:\\s*number[\\s\\S]*title\\s*:\\s*string[\\s\\S]*done\\s*:\\s*boolean",
+          "failureHint": "Definiere `interface Todo` mit den Feldern `id: number`, `title: string` und `done: boolean`."
+        },
+        {
+          "id": "ts-p1-array",
+          "description": "Legt typisiertes Array todos: Todo[] an und gibt es aus",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "todos\\s*:\\s*Todo\\[\\][\\s\\S]*console\\.log\\(",
+          "failureHint": "Lege `todos: Todo[]` mit Start-Einträgen an und rufe `console.log(todos);` auf."
+        }
+      ]
+    },
+    {
+      "id": "ts-proj-step-2",
+      "order": 2,
+      "title": "Start-Todos rendern & Zähler aktualisieren",
+      "instruction": "Schreibe eine Funktion `renderTodos(): void`: Leere `#todo-list` (`innerHTML = \"\"`), erzeuge für jedes Todo ein `<li>` (mit Klasse `.todo-item`, plus `.done` falls `todo.done` wahr ist) samt Titeltext und hänge es per `appendChild` an `#todo-list`. Aktualisiere außerdem `#todo-count` (z. B. `` `${openCount} offen` ``) und rufe `renderTodos();` am Dateiende auf.",
+      "conceptTag": "ts:create-element",
+      "hints": [
+        "Suche `#todo-list` und `#todo-count` mit `document.querySelector`.",
+        "Zähle die offenen Aufgaben über `todos.filter((t) => !t.done).length`."
+      ],
+      "assertions": [
+        {
+          "id": "ts-p2-fn",
+          "description": "Definiert function renderTodos()",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "function\\s+renderTodos\\s*\\(",
+          "failureHint": "Lege `function renderTodos(): void { ... }` an und rufe sie am Ende auf."
+        },
+        {
+          "id": "ts-p2-dom",
+          "description": "Rendert mindestens 2 <li>-Elemente in #todo-list und zeigt offene Anzahl in #todo-count",
+          "kind": "custom-script",
+          "script": "const list = document.querySelector('#todo-list'); const count = document.querySelector('#todo-count'); if (!list || !count) throw new Error('#todo-list oder #todo-count fehlt'); const items = list.querySelectorAll('li'); if (items.length < 2) throw new Error('Mindestens 2 Start-Todos als <li> in #todo-list erwartet, gefunden: ' + items.length); if (!/\\d+/.test(count.textContent || '')) throw new Error('#todo-count muss eine Zahl enthalten'); return true;",
+          "failureHint": "Rufe `renderTodos();` auf, damit beim Laden direkt alle Start-Todos in `#todo-list` stehen und `#todo-count` aktualisiert wird."
+        }
+      ]
+    },
+    {
+      "id": "ts-proj-step-3",
+      "order": 3,
+      "title": "Neue Aufgaben per Formular hinzufügen",
+      "instruction": "Hänge einen `submit`-Event-Listener an `#todo-form`: Stoppe das Neuladen mit `event.preventDefault()`, lies `todoInput.value.trim()` aus (`HTMLInputElement | null`), ignoriere leere Eingaben, füge ein neues `Todo`-Objekt in `todos` ein, leere `#todo-input` (`value = \"\"`) und rufe `renderTodos()` auf.",
+      "conceptTag": "ts:inputs-forms",
+      "hints": [
+        "Typisiere das Eingabefeld mit `as HTMLInputElement | null`.",
+        "Prüfe `if (title.length === 0) return;` direkt nach `.trim()`, damit leere Aufgaben übersprungen werden."
+      ],
+      "assertions": [
+        {
+          "id": "ts-p3-submit",
+          "description": "Formular fügt neue Aufgabe hinzu, ignoriert leere Eingaben und leert #todo-input",
+          "kind": "custom-script",
+          "script": "const form = document.querySelector('#todo-form'); const input = document.querySelector('#todo-input'); const list = document.querySelector('#todo-list'); if (!form || !input || !list) throw new Error('Formular-Elemente fehlen'); const beforeCount = list.querySelectorAll('li').length; input.value = '   '; form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); if (list.querySelectorAll('li').length !== beforeCount) throw new Error('Leere Eingaben dürfen kein Todo hinzufügen'); input.value = 'Tests schreiben'; const ev = new Event('submit', { bubbles: true, cancelable: true }); form.dispatchEvent(ev); if (!ev.defaultPrevented) throw new Error('event.preventDefault() fehlt beim submit'); const afterItems = Array.from(list.querySelectorAll('li')); if (afterItems.length !== beforeCount + 1) throw new Error('Neues Todo wurde nicht in #todo-list gerendert'); if (!afterItems.some((li) => (li.textContent || '').indexOf('Tests schreiben') !== -1)) throw new Error('Text \"Tests schreiben\" fehlt in #todo-list'); if (input.value !== '') throw new Error('#todo-input muss nach dem Absenden geleert werden'); return true;",
+          "failureHint": "Prüfe `event.preventDefault()`, `if (title.length === 0) return;`, `todos.push(...)`, `todoInput.value = \"\"` und `renderTodos()`."
+        }
+      ]
+    },
+    {
+      "id": "ts-proj-step-4",
+      "order": 4,
+      "title": "Aufgaben per Klick abhaken (.done)",
+      "instruction": "Hänge in `renderTodos()` an jedes `<li>` einen `click`-Listener, der `todo.done = !todo.done;` umschaltet und anschließend `renderTodos()` aufruft. Achte darauf, dass erledigte Todos auf dem `<li>` die CSS-Klasse `done` erhalten und `#todo-count` jeweils nur die noch offenen Aufgaben zählt.",
+      "conceptTag": "ts:events-click",
+      "hints": [
+        "Mit `li.className = todo.done ? \"todo-item done\" : \"todo-item\";` (oder `li.classList.toggle(\"done\", todo.done)`) wird `.done` sauber gesetzt.",
+        "Wenn du später in Schritt 5 einen Löschen-Button im `<li>` ergänzt, achte darauf, Button-Klicks nicht als Abhaken zu werten."
+      ],
+      "assertions": [
+        {
+          "id": "ts-p4-toggle",
+          "description": "Klick auf ein <li> schaltet .done um und aktualisiert den offenen Zähler",
+          "kind": "custom-script",
+          "script": "const list = document.querySelector('#todo-list'); const countEl = document.querySelector('#todo-count'); if (!list || !countEl) throw new Error('Elemente fehlen'); const items = Array.from(list.querySelectorAll('li')); const openIdx = items.findIndex((li) => !li.classList.contains('done')); if (openIdx === -1) throw new Error('Mindestens ein offenes Todo ohne Klasse .done erwartet'); const matchBefore = (countEl.textContent || '').match(/\\d+/); if (!matchBefore) throw new Error('#todo-count zeigt keine Zahl'); const openBefore = parseInt(matchBefore[0], 10); items[openIdx].click(); const after1 = Array.from(list.querySelectorAll('li')); if (!after1[openIdx].classList.contains('done')) throw new Error('Nach Klick fehlt Klasse .done auf dem <li>'); const matchAfter1 = (countEl.textContent || '').match(/\\d+/); if (!matchAfter1 || parseInt(matchAfter1[0], 10) !== openBefore - 1) throw new Error('#todo-count muss um 1 sinken'); after1[openIdx].click(); const after2 = Array.from(list.querySelectorAll('li')); if (after2[openIdx].classList.contains('done')) throw new Error('Zweiter Klick muss .done wieder entfernen'); return true;",
+          "failureHint": "Setze im `click`-Handler des `<li>` `todo.done = !todo.done; renderTodos();` und vergib die Klasse `done`, wenn `todo.done` wahr ist."
+        }
+      ]
+    },
+    {
+      "id": "ts-proj-step-5",
+      "order": 5,
+      "title": "Löschen-Button pro Eintrag & Filter (Alle / Offen)",
+      "instruction": "Ergänze in `renderTodos()` für jedes Todo einen Löschen-`<button>` im `<li>`, der das Todo aus `todos` entfernt (`todos = todos.filter(...)`) und neu rendert (mit `event.stopPropagation()`, damit kein Klick aufs `<li>` ausgelöst wird). Verbinde außerdem `#filter-all` und `#filter-open` so, dass `#filter-open` nur noch unerledigte Todos anzeigt und `#filter-all` wieder alle.",
+      "conceptTag": "ts:object-arrays",
+      "hints": [
+        "Speichere den aktiven Filter in `let activeFilter: \"all\" | \"open\" = \"all\";`.",
+        "Nutze in `renderTodos()`: `const visibleTodos = activeFilter === \"open\" ? todos.filter((t) => !t.done) : todos;`.",
+        "Im Löschen-Button: `event.stopPropagation(); todos = todos.filter((item) => item.id !== todo.id); renderTodos();`"
+      ],
+      "assertions": [
+        {
+          "id": "ts-p5-filter",
+          "description": "Filter-Buttons #filter-all und #filter-open schalten die Ansicht um",
+          "kind": "custom-script",
+          "script": "const list = document.querySelector('#todo-list'); const fAll = document.querySelector('#filter-all'); const fOpen = document.querySelector('#filter-open'); if (!list || !fAll || !fOpen) throw new Error('Filter-Buttons oder Liste fehlen'); fAll.click(); let allItems = Array.from(list.querySelectorAll('li')); if (allItems.length < 2) throw new Error('Zu wenige Todos zum Testen des Filters'); if (!allItems.some((li) => li.classList.contains('done'))) { allItems[0].click(); allItems = Array.from(list.querySelectorAll('li')); } const total = allItems.length; const doneCount = allItems.filter((li) => li.classList.contains('done')).length; const expectedOpen = total - doneCount; fOpen.click(); const openItems = Array.from(list.querySelectorAll('li')); if (openItems.length !== expectedOpen) throw new Error('#filter-open sollte ' + expectedOpen + ' offene Todos zeigen, zeigt aber ' + openItems.length); if (openItems.some((li) => li.classList.contains('done'))) throw new Error('#filter-open darf keine erledigten Todos zeigen'); fAll.click(); if (list.querySelectorAll('li').length !== total) throw new Error('#filter-all muss wieder alle Todos zeigen'); return true;",
+          "failureHint": "Prüfe in `renderTodos()`, ob `activeFilter === \"open\"` gilt, und filtere dann `todos.filter((t) => !t.done)`."
+        },
+        {
+          "id": "ts-p5-delete",
+          "description": "Löschen-Button im <li> entfernt genau dieses Todo",
+          "kind": "custom-script",
+          "script": "const list = document.querySelector('#todo-list'); const fAll = document.querySelector('#filter-all'); if (!list) throw new Error('#todo-list fehlt'); if (fAll) fAll.click(); const before = list.querySelectorAll('li').length; if (before === 0) throw new Error('Keine Todos zum Löschen vorhanden'); const firstBtn = list.querySelector('li button'); if (!firstBtn) throw new Error('Kein Löschen-Button im <li> gefunden'); firstBtn.click(); const after = list.querySelectorAll('li').length; if (after !== before - 1) throw new Error('Nach Klick auf Löschen erwartet: ' + (before - 1) + ' Einträge, gefunden: ' + after); return true;",
+          "failureHint": "Füge jedem `<li>` ein `<button>`-Element hinzu, das per `todos = todos.filter(...)` den Eintrag löscht und `renderTodos()` aufruft."
+        }
+      ]
+    }
+  ]
+}

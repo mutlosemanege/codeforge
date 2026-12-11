@@ -1,5 +1,3 @@
-@layer reset, tokens, layout, components, utilities;
-
 @import './tokens.css';
 
 /*
@@ -254,6 +252,37 @@
     .mobile-bottom-nav,
     .mobile-nav {
       display: none;
+    }
+  }
+
+  .app-main:has(.path-workspace-shell) {
+    max-width: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .path-workspace-shell {
+    flex: 1 1 auto;
+    min-height: calc(100dvh - var(--header-height) - var(--mobile-nav-height));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .app-shell.mobile-focus-active .path-workspace-shell {
+    min-height: calc(100dvh - var(--header-height));
+  }
+
+  @media (min-width: 768px) {
+    .app-main:has(.path-workspace-shell) {
+      overflow: hidden;
+    }
+
+    .path-workspace-shell {
+      height: calc(100dvh - var(--header-height) - 1px);
+      min-height: 540px;
+      overflow: hidden;
     }
   }
 
@@ -617,6 +646,12 @@
       border-color: rgb(255 255 255 / 0.28);
       color: inherit;
     }
+  }
+
+  button.text-white kbd {
+    background: rgb(0 0 0 / 0.2);
+    border-color: rgb(255 255 255 / 0.3);
+    color: #ffffff;
   }
 
   .btn-success {

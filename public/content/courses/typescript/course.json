@@ -1,0 +1,110 @@
+{
+  "id": "typescript",
+  "title": "TypeScript – JavaScript mit Typen",
+  "shortTitle": "TypeScript",
+  "description": "Lerne von Grund auf, wie du mit Variablen, klaren Typen, Bedingungen, Schleifen, Funktionen und dem DOM interaktive Web-Logik programmierst.",
+  "accentColor": "#0a84ff",
+  "icon": "FileCode2",
+  "estimatedHours": 2,
+  "prerequisites": ["html", "css"],
+  "units": [
+    {
+      "id": "ts-u1",
+      "courseId": "typescript",
+      "order": 1,
+      "title": "JS-Grundlagen & erste Typen",
+      "description": "Gib erste Meldungen in der Konsole aus, speichere Werte in Variablen und schütze deinen Code mit den Grundtypen string, number und boolean.",
+      "conceptTags": [
+        "ts:console-log",
+        "ts:const-let",
+        "ts:primitives",
+        "ts:operators",
+        "ts:template-strings"
+      ],
+      "lessonFiles": [
+        "lessons/ts-01-console-log.json",
+        "lessons/ts-02-const-let.json",
+        "lessons/ts-03-grundtypen.json",
+        "lessons/ts-04-operatoren-templates.json"
+      ]
+    },
+    {
+      "id": "ts-u2",
+      "courseId": "typescript",
+      "order": 2,
+      "title": "Bedingungen & Logik",
+      "description": "Vergleiche Werte sicher, triff Entscheidungen mit if/else, verknüpfe Bedingungen logisch und fange mögliche null-Werte sauber ab.",
+      "conceptTags": [
+        "ts:comparisons",
+        "ts:if-else",
+        "ts:logical-operators",
+        "ts:union-null"
+      ],
+      "lessonFiles": [
+        "lessons/ts-05-vergleiche.json",
+        "lessons/ts-06-if-else.json",
+        "lessons/ts-07-logik.json",
+        "lessons/ts-08-union-null.json"
+      ]
+    },
+    {
+      "id": "ts-u3",
+      "courseId": "typescript",
+      "order": 3,
+      "title": "Arrays & Schleifen",
+      "description": "Verwalte typisierte Listen, durchlaufe Einträge automatisch mit Schleifen und verwandle oder filtere Daten mit Array-Methoden.",
+      "conceptTags": [
+        "ts:arrays",
+        "ts:for-of",
+        "ts:for-while",
+        "ts:array-methods"
+      ],
+      "lessonFiles": [
+        "lessons/ts-09-arrays.json",
+        "lessons/ts-10-for-of.json",
+        "lessons/ts-11-for-while.json",
+        "lessons/ts-12-array-methoden.json"
+      ]
+    },
+    {
+      "id": "ts-u4",
+      "courseId": "typescript",
+      "order": 4,
+      "title": "Funktionen & Interfaces",
+      "description": "Strukturiere Logik in wiederverwendbare Funktionen, beschreibe Objekte mit Interfaces und arbeite sicher mit Listen aus Objekten.",
+      "conceptTags": [
+        "ts:functions",
+        "ts:arrow-functions",
+        "ts:interfaces",
+        "ts:object-arrays"
+      ],
+      "lessonFiles": [
+        "lessons/ts-13-funktionen.json",
+        "lessons/ts-14-arrow-functions.json",
+        "lessons/ts-15-objekte-interfaces.json",
+        "lessons/ts-16-objekt-arrays.json"
+      ]
+    },
+    {
+      "id": "ts-u5",
+      "courseId": "typescript",
+      "order": 5,
+      "title": "DOM & Events im Browser",
+      "description": "Verbinde dein TypeScript mit HTML und CSS: Lies Elemente aus, reagiere auf Klicks und Formulare und baue dynamische Listen.",
+      "conceptTags": [
+        "ts:dom-query",
+        "ts:events-click",
+        "ts:inputs-forms",
+        "ts:create-element"
+      ],
+      "lessonFiles": [
+        "lessons/ts-17-dom-query.json",
+        "lessons/ts-18-events-click.json",
+        "lessons/ts-19-inputs-forms.json",
+        "lessons/ts-20-elemente-erzeugen.json"
+      ],
+      "miniProjectId": "ts-project-todo"
+    }
+  ],
+  "miniProjectFiles": ["project/ts-project-todo.json"]
+}

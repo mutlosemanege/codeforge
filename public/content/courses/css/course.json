@@ -1,0 +1,99 @@
+{
+  "id": "css",
+  "title": "CSS – Webseiten gestalten",
+  "shortTitle": "CSS",
+  "description": "Lerne Schritt für Schritt, wie du HTML-Seiten mit Farben, Abständen, Flexbox, Grid, CSS-Variablen und sanften Effekten modern gestaltest.",
+  "accentColor": "#0a84ff",
+  "icon": "Palette",
+  "estimatedHours": 2,
+  "prerequisites": ["html"],
+  "units": [
+    {
+      "id": "css-u1",
+      "courseId": "css",
+      "order": 1,
+      "title": "Farben, Schriften & Selektoren",
+      "description": "Verstehe den Aufbau von CSS-Regeln und gestalte Texte, Farben, Klassen und IDs gezielt.",
+      "conceptTags": [
+        "css:rules",
+        "css:colors",
+        "css:classes",
+        "css:ids",
+        "css:typography",
+        "css:cascade"
+      ],
+      "lessonFiles": [
+        "lessons/css-01-regeln.json",
+        "lessons/css-02-farben.json",
+        "lessons/css-03-klassen-ids.json",
+        "lessons/css-04-typografie.json",
+        "lessons/css-05-kaskade.json"
+      ]
+    },
+    {
+      "id": "css-u2",
+      "courseId": "css",
+      "order": 2,
+      "title": "Abstände, Rahmen & Box-Modell",
+      "description": "Bringe Ordnung auf deine Seite: Gib Elementen Luft mit Padding und Margin, zeichne Rahmen und meistere das Box-Modell.",
+      "conceptTags": [
+        "css:padding",
+        "css:margin",
+        "css:border",
+        "css:border-radius",
+        "css:box-sizing"
+      ],
+      "lessonFiles": [
+        "lessons/css-06-padding.json",
+        "lessons/css-07-margin.json",
+        "lessons/css-08-border-radius.json",
+        "lessons/css-09-box-sizing.json"
+      ]
+    },
+    {
+      "id": "css-u3",
+      "courseId": "css",
+      "order": 3,
+      "title": "Moderne Layouts mit Flexbox & Grid",
+      "description": "Ordne Navigationen, Karten und mehrspaltige Galerien mühelos mit Flexbox und CSS Grid an.",
+      "conceptTags": [
+        "css:flexbox",
+        "css:justify-content",
+        "css:align-items",
+        "css:gap",
+        "css:flex-direction",
+        "css:grid"
+      ],
+      "lessonFiles": [
+        "lessons/css-10-flexbox-start.json",
+        "lessons/css-11-justify-content.json",
+        "lessons/css-12-align-items-gap.json",
+        "lessons/css-13-flex-direction-wrap.json",
+        "lessons/css-14-grid-grundlagen.json"
+      ]
+    },
+    {
+      "id": "css-u4",
+      "courseId": "css",
+      "order": 4,
+      "title": "Interaktion, Variablen & Responsive Design",
+      "description": "Verleihe deiner Website lebendige Zustände, wiederverwendbare Variablen und ein Layout für jedes Display.",
+      "conceptTags": [
+        "css:hover",
+        "css:focus-visible",
+        "css:box-shadow",
+        "css:transition",
+        "css:variables",
+        "css:responsive"
+      ],
+      "lessonFiles": [
+        "lessons/css-15-interaktive-zustaende.json",
+        "lessons/css-16-schatten-uebergaenge.json",
+        "lessons/css-17-variablen.json",
+        "lessons/css-18-responsive.json"
+      ],
+      "miniProjectId": "css-project-card"
+    }
+  ],
+  "miniProjectFiles": ["project/css-project-card.json"]
+}

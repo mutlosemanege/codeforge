@@ -1,0 +1,134 @@
+{
+  "id": "css-04-typografie",
+  "unitId": "css-u1",
+  "courseId": "css",
+  "order": 4,
+  "title": "Schriftgröße, Gewicht und Zeilenhöhe",
+  "subtitle": "Texte mit font-size, font-weight und line-height gut lesbar machen",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:typography", "css:font-size"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-04-sec-1",
+      "heading": "Größe und Stärke festlegen",
+      "bodyMarkdown": "Gute Typografie sorgt dafür, dass deine Nutzer Texte gerne lesen:\n- `font-size`: bestimmt die Schriftgröße in Pixeln (z. B. `16px` für Fließtext, `28px` für Überschriften).\n- `font-weight`: steuert die Schriftstärke – `400` ist normal, `700` ist fett (wie `bold`).",
+      "codeExample": {
+        "language": "css",
+        "code": ".titel {\n  font-size: 28px;\n  font-weight: 700;\n}",
+        "caption": "Große, kräftige Überschriften schaffen klare Orientierung."
+      }
+    },
+    {
+      "id": "css-04-sec-2",
+      "heading": "Mehr Luft zwischen den Zeilen",
+      "bodyMarkdown": "Mit `line-height` stellst du den Zeilenabstand ein. Ein Wert ohne Einheit wie `1.6` bedeutet das 1,6-Fache der aktuellen Schriftgröße – perfekt für angenehmen Fließtext.",
+      "callout": {
+        "tone": "tip",
+        "text": "Für Fließtext gilt die Faustregel: `font-size: 16px;` und `line-height: 1.5;` bis `1.7;`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-04-task-1",
+      "type": "predict-output",
+      "title": "Zeilenhöhe verstehen",
+      "prompt": "Ein Absatz hat `font-size: 16px;` und `line-height: 1.5;`. Wie hoch ist eine einzelne Textzeile ungefähr?",
+      "conceptTag": "css:typography",
+      "language": "css",
+      "code": ".text {\n  font-size: 16px;\n  line-height: 1.5;\n}",
+      "options": [
+        "24px (16 × 1,5)",
+        "17.5px (16 + 1,5)",
+        "1.5px (winzig klein)"
+      ],
+      "expectedOutput": "24px (16 × 1,5)",
+      "hints": [
+        "Eine `line-height` ohne Einheit ist immer ein Multiplikator der Schriftgröße."
+      ],
+      "explanation": "Bei `16px` Schriftgröße ergibt `1.5` einen Zeilenabstand von `24px` – dadurch kleben die Zeilen nicht aneinander."
+    },
+    {
+      "id": "css-04-task-2",
+      "type": "parsons",
+      "title": "Lesbaren Fließtext zusammenstellen",
+      "prompt": "Sortiere die Zeilen zu einer gültigen Regel für `.artikel-text`.",
+      "conceptTag": "css:typography",
+      "language": "css",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": ".artikel-text {", "indentLevel": 0 },
+        { "id": "b2", "code": "  font-size: 18px;", "indentLevel": 1 },
+        { "id": "b3", "code": "  line-height: 1.6;", "indentLevel": 1 },
+        { "id": "b4", "code": "}", "indentLevel": 0 }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4"],
+      "hints": [
+        "Erst der Selektor `.artikel-text {`, dann die Eigenschaften und zum Schluss `}`."
+      ],
+      "explanation": "`font-size: 18px` und `line-height: 1.6` machen längere Absätze angenehm ruhig lesbar."
+    },
+    {
+      "id": "css-04-task-3",
+      "type": "code-write",
+      "title": "Überschrift und Fließtext formatieren",
+      "prompt": "Gib `.headline` eine `font-size` von `28px` und `font-weight: 700`. Gib `.lead` eine `font-size` von `18px` und `line-height: 1.6`.",
+      "conceptTag": "css:font-size",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<h1 class=\"headline\">Saubere Typografie</h1>\n<p class=\"lead\">Gute Schriftgrößen und großzügige Zeilenhöhen lassen jede Webseite sofort professioneller wirken.</p>",
+        "styles.css": ".headline {\n  \n}\n\n.lead {\n  \n}"
+      },
+      "solutionFiles": {
+        "index.html": "<h1 class=\"headline\">Saubere Typografie</h1>\n<p class=\"lead\">Gute Schriftgrößen und großzügige Zeilenhöhen lassen jede Webseite sofort professioneller wirken.</p>",
+        "styles.css": ".headline {\n  font-size: 28px;\n  font-weight: 700;\n}\n\n.lead {\n  font-size: 18px;\n  line-height: 1.6;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-headline-size",
+          "description": ".headline hat font-size: 28px",
+          "kind": "css-computed-style",
+          "selector": ".headline",
+          "property": "font-size",
+          "expected": "28px",
+          "failureHint": "Setze `font-size: 28px;` bei `.headline`."
+        },
+        {
+          "id": "a-headline-weight",
+          "description": ".headline hat font-weight: 700",
+          "kind": "css-computed-style",
+          "selector": ".headline",
+          "property": "font-weight",
+          "expected": "700",
+          "failureHint": "Setze `font-weight: 700;` bei `.headline`."
+        },
+        {
+          "id": "a-lead-size",
+          "description": ".lead hat font-size: 18px",
+          "kind": "css-computed-style",
+          "selector": ".lead",
+          "property": "font-size",
+          "expected": "18px",
+          "failureHint": "Setze `font-size: 18px;` bei `.lead`."
+        },
+        {
+          "id": "a-lead-lh",
+          "description": ".lead definiert line-height: 1.6",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "line-height\\s*:\\s*1\\.6\\s*;",
+          "failureHint": "Ergänze `line-height: 1.6;` in der Regel `.lead`."
+        }
+      ],
+      "hints": [
+        "Achte bei Pixelwerten darauf, dass zwischen Zahl und `px` kein Leerzeichen steht (`28px`).",
+        "Bei `line-height: 1.6;` verwendest du einen Punkt als Dezimaltrennzeichen."
+      ],
+      "explanation": "Mit klarer Hierarchie zwischen `.headline` (`28px`, fett) und `.lead` (`18px`, luftige Zeilenhöhe) lässt sich die Seite mühelos überfliegen."
+    }
+  ],
+  "summary": "`font-size` steuert die Größe, `font-weight` die Dicke der Schrift und `line-height` den Abstand zwischen den Zeilen."
+}

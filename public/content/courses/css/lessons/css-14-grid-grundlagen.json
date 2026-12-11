@@ -1,0 +1,143 @@
+{
+  "id": "css-14-grid-grundlagen",
+  "unitId": "css-u3",
+  "courseId": "css",
+  "order": 5,
+  "title": "CSS Grid Grundlagen",
+  "subtitle": "Gleichmäßige Spalten-Layouts mit display: grid und grid-template-columns",
+  "estimatedMinutes": 5,
+  "conceptTags": ["css:grid", "css:grid-template-columns"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "css-14-sec-1",
+      "heading": "Wann Flexbox und wann CSS Grid?",
+      "bodyMarkdown": "**Flexbox** glänzt bei einer Reihe oder einer Spalte (z. B. Navigationsleisten, Button-Gruppen). **CSS Grid** ist ideal, wenn du ein echtes **Raster aus Spalten und Zeilen** möchtest – etwa für eine Karten-Galerie.\n\nMit `display: grid;` aktivierst du das Raster auf dem Eltern-Container.",
+      "codeExample": {
+        "language": "css",
+        "code": ".galerie {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}",
+        "caption": "Zwei gleich breite Spalten mit 16px Abstand dazwischen."
+      }
+    },
+    {
+      "id": "css-14-sec-2",
+      "heading": "Die Einheit fr und repeat()",
+      "bodyMarkdown": "`1fr` steht für einen *Anteil* (*fraction*) des verfügbaren Platzes. Schreibst du `1fr 1fr`, teilen sich zwei Spalten den Raum genau zur Hälfte. Für drei Spalten geht auch kürzer: `repeat(3, 1fr)`.",
+      "callout": {
+        "tone": "tip",
+        "text": "`gap: 16px;` sorgt im Grid sofort für gleichmäßige Lücken zwischen allen Spalten *und* Zeilen."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-14-task-1",
+      "type": "multiple-choice",
+      "title": "Spalten im Grid verstehen",
+      "prompt": "Was erzeugt `grid-template-columns: repeat(3, 1fr);` in einem Grid-Container?",
+      "conceptTag": "css:grid-template-columns",
+      "options": [
+        {
+          "id": "opt-3cols",
+          "label": "Drei gleich breite Spalten nebeneinander",
+          "feedback": "Richtig! `repeat(3, 1fr)` ist die Kurzform für `1fr 1fr 1fr` und erstellt drei gleich große Spalten."
+        },
+        {
+          "id": "opt-3rows",
+          "label": "Drei gleich hohe Zeilen untereinander",
+          "feedback": "Nicht ganz: `columns` legt immer die Spalten fest – für Zeilen gäbe es `grid-template-rows`."
+        },
+        {
+          "id": "opt-3px",
+          "label": "Drei Pixel Abstand zwischen allen Karten",
+          "feedback": "Abstände zwischen Grid-Karten steuerst du mit `gap`, nicht mit `grid-template-columns`."
+        }
+      ],
+      "correctOptionIds": ["opt-3cols"],
+      "allowMultiple": false,
+      "hints": [
+        "`columns` heißt Spalten, und `repeat(3, 1fr)` wiederholt einen Anteil dreimal."
+      ],
+      "explanation": "`grid-template-columns: repeat(3, 1fr);` teilt den verfügbaren Platz gerecht in drei Spalten auf."
+    },
+    {
+      "id": "css-14-task-2",
+      "type": "fill-blank",
+      "title": "Zweispaltiges Grid vervollständigen",
+      "prompt": "Fülle die Lücken aus, um ein 2-spaltiges Grid mit gleich breiten Spalten zu erstellen.",
+      "conceptTag": "css:grid",
+      "language": "css",
+      "codeTemplate": ".grid-box {\n  display: {{mode}};\n  {{cols}}: 1fr 1fr;\n  gap: 16px;\n}",
+      "blanks": [
+        {
+          "id": "mode",
+          "acceptedAnswers": ["grid"],
+          "placeholder": "Layout-Modus",
+          "caseSensitive": false
+        },
+        {
+          "id": "cols",
+          "acceptedAnswers": ["grid-template-columns"],
+          "placeholder": "Eigenschaft",
+          "caseSensitive": false
+        }
+      ],
+      "hints": [
+        "Mit `display: grid;` schaltest du das Raster ein.",
+        "Die Eigenschaft für Spalten heißt `grid-template-columns`."
+      ],
+      "explanation": "`display: grid;` plus `grid-template-columns: 1fr 1fr;` bildet ein sauberes Zwei-Spalten-Raster."
+    },
+    {
+      "id": "css-14-task-3",
+      "type": "code-write",
+      "title": "Eine 2-Spalten-Galerie mit Grid bauen",
+      "prompt": "Formatiere `.grid-galerie` als CSS Grid (`display: grid;`) mit zwei gleich breiten Spalten (`grid-template-columns: 1fr 1fr;` oder `repeat(2, 1fr)`) und `gap: 16px;`.",
+      "conceptTag": "css:grid",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"grid-galerie\">\n  <div class=\"card\">Projekt 1</div>\n  <div class=\"card\">Projekt 2</div>\n  <div class=\"card\">Projekt 3</div>\n  <div class=\"card\">Projekt 4</div>\n</div>",
+        "styles.css": ".grid-galerie {\n  \n}\n\n.card {\n  background-color: #ececee;\n  padding: 20px;\n  border-radius: 12px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"grid-galerie\">\n  <div class=\"card\">Projekt 1</div>\n  <div class=\"card\">Projekt 2</div>\n  <div class=\"card\">Projekt 3</div>\n  <div class=\"card\">Projekt 4</div>\n</div>",
+        "styles.css": ".grid-galerie {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}\n\n.card {\n  background-color: #ececee;\n  padding: 20px;\n  border-radius: 12px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-grid-display",
+          "description": ".grid-galerie hat display: grid",
+          "kind": "css-computed-style",
+          "selector": ".grid-galerie",
+          "property": "display",
+          "expected": "grid",
+          "failureHint": "Setze `display: grid;` bei `.grid-galerie`."
+        },
+        {
+          "id": "a-grid-cols",
+          "description": ".grid-galerie definiert zwei gleich breite Spalten (1fr 1fr oder repeat(2, 1fr))",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "grid-template-columns\\s*:\\s*(?:1fr\\s+1fr|repeat\\(\\s*2\\s*,\\s*1fr\\s*\\))\\s*;",
+          "failureHint": "Ergänze `grid-template-columns: 1fr 1fr;` oder `repeat(2, 1fr);`."
+        },
+        {
+          "id": "a-grid-gap",
+          "description": ".grid-galerie hat gap: 16px",
+          "kind": "css-computed-style",
+          "selector": ".grid-galerie",
+          "property": "gap",
+          "expected": "16px",
+          "failureHint": "Ergänze `gap: 16px;`."
+        }
+      ],
+      "hints": [
+        "Schreibe alle drei Zeilen in `.grid-galerie { ... }`."
+      ],
+      "explanation": "Alle vier Projekt-Karten ordnen sich automatisch in ein symmetrisches 2×2-Raster mit einheitlichen Abständen ein."
+    }
+  ],
+  "summary": "`display: grid;` und `grid-template-columns` (z. B. `1fr 1fr` oder `repeat(3, 1fr)`) bauen präzise Spalten-Raster auf."
+}

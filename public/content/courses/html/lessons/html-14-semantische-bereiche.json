@@ -1,0 +1,166 @@
+{
+  "id": "html-14",
+  "unitId": "html-u4",
+  "courseId": "html",
+  "order": 1,
+  "title": "Semantische Bereiche: header, main, section, article, footer",
+  "subtitle": "Seitenbereiche mit klarer Bedeutung statt anonymer div-Wüsten",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:semantics"
+  ],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "html-14-s1",
+      "heading": "Sprechende Bausteine für das Seitenlayout",
+      "bodyMarkdown": "Statt alles in `<div>` zu verpacken, bietet HTML **semantische Elemente**, deren Name sofort verrät, welche Rolle ein Bereich spielt:\n\n- `<header>`: Kopfbereich oben (Titel, Logo, Navigation)\n- `<main>`: der eigentliche Hauptinhalt der Seite (pro Seite genau einmal)\n- `<section>`: ein thematischer Abschnitt innerhalb einer Seite\n- `<article>`: ein eigenständiger Beitrag (z. B. ein Blog-Artikel oder eine Produktkarte)\n- `<footer>`: Fußbereich unten (Kontakt, Hinweise, Copyright)",
+      "codeExample": {
+        "language": "html",
+        "code": "<header>\n  <h1>Mein Lernblog</h1>\n</header>\n<main>\n  <section>\n    <h2>Aktuelle Notizen</h2>\n    <article>\n      <h3>Erster Tag mit HTML</h3>\n      <p>Semantische Tags machen Code sofort lesbarer.</p>\n    </article>\n  </section>\n</main>\n<footer>\n  <p>© 2026 CodePfad</p>\n</footer>",
+        "caption": "Jeder Bereich trägt einen klaren Namen für Browser, Suchmaschinen und Screenreader."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Screenreader bieten eine Sprungliste für `<header>`, `<main>`, `<nav>` und `<footer>` – so finden blinde Nutzerinnen sofort zum Hauptinhalt."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-14-t1",
+      "type": "multiple-choice",
+      "title": "Den passenden Bereich wählen",
+      "prompt": "Welches semantische Element umschließt den **zentralen Hauptinhalt** einer Webseite (ohne den wiederkehrenden Kopf- und Fußbereich)?",
+      "conceptTag": "html:semantics",
+      "hints": [
+        "Denke an das englische Wort für „Haupt-“.",
+        "Pro Seite darf es dieses Element nur einmal geben."
+      ],
+      "explanation": "`<main>` kennzeichnet eindeutig den Hauptinhalt der jeweiligen Seite und ermöglicht Screenreadern einen direkten Sprung dorthin.",
+      "xpReward": 10,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "<main>",
+          "feedback": "Genau richtig! `<main>` markiert den einmaligen Hauptinhalt einer Seite."
+        },
+        {
+          "id": "opt-b",
+          "label": "<header>",
+          "feedback": "`<header>` ist für den Kopfbereich am Anfang (z. B. Logo und Titel), nicht für den gesamten Hauptinhalt."
+        },
+        {
+          "id": "opt-c",
+          "label": "<footer>",
+          "feedback": "`<footer>` steht ganz unten für Fußzeilen-Infos wie Copyright oder Impressum."
+        },
+        {
+          "id": "opt-d",
+          "label": "<div>",
+          "feedback": "`<div>` ist ein neutraler Container ohne eigene Bedeutung – genau deshalb bevorzugen wir für Hauptbereiche `<main>`."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-a"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-14-t2",
+      "type": "parsons",
+      "title": "Semantisches Seitenlayout ordnen",
+      "prompt": "Bringe den Kopf-, Haupt- und Fußbereich einer einfachen Artikelseite in die richtige Reihenfolge. Ein Baustein passt nicht hinein.",
+      "conceptTag": "html:semantics",
+      "hints": [
+        "Ganz oben beginnt die Seite mit `<header>`, in der Mitte liegt `<main>` und ganz unten `<footer>`.",
+        "Im Fußbereich (`<footer>`) gehört kein zweites `<header>`-Element."
+      ],
+      "explanation": "Top! Mit `<header>`, `<main>`, `<article>` und `<footer>` entsteht eine glasklare Seitenstruktur.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "<main><article><h2>Mein erster Beitrag</h2></article></main>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b2",
+          "code": "<footer><p>Kontakt: hallo@beispiel.de</p></footer>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b3",
+          "code": "<header><p>Fußzeile</p></header>",
+          "indentLevel": 0,
+          "isDistractor": true
+        },
+        {
+          "id": "b4",
+          "code": "<header><h1>Reisetagebuch</h1></header>",
+          "indentLevel": 0
+        }
+      ],
+      "solutionOrder": [
+        "b4",
+        "b1",
+        "b2"
+      ]
+    },
+    {
+      "id": "html-14-t3",
+      "type": "code-write",
+      "title": "Eine Seite semantisch aufbauen",
+      "prompt": "Erstelle in `index.html` eine Seite mit `<header>` (darin `<h1>Mein Portfolio</h1>`), `<main>` (darin eine `<section>` mit `<h2>Projekte</h2>` und einem `<p>`) und `<footer>` (darin `<p>Erstellt mit HTML</p>`).",
+      "conceptTag": "html:semantics",
+      "hints": [
+        "Baue drei Blöcke untereinander: `<header>...</header>`, `<main>...</main>` und `<footer>...</footer>`.",
+        "Innerhalb von `<main>` setzt du `<section><h2>Projekte</h2><p>...</p></section>`."
+      ],
+      "explanation": "Ausgezeichnet! Du strukturierst Webseiten jetzt genau so sauber wie erfahrene Entwicklerinnen.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<!-- Baue hier <header>, <main> mit <section> und <footer> -->\n",
+        "styles.css": "header, main, footer {\n  padding: 12px 16px;\n  margin-bottom: 10px;\n  border-radius: 10px;\n}\nheader { background-color: #f1f5f9; }\nmain { background-color: #ffffff; border: 1px solid #e2e8f0; }\nfooter { background-color: #f8fafc; font-size: 0.9rem; color: #475569; }\n"
+      },
+      "solutionFiles": {
+        "index.html": "<header>\n  <h1>Mein Portfolio</h1>\n</header>\n<main>\n  <section>\n    <h2>Projekte</h2>\n    <p>Hier stelle ich bald meine ersten kleinen Webseiten vor.</p>\n  </section>\n</main>\n<footer>\n  <p>Erstellt mit HTML</p>\n</footer>\n",
+        "styles.css": "header, main, footer {\n  padding: 12px 16px;\n  margin-bottom: 10px;\n  border-radius: 10px;\n}\nheader { background-color: #f1f5f9; }\nmain { background-color: #ffffff; border: 1px solid #e2e8f0; }\nfooter { background-color: #f8fafc; font-size: 0.9rem; color: #475569; }\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-text-contains",
+          "selector": "header h1",
+          "expected": "Mein Portfolio",
+          "description": "<header> enthält <h1>Mein Portfolio</h1>",
+          "failureHint": "Setze `<h1>Mein Portfolio</h1>` in `<header>...</header>`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-exists",
+          "selector": "main > section > h2",
+          "minCount": 1,
+          "description": "<main> enthält eine <section> mit <h2>",
+          "failureHint": "Lege in `<main>` eine `<section>` mit `<h2>Projekte</h2>` und einem `<p>` an."
+        },
+        {
+          "id": "a3",
+          "kind": "dom-text-contains",
+          "selector": "footer",
+          "expected": "Erstellt mit HTML",
+          "description": "<footer> enthält „Erstellt mit HTML“",
+          "failureHint": "Ergänze `<footer><p>Erstellt mit HTML</p></footer>`."
+        }
+      ]
+    }
+  ],
+  "summary": "Semantische Bereiche (`<header>`, `<main>`, `<section>`, `<article>`, `<footer>`) geben deinem Layout klare Rollen für Menschen und Hilfsprogramme."
+}

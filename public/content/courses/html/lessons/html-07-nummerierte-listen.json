@@ -1,0 +1,99 @@
+{
+  "id": "html-07",
+  "unitId": "html-u2",
+  "courseId": "html",
+  "order": 2,
+  "title": "Nummerierte Listen mit ol",
+  "subtitle": "Wenn die Reihenfolge eine Rolle spielt – Anleitungen und Ranglisten",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:ol"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-07-s1",
+      "heading": "Schritt für Schritt mit <ol>",
+      "bodyMarkdown": "Sobald eine **feste Reihenfolge** wichtig ist – wie bei einem Kochrezept, einer Anleitung oder einer Top-3-Liste –, wechselst du von `<ul>` zu `<ol>` (*Ordered List*).\n\nDie Listeneinträge bleiben genau dieselben: `<li>`. Der Browser zählt sie automatisch mit `1.`, `2.`, `3.` durch – du musst die Zahlen also nicht selbst eintippen!",
+      "codeExample": {
+        "language": "html",
+        "code": "<h2>Tee kochen</h2>\n<ol>\n  <li>Wasser zum Kochen bringen</li>\n  <li>Teebeutel in die Tasse legen</li>\n  <li>Mit heißem Wasser aufgießen</li>\n</ol>",
+        "caption": "Wenn du später einen Schritt dazwischen schiebst, nummeriert der Browser automatisch neu."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Schreibe in `<li>` nie selbst `1. Wasser...` – sonst steht in der Vorschau doppelt `1. 1. Wasser...`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-07-t1",
+      "type": "predict-output",
+      "title": "Automatische Nummerierung vorhersagen",
+      "prompt": "Wie nummeriert der Browser diese drei Einträge in der Vorschau?",
+      "conceptTag": "html:ol",
+      "hints": [
+        "`<ol>` zählt jedes direkte `<li>`-Kind automatisch von 1 an hoch.",
+        "Achte auf das `<li>` in der Mitte: Steht dort wirklich schon eine eigene Nummer?"
+      ],
+      "explanation": "Der Browser zählt alle drei `<li>`-Elemente automatisch mit `1.`, `2.`, `3.` durch.",
+      "xpReward": 10,
+      "language": "html",
+      "code": "<ol>\n  <li>Planen</li>\n  <li>Schreiben</li>\n  <li>Testen</li>\n</ol>",
+      "options": [
+        "1. Planen, 2. Schreiben, 3. Testen",
+        "• Planen, • Schreiben, • Testen (mit Punkten)",
+        "0. Planen, 1. Schreiben, 2. Testen",
+        "Planen, Schreiben, Testen (ohne Zeichen davor)"
+      ],
+      "expectedOutput": "1. Planen, 2. Schreiben, 3. Testen"
+    },
+    {
+      "id": "html-07-t2",
+      "type": "code-extend",
+      "title": "Anleitung von ul auf ol umstellen",
+      "prompt": "Im Code von `index.html` wurde eine Schritt-für-Schritt-Anleitung aus Versehen als `<ul>` angelegt, obwohl die Reihenfolge wichtig ist. Wandle sie in `<ol>` um und ergänze einen dritten Schritt als `<li>` (z. B. `Vorschau prüfen`).",
+      "conceptTag": "html:ol",
+      "hints": [
+        "Ändere `<ul>` und `</ul>` zu `<ol>` und `</ol>`.",
+        "Füge vor `</ol>` noch ein drittes `<li>...</li>` ein."
+      ],
+      "explanation": "Super! Jetzt sieht jede Leserin sofort, in welcher Reihenfolge die Schritte ablaufen.",
+      "xpReward": 15,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<h2>Datei anlegen</h2>\n<ul>\n  <li>Neue Datei index.html öffnen</li>\n  <li>Überschrift einfügen</li>\n</ul>\n",
+        "styles.css": "ol {\n  padding-left: 22px;\n}\nli {\n  margin-bottom: 6px;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<h2>Datei anlegen</h2>\n<ol>\n  <li>Neue Datei index.html öffnen</li>\n  <li>Überschrift einfügen</li>\n  <li>Vorschau prüfen</li>\n</ol>\n",
+        "styles.css": "ol {\n  padding-left: 22px;\n}\nli {\n  margin-bottom: 6px;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "ol > li",
+          "minCount": 3,
+          "description": "Es gibt eine <ol>-Liste mit mindestens 3 <li>-Schritten",
+          "failureHint": "Ersetze `<ul>`/`</ul>` durch `<ol>`/`</ol>` und ergänze ein drittes `<li>`."
+        },
+        {
+          "id": "a2",
+          "kind": "code-matches",
+          "file": "index.html",
+          "pattern": "<ul>",
+          "negate": true,
+          "description": "Keine <ul>-Liste mehr vorhanden",
+          "failureHint": "Stelle die Liste komplett von `<ul>` auf `<ol>` um."
+        }
+      ]
+    }
+  ],
+  "summary": "Nutze `<ol>` mit `<li>`, sobald die Reihenfolge der Punkte wichtig ist. Der Browser übernimmt die Nummerierung automatisch."
+}

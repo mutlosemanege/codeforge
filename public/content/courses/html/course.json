@@ -1,0 +1,96 @@
+{
+  "id": "html",
+  "title": "HTML – Webseiten strukturieren",
+  "shortTitle": "HTML",
+  "description": "Lerne Schritt für Schritt, wie jede Webseite aufgebaut ist – von den ersten Tags über Listen, Bilder und Tabellen bis zu barrierefreien Formularen.",
+  "accentColor": "#c24d2c",
+  "icon": "FileCode2",
+  "estimatedHours": 1.5,
+  "prerequisites": [],
+  "units": [
+    {
+      "id": "html-u1",
+      "courseId": "html",
+      "order": 1,
+      "title": "Erste Bausteine: Texte und Grundgerüst",
+      "description": "Verstehe, wie Tags funktionieren, und strukturiere Überschriften, Absätze und betonte Wörter sauber in einem HTML-Dokument.",
+      "conceptTags": [
+        "html:tags",
+        "html:headings",
+        "html:paragraphs",
+        "html:emphasis",
+        "html:boilerplate"
+      ],
+      "lessonFiles": [
+        "lessons/html-01-tags-und-elemente.json",
+        "lessons/html-02-ueberschriften.json",
+        "lessons/html-03-absaetze.json",
+        "lessons/html-04-textbetonung.json",
+        "lessons/html-05-grundgeruest-kommentare.json"
+      ]
+    },
+    {
+      "id": "html-u2",
+      "courseId": "html",
+      "order": 2,
+      "title": "Listen, Links und Navigation",
+      "description": "Ordne Inhalte übersichtlich in Listen und verbinde Seitenbereiche oder andere Dateien mit klaren Links und Navigationsleisten.",
+      "conceptTags": [
+        "html:ul",
+        "html:ol",
+        "html:links",
+        "html:navigation"
+      ],
+      "lessonFiles": [
+        "lessons/html-06-aufzaehlungslisten.json",
+        "lessons/html-07-nummerierte-listen.json",
+        "lessons/html-08-links.json",
+        "lessons/html-09-sprungmarken-navigation.json"
+      ]
+    },
+    {
+      "id": "html-u3",
+      "courseId": "html",
+      "order": 3,
+      "title": "Bilder, Container und Tabellen",
+      "description": "Binde Grafiken mit Beschreibungstexten ein, gruppiere Elemente gezielt mit Containern und stelle Daten übersichtlich in Tabellen dar.",
+      "conceptTags": [
+        "html:images",
+        "html:figure",
+        "html:containers",
+        "html:tables"
+      ],
+      "lessonFiles": [
+        "lessons/html-10-bilder.json",
+        "lessons/html-11-figure-figcaption.json",
+        "lessons/html-12-container-klassen.json",
+        "lessons/html-13-tabellen.json"
+      ]
+    },
+    {
+      "id": "html-u4",
+      "courseId": "html",
+      "order": 4,
+      "title": "Semantik, Formulare und Barrierefreiheit",
+      "description": "Gib deiner Seite mit semantischen Bereichen klare Bedeutung, baue interaktive Formulare und prüfe HTML auf typische Fehler.",
+      "conceptTags": [
+        "html:semantics",
+        "html:button-vs-link",
+        "html:forms",
+        "html:textarea-select",
+        "html:accessibility"
+      ],
+      "lessonFiles": [
+        "lessons/html-14-semantische-bereiche.json",
+        "lessons/html-15-button-vs-link.json",
+        "lessons/html-16-formulare-input.json",
+        "lessons/html-17-textarea-select.json",
+        "lessons/html-18-barrierefreiheit-debugging.json"
+      ],
+      "miniProjectId": "html-project-profile"
+    }
+  ],
+  "miniProjectFiles": [
+    "project/html-project-profile.json"
+  ]
+}

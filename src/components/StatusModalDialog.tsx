@@ -211,7 +211,8 @@ export function StatusModalDialog({
   const activeMode = mode ?? renderedMode;
   const todayKey = getLocalDateKey();
   const todayActivity = dailyActivities[todayKey];
-  const todayUnits = streakStats.todayReviewed + streakStats.todayTests;
+  const todayPathTasks = streakStats.todayPathTasks ?? 0;
+  const todayUnits = streakStats.todayReviewed + streakStats.todayTests + todayPathTasks;
   const remainingUnits = Math.max(0, dailyGoal - todayUnits);
   const dailyPercent = Math.min(100, Math.round((todayUnits / Math.max(1, dailyGoal)) * 100));
 
@@ -471,10 +472,10 @@ export function StatusModalDialog({
           </section>
 
           <div className="status-rule-note">
-            <strong>Wie zählt deine Serie?</strong> Jede bewertete Karteikarte und jeder bestandene
-            Code-Test zählt als 1 Einheit. Sobald du dein Tagesziel ({dailyGoal}{' '}
-            {plural(dailyGoal, 'Einheit', 'Einheiten')}) vor Mitternacht Ortszeit erreichst, wächst
-            dein Streak um einen Tag.
+            <strong>Wie zählt deine Serie?</strong> Jede bewertete Karteikarte, jeder bestandene
+            Code-Test und jede gelöste Lernpfad-Aufgabe zählt als 1 Einheit. Sobald du dein
+            Tagesziel ({dailyGoal} {plural(dailyGoal, 'Einheit', 'Einheiten')}) vor Mitternacht
+            Ortszeit erreichst, wächst dein Streak um einen Tag.
           </div>
         </div>
       ) : (
@@ -543,6 +544,9 @@ export function StatusModalDialog({
                   <span className="metric-unit">%</span>
                 </span>
                 <span className="metric-delta">
+                  {todayPathTasks > 0
+                    ? `inkl. ${formatNumber(todayPathTasks)} ${plural(todayPathTasks, 'Pfad-Aufgabe', 'Pfad-Aufgaben')} · `
+                    : ''}
                   Zielwert: {dailyGoal} {plural(dailyGoal, 'Einheit', 'Einheiten')}
                 </span>
               </div>

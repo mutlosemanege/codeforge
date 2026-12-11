@@ -1,0 +1,248 @@
+{
+  "id": "css-project-card",
+  "courseId": "css",
+  "unitId": "css-u4",
+  "title": "Profil-Karte & Mini-Landingpage",
+  "description": "Baue eine moderne, barrierefreie Profil-Karte mit CSS-Variablen, Box-Modell, Flexbox, interaktiven Buttons und Responsive Design.",
+  "difficulty": "beginner",
+  "estimatedMinutes": 20,
+  "conceptTags": [
+    "css:variables",
+    "css:box-model",
+    "css:flexbox",
+    "css:hover",
+    "css:responsive"
+  ],
+  "xpReward": 100,
+  "solutionUnlockAfterAttempts": 1,
+  "starterFiles": {
+    "index.html": "<main class=\"page\">\n  <article class=\"profile-card\">\n    <header class=\"profile-header\">\n      <div class=\"avatar\" aria-hidden=\"true\">MK</div>\n      <div class=\"profile-info\">\n        <h1 class=\"profile-name\">Mara Klein</h1>\n        <p class=\"profile-role\">Frontend-Lernende · Hamburg</p>\n      </div>\n    </header>\n\n    <p class=\"profile-bio\">\n      Ich gestalte klare, ruhige Weboberflächen mit semantischem HTML und modernem CSS.\n    </p>\n\n    <ul class=\"tag-list\" aria-label=\"Schwerpunkte\">\n      <li class=\"tag\">HTML5</li>\n      <li class=\"tag\">CSS Grid</li>\n      <li class=\"tag\">Flexbox</li>\n      <li class=\"tag\">Barrierefreiheit</li>\n    </ul>\n\n    <footer class=\"profile-actions\">\n      <a href=\"#kontakt\" class=\"btn-primary\">Kontakt aufnehmen</a>\n      <a href=\"#projekte\" class=\"btn-secondary\">Projekte ansehen</a>\n    </footer>\n  </article>\n</main>",
+    "styles.css": "/* Schritt 1: Definiere hier deine :root-Variablen und das body-Grunddesign */\n\n"
+  },
+  "solutionFiles": {
+    "index.html": "<main class=\"page\">\n  <article class=\"profile-card\">\n    <header class=\"profile-header\">\n      <div class=\"avatar\" aria-hidden=\"true\">MK</div>\n      <div class=\"profile-info\">\n        <h1 class=\"profile-name\">Mara Klein</h1>\n        <p class=\"profile-role\">Frontend-Lernende · Hamburg</p>\n      </div>\n    </header>\n\n    <p class=\"profile-bio\">\n      Ich gestalte klare, ruhige Weboberflächen mit semantischem HTML und modernem CSS.\n    </p>\n\n    <ul class=\"tag-list\" aria-label=\"Schwerpunkte\">\n      <li class=\"tag\">HTML5</li>\n      <li class=\"tag\">CSS Grid</li>\n      <li class=\"tag\">Flexbox</li>\n      <li class=\"tag\">Barrierefreiheit</li>\n    </ul>\n\n    <footer class=\"profile-actions\">\n      <a href=\"#kontakt\" class=\"btn-primary\">Kontakt aufnehmen</a>\n      <a href=\"#projekte\" class=\"btn-secondary\">Projekte ansehen</a>\n    </footer>\n  </article>\n</main>",
+    "styles.css": ":root {\n  --bg-page: #f5f5f7;\n  --bg-card: #ffffff;\n  --text-main: #1d1d1f;\n  --text-muted: #515154;\n  --accent: #0071e3;\n  --accent-hover: #0077ed;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  background-color: var(--bg-page);\n  color: var(--text-main);\n  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n  line-height: 1.5;\n  padding: 24px;\n}\n\n.profile-card {\n  max-width: 480px;\n  margin: 0 auto;\n  padding: 24px;\n  background-color: var(--bg-card);\n  border: 1px solid rgba(29, 29, 31, 0.12);\n  border-radius: 16px;\n  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);\n}\n\n.profile-header {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n  margin-bottom: 16px;\n}\n\n.avatar {\n  width: 56px;\n  height: 56px;\n  border-radius: 14px;\n  background-color: var(--accent);\n  color: #ffffff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-weight: 700;\n  font-size: 20px;\n}\n\n.profile-name {\n  margin: 0;\n  font-size: 22px;\n}\n\n.profile-role {\n  margin: 4px 0 0;\n  color: var(--text-muted);\n  font-size: 14px;\n}\n\n.profile-bio {\n  margin: 0 0 16px;\n  color: var(--text-muted);\n}\n\n.tag-list {\n  list-style: none;\n  padding: 0;\n  margin: 0 0 20px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.tag {\n  background-color: #ececee;\n  color: var(--text-main);\n  padding: 6px 12px;\n  border-radius: 8px;\n  font-size: 13px;\n  font-weight: 500;\n}\n\n.profile-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n\n.btn-primary,\n.btn-secondary {\n  text-decoration: none;\n  padding: 10px 18px;\n  border-radius: 10px;\n  font-weight: 600;\n  font-size: 14px;\n  transition: background-color 0.2s ease, color 0.2s ease;\n}\n\n.btn-primary {\n  background-color: var(--accent);\n  color: #ffffff;\n}\n\n.btn-primary:hover {\n  background-color: var(--accent-hover);\n}\n\n.btn-secondary {\n  background-color: #ececee;\n  color: var(--text-main);\n}\n\n.btn-secondary:hover {\n  background-color: #e5e5ea;\n}\n\n.btn-primary:focus-visible,\n.btn-secondary:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 2px;\n}\n\n@media (max-width: 520px) {\n  .profile-card {\n    padding: 16px;\n  }\n\n  .profile-header {\n    flex-direction: column;\n    align-items: flex-start;\n  }\n}\n"
+  },
+  "steps": [
+    {
+      "id": "css-proj-step-1",
+      "order": 1,
+      "title": "Farbvariablen & Grundfläche anlegen",
+      "instruction": "Lege in `:root` die Variablen `--bg-page: #f5f5f7;`, `--bg-card: #ffffff;`, `--text-main: #1d1d1f;` und `--accent: #0071e3;` an. Gib außerdem `body` `background-color: var(--bg-page);` und `color: var(--text-main);`.",
+      "conceptTag": "css:variables",
+      "hints": [
+        "Definiere zuerst den Block `:root { --bg-page: #f5f5f7; ... }` ganz oben in `styles.css`.",
+        "Weise dem `body` per `var(--bg-page)` und `var(--text-main)` die Farben zu."
+      ],
+      "assertions": [
+        {
+          "id": "p1-root-vars",
+          "description": ":root definiert --bg-page, --bg-card, --text-main und --accent",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": ":root\\s*\\{[\\s\\S]*--accent\\s*:",
+          "failureHint": "Lege `:root` mit `--bg-page`, `--bg-card`, `--text-main` und `--accent` an."
+        },
+        {
+          "id": "p1-body-bg",
+          "description": "body hat die Hintergrundfarbe #f5f5f7",
+          "kind": "css-computed-style",
+          "selector": "body",
+          "property": "background-color",
+          "expected": "#f5f5f7",
+          "failureHint": "Setze `background-color: var(--bg-page);` bei `body`."
+        },
+        {
+          "id": "p1-body-color",
+          "description": "body hat die Textfarbe #1d1d1f",
+          "kind": "css-computed-style",
+          "selector": "body",
+          "property": "color",
+          "expected": "#1d1d1f",
+          "failureHint": "Setze `color: var(--text-main);` bei `body`."
+        }
+      ]
+    },
+    {
+      "id": "css-proj-step-2",
+      "order": 2,
+      "title": "Profil-Karte zentrieren & einrahmen",
+      "instruction": "Gestalte `.profile-card`: Setze `max-width: 480px;`, zentriere mit `margin: 0 auto;`, gib `padding: 24px;`, `background-color: var(--bg-card);`, `border-radius: 16px;` sowie einen feinen `border` und `box-shadow`.",
+      "conceptTag": "css:box-model",
+      "hints": [
+        "Mit `max-width: 480px;` und `margin: 0 auto;` sitzt die Karte mittig.",
+        "Nutze z. B. `box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);` für dezente Tiefe."
+      ],
+      "assertions": [
+        {
+          "id": "p2-card-width",
+          "description": ".profile-card hat max-width: 480px",
+          "kind": "css-computed-style",
+          "selector": ".profile-card",
+          "property": "max-width",
+          "expected": "480px",
+          "failureHint": "Setze `max-width: 480px;` in `.profile-card`."
+        },
+        {
+          "id": "p2-card-center",
+          "description": ".profile-card zentriert mit margin: 0 auto",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "margin\\s*:\\s*0\\s+auto\\s*;",
+          "failureHint": "Ergänze `margin: 0 auto;` in `.profile-card`."
+        },
+        {
+          "id": "p2-card-radius",
+          "description": ".profile-card hat border-radius: 16px",
+          "kind": "css-computed-style",
+          "selector": ".profile-card",
+          "property": "border-radius",
+          "expected": "16px",
+          "failureHint": "Setze `border-radius: 16px;` in `.profile-card`."
+        },
+        {
+          "id": "p2-card-bg",
+          "description": ".profile-card hat den weißen Kartenhintergrund #ffffff",
+          "kind": "css-computed-style",
+          "selector": ".profile-card",
+          "property": "background-color",
+          "expected": "#ffffff",
+          "failureHint": "Nutze `background-color: var(--bg-card);`."
+        }
+      ]
+    },
+    {
+      "id": "css-proj-step-3",
+      "order": 3,
+      "title": "Kopfbereich & Avatar mit Flexbox anordnen",
+      "instruction": "Ordne `.profile-header` mit `display: flex;`, `align-items: center;` und `gap: 16px;` an. Gestalte außerdem `.avatar` als blaues `56px × 56px`-Quadrat (`background-color: var(--accent);`, `color: #ffffff;`, `border-radius: 14px;`) und zentriere die Initialen darin per Flexbox.",
+      "conceptTag": "css:flexbox",
+      "hints": [
+        "`.profile-header` erhält `display: flex; align-items: center; gap: 16px;`.",
+        "Auch `.avatar` selbst kann `display: flex; align-items: center; justify-content: center;` nutzen, um `MK` genau mittig zu platzieren."
+      ],
+      "assertions": [
+        {
+          "id": "p3-header-flex",
+          "description": ".profile-header nutzt display: flex",
+          "kind": "css-computed-style",
+          "selector": ".profile-header",
+          "property": "display",
+          "expected": "flex",
+          "failureHint": "Setze `display: flex;` auf `.profile-header`."
+        },
+        {
+          "id": "p3-header-align",
+          "description": ".profile-header nutzt align-items: center",
+          "kind": "css-computed-style",
+          "selector": ".profile-header",
+          "property": "align-items",
+          "expected": "center",
+          "failureHint": "Ergänze `align-items: center;` auf `.profile-header`."
+        },
+        {
+          "id": "p3-header-gap",
+          "description": ".profile-header hat gap: 16px",
+          "kind": "css-computed-style",
+          "selector": ".profile-header",
+          "property": "gap",
+          "expected": "16px",
+          "failureHint": "Ergänze `gap: 16px;` auf `.profile-header`."
+        },
+        {
+          "id": "p3-avatar-bg",
+          "description": ".avatar hat die Akzentfarbe #0071e3",
+          "kind": "css-computed-style",
+          "selector": ".avatar",
+          "property": "background-color",
+          "expected": "#0071e3",
+          "failureHint": "Gib `.avatar` `background-color: var(--accent);`."
+        }
+      ]
+    },
+    {
+      "id": "css-proj-step-4",
+      "order": 4,
+      "title": "Skill-Tags & interaktive Buttons stylen",
+      "instruction": "Verwandle `.tag-list` (ohne Listenpunkte via `list-style: none; padding: 0;`) und `.profile-actions` in umbrechende Flex-Zeilen (`display: flex; flex-wrap: wrap;`). Gestalte `.btn-primary` (`background-color: var(--accent); color: #ffffff;`) mit `transition` sowie `:hover` und `:focus-visible`.",
+      "conceptTag": "css:hover",
+      "hints": [
+        "Setze auf `.tag-list` `list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;`.",
+        "Gib `.btn-primary` eine `transition`, einen `.btn-primary:hover`-Zustand und `:focus-visible` mit `outline`."
+      ],
+      "assertions": [
+        {
+          "id": "p4-taglist-flex",
+          "description": ".tag-list nutzt display: flex",
+          "kind": "css-computed-style",
+          "selector": ".tag-list",
+          "property": "display",
+          "expected": "flex",
+          "failureHint": "Setze `display: flex;` bei `.tag-list`."
+        },
+        {
+          "id": "p4-taglist-wrap",
+          "description": ".tag-list bricht mit flex-wrap: wrap um",
+          "kind": "css-computed-style",
+          "selector": ".tag-list",
+          "property": "flex-wrap",
+          "expected": "wrap",
+          "failureHint": "Ergänze `flex-wrap: wrap;` bei `.tag-list`."
+        },
+        {
+          "id": "p4-btn-hover",
+          "description": "Buttons definieren einen :hover-Zustand",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "\\.btn-primary:hover\\s*\\{",
+          "failureHint": "Ergänze `.btn-primary:hover { ... }`."
+        },
+        {
+          "id": "p4-btn-focus",
+          "description": "Buttons definieren :focus-visible mit outline",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": ":focus-visible\\s*\\{[^}]*outline\\s*:",
+          "failureHint": "Füge eine `:focus-visible`-Regel mit `outline` für deine Buttons hinzu."
+        },
+        {
+          "id": "p4-btn-transition",
+          "description": "Buttons nutzen transition für weiche Übergänge",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "transition\\s*:",
+          "failureHint": "Ergänze `transition` auf deinen Buttons."
+        }
+      ]
+    },
+    {
+      "id": "css-proj-step-5",
+      "order": 5,
+      "title": "Responsive Feinschliff für Mobilgeräte",
+      "instruction": "Füge am Ende eine Media Query `@media (max-width: 520px)` hinzu: Reduziere darin das `padding` von `.profile-card` auf `16px` und stelle `.profile-header` auf `flex-direction: column;` mit `align-items: flex-start;` um. Prüfe das Ergebnis mit dem **Mobil**-Button der Vorschau!",
+      "conceptTag": "css:responsive",
+      "hints": [
+        "Schreibe `@media (max-width: 520px) { ... }` ganz ans Ende von `styles.css`.",
+        "Platziere darin die beiden angepassten Regeln für `.profile-card` und `.profile-header`."
+      ],
+      "assertions": [
+        {
+          "id": "p5-media-block",
+          "description": "Definiert @media (max-width: 520px)",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "@media\\s*\\(\\s*max-width\\s*:\\s*520px\\s*\\)",
+          "failureHint": "Füge `@media (max-width: 520px) { ... }` hinzu."
+        },
+        {
+          "id": "p5-media-col",
+          "description": "Schaltet .profile-header mobil auf flex-direction: column um",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "@media\\s*\\(\\s*max-width\\s*:\\s*520px\\s*\\)\\s*\\{[\\s\\S]*?flex-direction\\s*:\\s*column\\s*;",
+          "failureHint": "Setze innerhalb der Media Query `flex-direction: column;` für `.profile-header`."
+        }
+      ]
+    }
+  ]
+}

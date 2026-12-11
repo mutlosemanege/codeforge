@@ -1,0 +1,141 @@
+{
+  "id": "css-03-klassen-ids",
+  "unitId": "css-u1",
+  "courseId": "css",
+  "order": 3,
+  "title": "Klassen und IDs gezielt auswählen",
+  "subtitle": "Unterschiedliche Elemente präzise mit .klasse und #id stylen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["css:classes", "css:ids"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-03-sec-1",
+      "heading": "Wiederverwendbare Klassen mit dem Punkt .",
+      "bodyMarkdown": "Wenn du `<p>` stylst, ändert sich *jeder* Absatz auf der Seite. Möchtest du stattdessen nur bestimmte Absätze hervorheben, gibst du ihnen im HTML ein `class=\"...\"`-Attribut und wählst sie in CSS mit einem **Punkt `.`** aus.",
+      "codeExample": {
+        "language": "css",
+        "code": ".hinweis {\n  background-color: #ececee;\n  color: #1d1d1f;\n}",
+        "caption": "Alle Elemente mit class=\"hinweis\" erhalten denselben Look."
+      }
+    },
+    {
+      "id": "css-03-sec-2",
+      "heading": "Einzigartige IDs mit der Raute #",
+      "bodyMarkdown": "Eine **ID** (`id=\"...\"`) vergibst du im HTML immer nur für ein einziges, besonderes Element auf der Seite – etwa für den Haupttitel oder einen Statusbereich. In CSS wählst du sie mit einer **Raute `#`** aus.",
+      "callout": {
+        "tone": "tip",
+        "text": "Nutze im Alltag fast immer **Klassen (`.name`)**, weil du sie beliebig oft wiederverwenden kannst."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-03-task-1",
+      "type": "multiple-choice",
+      "title": "Punkt oder Raute?",
+      "prompt": "Im HTML steht `<div class=\"karte\" id=\"favorit\">...</div>`. Wie wählst du in CSS die **Klasse** `karte` aus?",
+      "conceptTag": "css:classes",
+      "options": [
+        {
+          "id": "opt-dot",
+          "label": ".karte",
+          "feedback": "Richtig! Ein Punkt vor dem Namen wählt immer eine Klasse (`class`) aus."
+        },
+        {
+          "id": "opt-hash",
+          "label": "#karte",
+          "feedback": "Nicht ganz: `#karte` würde nach `id=\"karte\"` suchen, nicht nach `class=\"karte\"`."
+        },
+        {
+          "id": "opt-plain",
+          "label": "karte",
+          "feedback": "Ohne Punkt sucht CSS nach einem HTML-Tag namens `<karte>`, das es nicht gibt."
+        }
+      ],
+      "correctOptionIds": ["opt-dot"],
+      "allowMultiple": false,
+      "hints": [
+        "Klassen beginnen in CSS mit einem Punkt, IDs mit einer Raute."
+      ],
+      "explanation": "Klassen werden über `.klassenname` und IDs über `#idname` angesprochen."
+    },
+    {
+      "id": "css-03-task-2",
+      "type": "fill-blank",
+      "title": "Selektor-Zeichen ergänzen",
+      "prompt": "Setze in `styles.css` das passende Zeichen für die Klasse `badge` und die ID `haupttitel` ein.",
+      "conceptTag": "css:ids",
+      "language": "css",
+      "codeTemplate": "{{dot}}badge {\n  background-color: #0a84ff;\n  color: #ffffff;\n}\n\n{{hash}}haupttitel {\n  color: #1d1d1f;\n}",
+      "blanks": [
+        {
+          "id": "dot",
+          "acceptedAnswers": ["."],
+          "placeholder": ".",
+          "caseSensitive": true
+        },
+        {
+          "id": "hash",
+          "acceptedAnswers": ["#"],
+          "placeholder": "#",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Für eine Klasse brauchst du das Zeichen `.`.",
+        "Für eine ID brauchst du das Zeichen `#`."
+      ],
+      "explanation": "`.badge` trifft alle Elemente mit `class=\"badge\"`, `#haupttitel` trifft das Element mit `id=\"haupttitel\"`."
+    },
+    {
+      "id": "css-03-task-3",
+      "type": "code-extend",
+      "title": "Karten und Statusbereich ergänzen",
+      "prompt": "Ergänze `styles.css` unter der bestehenden `.karte`-Regel um zwei neue Regeln: Gib `.hervorgehoben` die Hintergrundfarbe `#0a84ff` und `#status` die Textfarbe `#1e8e3e`.",
+      "conceptTag": "css:classes",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<p id=\"status\">Profil aktiv</p>\n<div class=\"karte\">Normale Karte</div>\n<div class=\"karte hervorgehoben\">Wichtige Karte</div>",
+        "styles.css": ".karte {\n  background-color: #ececee;\n  color: #1d1d1f;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<p id=\"status\">Profil aktiv</p>\n<div class=\"karte\">Normale Karte</div>\n<div class=\"karte hervorgehoben\">Wichtige Karte</div>",
+        "styles.css": ".karte {\n  background-color: #ececee;\n  color: #1d1d1f;\n}\n\n.hervorgehoben {\n  background-color: #0a84ff;\n  color: #ffffff;\n}\n\n#status {\n  color: #1e8e3e;\n}\n"
+      },
+      "focusRegion": {
+        "file": "styles.css",
+        "startLine": 5,
+        "endLine": 6
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-highlight-bg",
+          "description": ".hervorgehoben hat den Hintergrund #0a84ff",
+          "kind": "css-computed-style",
+          "selector": ".hervorgehoben",
+          "property": "background-color",
+          "expected": "#0a84ff",
+          "failureHint": "Füge eine Regel `.hervorgehoben` mit `background-color: #0a84ff;` hinzu."
+        },
+        {
+          "id": "a-status-color",
+          "description": "#status hat die Textfarbe #1e8e3e",
+          "kind": "css-computed-style",
+          "selector": "#status",
+          "property": "color",
+          "expected": "#1e8e3e",
+          "failureHint": "Füge eine Regel `#status` mit `color: #1e8e3e;` hinzu."
+        }
+      ],
+      "hints": [
+        "Lass die bestehende Regel `.karte` unverändert stehen und schreibe darunter weiter.",
+        "Denke an den Punkt vor `hervorgehoben` und die Raute vor `status`."
+      ],
+      "explanation": "Elemente können mehrere Klassen kombinieren (`class=\"karte hervorgehoben\"`) und mit IDs gezielt ergänzt werden."
+    }
+  ],
+  "summary": "Mit `.klasse` stylst du beliebig viele Elemente derselben Art, mit `#id` genau ein eindeutiges Element."
+}

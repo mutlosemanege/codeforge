@@ -1,0 +1,186 @@
+{
+  "id": "html-13",
+  "unitId": "html-u3",
+  "courseId": "html",
+  "order": 4,
+  "title": "Tabellen sauber aufbauen",
+  "subtitle": "Daten in Zeilen und Spalten mit table, thead, tbody, tr, th und td",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:tables"
+  ],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "html-13-s1",
+      "heading": "Aufbau einer HTML-Tabelle",
+      "bodyMarkdown": "Für echte Daten mit Zeilen und Spalten – wie einen Stundenplan oder eine Preisliste – hat HTML das `<table>`-Element.\n\nEine Tabelle teilst du am besten klar auf:\n- `<thead>` für die **Kopfzeile** mit Spaltenüberschriften (`<th>`, *Table Header*)\n- `<tbody>` für die **Datenzeilen** mit normalen Zellen (`<td>`, *Table Data*)\n- `<tr>` (*Table Row*) umschließt jede einzelne Zeile",
+      "codeExample": {
+        "language": "html",
+        "code": "<table>\n  <thead>\n    <tr>\n      <th>Kurs</th>\n      <th>Lektionen</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>HTML</td>\n      <td>18</td>\n    </tr>\n  </tbody>\n</table>",
+        "caption": "Jede Zeile <tr> enthält entweder <th>-Kopfzellen oder <td>-Datenzellen."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "Nutze Tabellen nur für tabellarische Daten – nie mehr für das grobe Seitenlayout (dafür gibt es heute CSS Flexbox und Grid)."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-13-t1",
+      "type": "parsons",
+      "title": "Tabellenkopf zusammensetzen",
+      "prompt": "Ordne die Bausteine so, dass ein sauberer Tabellenkopf (`<thead>`) innerhalb von `<table>` entsteht. Ein Baustein gehört in `<tbody>`, nicht in den Kopf.",
+      "conceptTag": "html:tables",
+      "hints": [
+        "Ganz außen steht `<table>`, direkt darin folgt `<thead>`.",
+        "In `<thead>` stehen Spaltenüberschriften als `<th>`, noch keine `<td>`-Datenzellen."
+      ],
+      "explanation": "Sehr sauber! `<table>` → `<thead>` → `<tr>` → `<th>...</th>` → `</tr>` → `</thead>` ist das genaue Gerüst einer Kopfzeile.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "  <thead>",
+          "indentLevel": 1
+        },
+        {
+          "id": "b2",
+          "code": "      <td>Montag</td>",
+          "indentLevel": 3,
+          "isDistractor": true
+        },
+        {
+          "id": "b3",
+          "code": "    <tr>",
+          "indentLevel": 2
+        },
+        {
+          "id": "b4",
+          "code": "<table>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b5",
+          "code": "      <th>Tag</th><th>Thema</th>",
+          "indentLevel": 3
+        },
+        {
+          "id": "b6",
+          "code": "    </tr>",
+          "indentLevel": 2
+        },
+        {
+          "id": "b7",
+          "code": "  </thead>",
+          "indentLevel": 1
+        }
+      ],
+      "solutionOrder": [
+        "b4",
+        "b1",
+        "b3",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    {
+      "id": "html-13-t2",
+      "type": "fill-blank",
+      "title": "Datenzellen in tbody ergänzen",
+      "prompt": "Vervollständige den Tabellenkörper `<tbody>` mit einer Zeile (`tr`) und den beiden Datenzellen (`td`).",
+      "conceptTag": "html:tables",
+      "hints": [
+        "Der Bereich für normale Zeilen heißt `<tbody>`.",
+        "Jede normale Datenzelle wird mit `<td>` geöffnet und mit `</td>` geschlossen."
+      ],
+      "explanation": "Perfekt! `<tr>` bildet die Zeile und `<td>` die einzelnen Datenfelder darin.",
+      "xpReward": 10,
+      "language": "html",
+      "codeTemplate": "<{{bodyTag}}>\n  <{{rowTag}}>\n    <{{cellTag}}>CSS</{{cellTag}}>\n    <td>18</td>\n  </{{rowTag}}>\n</{{bodyTag}}>",
+      "blanks": [
+        {
+          "id": "bodyTag",
+          "acceptedAnswers": [
+            "tbody"
+          ],
+          "placeholder": "tbody",
+          "caseSensitive": false
+        },
+        {
+          "id": "rowTag",
+          "acceptedAnswers": [
+            "tr"
+          ],
+          "placeholder": "tr",
+          "caseSensitive": false
+        },
+        {
+          "id": "cellTag",
+          "acceptedAnswers": [
+            "td"
+          ],
+          "placeholder": "td",
+          "caseSensitive": false
+        }
+      ]
+    },
+    {
+      "id": "html-13-t3",
+      "type": "code-extend",
+      "title": "Zweite Datenzeile ergänzen",
+      "prompt": "Die Kurs-Tabelle in `index.html` hat schon eine Zeile für HTML. Ergänze innerhalb von `<tbody>` eine zweite `<tr>`-Zeile mit `<td>CSS</td>` und `<td>4 Einheiten</td>`.",
+      "conceptTag": "html:tables",
+      "hints": [
+        "Füge direkt nach dem ersten `</tr>` innerhalb von `<tbody>` ein weiteres `<tr>...</tr>` ein.",
+        "Darin stehen `<td>CSS</td>` und `<td>4 Einheiten</td>`."
+      ],
+      "explanation": "Klasse! Jetzt hat deine Tabelle eine klare Kopfzeile in `<thead>` und zwei sauber strukturierte Zeilen in `<tbody>`.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<table>\n  <thead>\n    <tr>\n      <th>Sprache</th>\n      <th>Umfang</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>HTML</td>\n      <td>4 Einheiten</td>\n    </tr>\n    <!-- Ergänze hier eine zweite Zeile für CSS -->\n  </tbody>\n</table>\n",
+        "styles.css": "table {\n  border-collapse: collapse;\n  width: 100%;\n}\nth, td {\n  border: 1px solid #cbd5e1;\n  padding: 8px 12px;\n  text-align: left;\n}\nth {\n  background-color: #f1f5f9;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<table>\n  <thead>\n    <tr>\n      <th>Sprache</th>\n      <th>Umfang</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>HTML</td>\n      <td>4 Einheiten</td>\n    </tr>\n    <tr>\n      <td>CSS</td>\n      <td>4 Einheiten</td>\n    </tr>\n  </tbody>\n</table>\n",
+        "styles.css": "table {\n  border-collapse: collapse;\n  width: 100%;\n}\nth, td {\n  border: 1px solid #cbd5e1;\n  padding: 8px 12px;\n  text-align: left;\n}\nth {\n  background-color: #f1f5f9;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "tbody > tr",
+          "minCount": 2,
+          "description": "<tbody> enthält mindestens 2 <tr>-Zeilen",
+          "failureHint": "Ergänze innerhalb von `<tbody>` eine zweite `<tr>...</tr>`-Zeile."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-text-contains",
+          "selector": "tbody tr:nth-of-type(2) td:nth-of-type(1)",
+          "expected": "CSS",
+          "description": "Erste Zelle der neuen Zeile enthält „CSS“",
+          "failureHint": "Schreibe `<td>CSS</td>` als erste Zelle der zweiten Zeile."
+        },
+        {
+          "id": "a3",
+          "kind": "dom-text-contains",
+          "selector": "tbody tr:nth-of-type(2) td:nth-of-type(2)",
+          "expected": "4 Einheiten",
+          "description": "Zweite Zelle der neuen Zeile enthält „4 Einheiten“",
+          "failureHint": "Schreibe `<td>4 Einheiten</td>` als zweite Zelle der zweiten Zeile."
+        }
+      ]
+    }
+  ],
+  "summary": "Tabellen bestehen aus `<table>`, Kopf (`<thead>`) mit `<th>`, Körper (`<tbody>`) mit `<td>` und Zeilen (`<tr>`)."
+}

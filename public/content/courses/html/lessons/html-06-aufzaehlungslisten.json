@@ -1,0 +1,164 @@
+{
+  "id": "html-06",
+  "unitId": "html-u2",
+  "courseId": "html",
+  "order": 1,
+  "title": "Aufzählungslisten mit ul und li",
+  "subtitle": "Ungeordnete Listen für Stichpunkte, Zutaten oder Hobbys",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:ul"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-06-s1",
+      "heading": "Listenpunkte sauber bündeln",
+      "bodyMarkdown": "Wenn die Reihenfolge der Punkte egal ist – zum Beispiel bei einer Einkaufsliste oder deinen Hobbys –, nutzt du eine **ungeordnete Liste** (`<ul>` für *Unordered List*).\n\nInnerhalb von `<ul>` steht jeder einzelne Punkt in einem `<li>`-Element (*List Item*):",
+      "codeExample": {
+        "language": "html",
+        "code": "<ul>\n  <li>Kaffeebohnen</li>\n  <li>Hafermilch</li>\n  <li>Frische Beeren</li>\n</ul>",
+        "caption": "Jeder Punkt bekommt automatisch einen Aufzählungspunkt."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "Direkt innerhalb von `<ul>` dürfen ausschließlich `<li>`-Elemente stehen – kein loses `<p>` oder normaler Text dazwischen."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-06-t1",
+      "type": "multiple-choice",
+      "title": "Richtige Listen-Struktur erkennen",
+      "prompt": "Welcher HTML-Code bildet eine gültige Aufzählungsliste mit zwei Punkten?",
+      "conceptTag": "html:ul",
+      "hints": [
+        "Eine Aufzählungsliste braucht zuerst den Rahmen `<ul>...</ul>`.",
+        "Jeder einzelne Listenpunkt gehört in ein eigenes `<li>...</li>`."
+      ],
+      "explanation": "`<ul>` bildet den äußeren Rahmen der Liste und jedes `<li>` stellt genau einen Listenpunkt dar.",
+      "xpReward": 5,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "<li>Äpfel</li><li>Birnen</li>",
+          "feedback": "Fast, aber hier fehlt das umschließende `<ul>...</ul>` außen herum."
+        },
+        {
+          "id": "opt-b",
+          "label": "<ul><li>Äpfel</li><li>Birnen</li></ul>",
+          "feedback": "Perfekt! `<ul>` umschließt die beiden `<li>`-Punkte genau richtig."
+        },
+        {
+          "id": "opt-c",
+          "label": "<ul><p>Äpfel</p><p>Birnen</p></ul>",
+          "feedback": "Innerhalb von `<ul>` gehören die einzelnen Einträge in `<li>`-Elemente, nicht direkt in `<p>`."
+        },
+        {
+          "id": "opt-d",
+          "label": "<ul><li>Äpfel, Birnen</li></ul>",
+          "feedback": "Dieser Code ist zwar gültig, macht aber nur einen einzigen Punkt aus beiden Früchten statt zwei getrennter Punkte."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-b"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-06-t2",
+      "type": "parsons",
+      "title": "Einkaufsliste zusammenbauen",
+      "prompt": "Ordne die Bausteine zu einer vollständigen `<ul>`-Liste. Ein Baustein ist überflüssig.",
+      "conceptTag": "html:ul",
+      "hints": [
+        "Eine Liste startet mit `<ul>` und endet mit `</ul>`.",
+        "In eine ungeordnete Liste (`<ul>`) gehört kein `</ol>`."
+      ],
+      "explanation": "Sehr gut! `<ul>` öffnet, die `<li>`-Einträge stehen darin, und `</ul>` schließt die Liste wieder.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "  <li>Brot</li>",
+          "indentLevel": 1
+        },
+        {
+          "id": "b2",
+          "code": "</ol>",
+          "indentLevel": 0,
+          "isDistractor": true
+        },
+        {
+          "id": "b3",
+          "code": "<ul>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b4",
+          "code": "  <li>Käse</li>",
+          "indentLevel": 1
+        },
+        {
+          "id": "b5",
+          "code": "</ul>",
+          "indentLevel": 0
+        }
+      ],
+      "solutionOrder": [
+        "b3",
+        "b1",
+        "b4",
+        "b5"
+      ]
+    },
+    {
+      "id": "html-06-t3",
+      "type": "code-write",
+      "title": "Deine Lernziele-Liste",
+      "prompt": "Erstelle in `index.html` eine `<h2>`-Überschrift mit `Meine Lernziele` und darunter eine `<ul>`-Liste mit **mindestens drei** `<li>`-Punkten.",
+      "conceptTag": "html:ul",
+      "hints": [
+        "Beginne mit `<h2>Meine Lernziele</h2>`.",
+        "Schreibe darunter `<ul>` und darin drei `<li>...</li>`-Zeilen, beendet mit `</ul>`."
+      ],
+      "explanation": "Klasse! Listen machen Informationen sofort scanbar und helfen auch Screenreadern, weil sie vorlesen können, wie viele Punkte folgen.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<!-- Schreibe hier deine <h2> und die <ul>-Liste -->\n",
+        "styles.css": "ul {\n  padding-left: 20px;\n  color: #1e293b;\n}\nli {\n  margin-bottom: 6px;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<h2>Meine Lernziele</h2>\n<ul>\n  <li>HTML-Tags sicher anwenden</li>\n  <li>Seiten logisch gliedern</li>\n  <li>Saubere Listen erstellen</li>\n</ul>\n",
+        "styles.css": "ul {\n  padding-left: 20px;\n  color: #1e293b;\n}\nli {\n  margin-bottom: 6px;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-text-contains",
+          "selector": "h2",
+          "expected": "Meine Lernziele",
+          "description": "<h2> enthält „Meine Lernziele“",
+          "failureHint": "Ergänze `<h2>Meine Lernziele</h2>` über der Liste."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-exists",
+          "selector": "ul > li",
+          "minCount": 3,
+          "description": "Die <ul>-Liste hat mindestens 3 <li>-Punkte",
+          "failureHint": "Lege in `<ul>...</ul>` mindestens drei `<li>...</li>`-Einträge an."
+        }
+      ]
+    }
+  ],
+  "summary": "Ungeordnete Listen nutzen `<ul>` als Rahmen und `<li>` für jeden Stichpunkt – ideal, wenn die Reihenfolge frei ist."
+}

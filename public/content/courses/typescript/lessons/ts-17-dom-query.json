@@ -1,0 +1,141 @@
+{
+  "id": "ts-17-dom-query",
+  "unitId": "ts-u5",
+  "courseId": "typescript",
+  "order": 1,
+  "title": "DOM-Elemente finden mit querySelector",
+  "subtitle": "HTML-Elemente aus TypeScript ansprechen und ihren Text ändern",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:dom-query"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-17-sec-1",
+      "heading": "Die Brücke zwischen HTML und TypeScript",
+      "bodyMarkdown": "Im Browser stellt uns das `document`-Objekt die gesamte HTML-Seite bereit. Mit `document.querySelector(\"#id\")` oder `document.querySelector(\".klasse\")` suchst du genau das erste passende Element – genauso mit CSS-Selektoren, wie du sie schon kennst!",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const ueberschrift = document.querySelector(\"#titel\");\n\nif (ueberschrift !== null) {\n  ueberschrift.textContent = \"Hallo aus TypeScript!\";\n}",
+        "caption": "Erst prüfen, ob das Element existiert, dann sicher `.textContent` ändern."
+      }
+    },
+    {
+      "id": "ts-17-sec-2",
+      "heading": "Warum querySelector den Typ Element | null hat",
+      "bodyMarkdown": "TypeScript weiß beim Schreiben nicht, ob `#titel` in deinem HTML wirklich existiert. Darum hat `document.querySelector(...)` automatisch den Union-Typ `Element | null`.\n\nMit `if (ueberschrift !== null)` schließt du `null` sauber aus – genau wie in Einheit 2 gelernt!",
+      "callout": {
+        "tone": "tip",
+        "text": "Nutze zum Ändern von reinem Text immer `.textContent` statt `.innerHTML` – das ist schneller und sicher vor unerwünschtem HTML."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-17-task-1",
+      "type": "multiple-choice",
+      "title": "Typ von document.querySelector",
+      "prompt": "Warum liefert `document.querySelector(\"#status\")` in TypeScript den Typ `Element | null`?",
+      "conceptTag": "ts:dom-query",
+      "options": [
+        {
+          "id": "opt-maybe",
+          "label": "Weil das gesuchte Element im HTML vorhanden sein kann – oder fehlen kann (`null`)",
+          "feedback": "Ganz genau! Deshalb zwingt dich TypeScript zu einer kurzen `null`-Prüfung, bevor du auf `.textContent` zugreifst."
+        },
+        {
+          "id": "opt-array",
+          "label": "Weil `querySelector` immer mehrere Elemente als Array zurückgibt",
+          "feedback": "`querySelector` liefert höchstens das *erste* passende Element (oder `null`). Für alle Treffer gibt es `querySelectorAll`."
+        },
+        {
+          "id": "opt-text",
+          "label": "Weil `querySelector` direkt einen Text-String statt eines Elements liefert",
+          "feedback": "Es liefert ein DOM-Element-Objekt (oder `null`), auf dem du dann z. B. `.textContent` lesen oder setzen kannst."
+        }
+      ],
+      "correctOptionIds": ["opt-maybe"],
+      "allowMultiple": false,
+      "hints": [
+        "Was passiert, wenn du nach einer ID suchst, die es in `index.html` gar nicht gibt?"
+      ],
+      "explanation": "Dank `Element | null` erinnert dich TypeScript zuverlässig an die Null-Prüfung, damit dein Skript nie mit `Cannot set properties of null` abstürzt."
+    },
+    {
+      "id": "ts-17-task-2",
+      "type": "fill-blank",
+      "title": "Element suchen und Text setzen",
+      "prompt": "Ergänze `querySelector`, den Null-Check und `textContent`, um den Text von `#hinweis` zu ändern.",
+      "conceptTag": "ts:dom-query",
+      "language": "typescript",
+      "codeTemplate": "const hinweisEl = document.{{queryFn}}(\"#hinweis\");\nif (hinweisEl !== {{emptyVal}}) {\n  hinweisEl.{{textProp}} = \"Gespeichert!\";\n}",
+      "blanks": [
+        {
+          "id": "queryFn",
+          "acceptedAnswers": ["querySelector"],
+          "placeholder": "Methode",
+          "caseSensitive": true
+        },
+        {
+          "id": "emptyVal",
+          "acceptedAnswers": ["null"],
+          "placeholder": "null",
+          "caseSensitive": true
+        },
+        {
+          "id": "textProp",
+          "acceptedAnswers": ["textContent"],
+          "placeholder": "Eigenschaft",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Die Suchmethode auf `document` heißt `querySelector`.",
+        "Den Text eines Elements änderst du über `.textContent`."
+      ],
+      "explanation": "Mit `querySelector`, `!== null` und `.textContent` hast du den Standard-Dreiklang für DOM-Updates gemeistert."
+    },
+    {
+      "id": "ts-17-task-3",
+      "type": "code-write",
+      "title": "Status-Meldung auf der Seite aktualisieren",
+      "prompt": "Suche in `main.ts` das Element `#status-text` mit `document.querySelector(\"#status-text\")`. Prüfe auf `!== null` und ändere seinen `textContent` auf `\"Bereit für TypeScript!\"`.",
+      "conceptTag": "ts:dom-query",
+      "language": "typescript",
+      "starterFiles": {
+        "index.html": "<main class=\"card\">\n  <h1>CodePfad Status</h1>\n  <p id=\"status-text\">Wird geladen...</p>\n</main>",
+        "styles.css": ".card {\n  padding: 20px;\n  border: 1px solid #d2d2d7;\n  border-radius: 12px;\n}\n",
+        "main.ts": "// Suche #status-text und setze den Text auf \"Bereit für TypeScript!\"\n"
+      },
+      "solutionFiles": {
+        "index.html": "<main class=\"card\">\n  <h1>CodePfad Status</h1>\n  <p id=\"status-text\">Wird geladen...</p>\n</main>",
+        "styles.css": ".card {\n  padding: 20px;\n  border: 1px solid #d2d2d7;\n  border-radius: 12px;\n}\n",
+        "main.ts": "const statusEl = document.querySelector(\"#status-text\");\n\nif (statusEl !== null) {\n  statusEl.textContent = \"Bereit für TypeScript!\";\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-ts17-query",
+          "description": "Nutzt document.querySelector('#status-text')",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "document\\.querySelector\\(\\s*['\"]#status-text['\"]\\s*\\)",
+          "failureHint": "Wähle das Element mit `document.querySelector(\"#status-text\")` aus."
+        },
+        {
+          "id": "a-ts17-dom",
+          "description": "#status-text zeigt \"Bereit für TypeScript!\"",
+          "kind": "custom-script",
+          "script": "const el = document.querySelector('#status-text'); if (!el) throw new Error('#status-text fehlt'); if ((el.textContent || '').trim() !== 'Bereit für TypeScript!') throw new Error('Erwartet: Bereit für TypeScript!, erhalten: ' + el.textContent); return true;",
+          "failureHint": "Setze `statusEl.textContent = \"Bereit für TypeScript!\";` nach der Null-Prüfung."
+        }
+      ],
+      "hints": [
+        "Hole das Element mit `const statusEl = document.querySelector(\"#status-text\");`.",
+        "Schreibe `if (statusEl !== null) { statusEl.textContent = \"Bereit für TypeScript!\"; }`."
+      ],
+      "explanation": "Siehst du die Änderung in der Web-Vorschau? Dein TypeScript-Code steuert jetzt direkt die HTML-Seite!"
+    }
+  ],
+  "summary": "`document.querySelector(...)` findet Elemente per CSS-Selektor; nach einem `!== null`-Check passt du mit `.textContent` den Inhalt sicher an."
+}

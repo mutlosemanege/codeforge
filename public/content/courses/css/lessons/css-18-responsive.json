@@ -1,0 +1,121 @@
+{
+  "id": "css-18-responsive",
+  "unitId": "css-u4",
+  "courseId": "css",
+  "order": 4,
+  "title": "Responsive Design mit Media Queries",
+  "subtitle": "Layouts automatisch an schmale Smartphones anpassen (@media)",
+  "estimatedMinutes": 5,
+  "conceptTags": ["css:responsive", "css:media-queries"],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "css-18-sec-1",
+      "heading": "Auf dem Desktop zweispaltig, auf dem Handy einspaltig",
+      "bodyMarkdown": "Was auf einem breiten Monitor mit zwei oder drei Spalten super aussieht, wird auf einem `375px`-Smartphone schnell zu eng. Mit einer **Media Query** (`@media`) schaltest du CSS-Regeln nur dann aktiv, wenn der Bildschirm schmaler als ein Schwellenwert ist.",
+      "codeExample": {
+        "language": "css",
+        "code": ".cards {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}\n\n@media (max-width: 600px) {\n  .cards {\n    grid-template-columns: 1fr;\n  }\n}",
+        "caption": "Bis 600px Breite wechseln die Karten automatisch in eine einzelne Spalte."
+      }
+    },
+    {
+      "id": "css-18-sec-2",
+      "heading": "Die geschachtelten Klammern beachten",
+      "bodyMarkdown": "In einer `@media`-Regel gibt es **zwei Ebenen von Klammern**: außen die geschweiften Klammern von `@media (max-width: 600px) { ... }`, und darin ganz normale CSS-Regeln wie `.cards { ... }`.",
+      "callout": {
+        "tone": "tip",
+        "text": "Probiere deine Media Queries in CodePfad direkt über die Toolbar-Ansichten **Desktop**, **Tablet** und **Mobil** in der Live-Vorschau aus!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-18-task-1",
+      "type": "predict-output",
+      "title": "Breakpoint bei 600px einschätzen",
+      "prompt": "Wie viele Spalten zeigt `.cards` auf einem Handy mit `375px` Bildschirmbreite?",
+      "conceptTag": "css:media-queries",
+      "language": "css",
+      "code": ".cards {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}\n\n@media (max-width: 600px) {\n  .cards {\n    grid-template-columns: 1fr;\n  }\n}",
+      "options": [
+        "1 Spalte, weil 375px kleiner oder gleich 600px ist",
+        "2 Spalten, weil 1fr 1fr immer gewinnt",
+        "Gar keine, weil max-width das Element ausblendet"
+      ],
+      "expectedOutput": "1 Spalte, weil 375px kleiner oder gleich 600px ist",
+      "hints": [
+        "`max-width: 600px` gilt für alle Fensterbreiten von `0px` bis `600px`."
+      ],
+      "explanation": "Bei `375px` greift die `@media`-Regel und überschreibt `grid-template-columns` auf eine einzige Spalte (`1fr`)."
+    },
+    {
+      "id": "css-18-task-2",
+      "type": "parsons",
+      "title": "Media Query richtig schachteln",
+      "prompt": "Ordne die Zeilen so an, dass `.grid` unter `600px` Bildschirmbreite auf `1fr` umschaltet.",
+      "conceptTag": "css:responsive",
+      "language": "css",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "@media (max-width: 600px) {", "indentLevel": 0 },
+        { "id": "b2", "code": "  .grid {", "indentLevel": 1 },
+        { "id": "b3", "code": "    grid-template-columns: 1fr;", "indentLevel": 2 },
+        { "id": "b4", "code": "  }", "indentLevel": 1 },
+        { "id": "b5", "code": "}", "indentLevel": 0 }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5"],
+      "hints": [
+        "Außen steht `@media (max-width: 600px) { ... }`, innen drin die Regel `.grid { ... }`."
+      ],
+      "explanation": "Die innere Regel überschreibt nur die gewünschte Eigenschaft (`grid-template-columns`), alle anderen Stile wie `gap` bleiben erhalten."
+    },
+    {
+      "id": "css-18-task-3",
+      "type": "code-extend",
+      "title": "Karten-Grid mobil einspaltig machen",
+      "prompt": "Ergänze unten in `styles.css` eine Media Query `@media (max-width: 600px)`, die `.cards` auf `grid-template-columns: 1fr;` umstellt. Teste danach in der Vorschau zwischen Desktop und Mobil!",
+      "conceptTag": "css:responsive",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"cards\">\n  <div class=\"card\">Modul 1: Regeln</div>\n  <div class=\"card\">Modul 2: Box-Modell</div>\n  <div class=\"card\">Modul 3: Flexbox</div>\n  <div class=\"card\">Modul 4: Responsive</div>\n</div>",
+        "styles.css": ".cards {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}\n\n.card {\n  background-color: #ececee;\n  padding: 20px;\n  border-radius: 12px;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"cards\">\n  <div class=\"card\">Modul 1: Regeln</div>\n  <div class=\"card\">Modul 2: Box-Modell</div>\n  <div class=\"card\">Modul 3: Flexbox</div>\n  <div class=\"card\">Modul 4: Responsive</div>\n</div>",
+        "styles.css": ".cards {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 16px;\n}\n\n.card {\n  background-color: #ececee;\n  padding: 20px;\n  border-radius: 12px;\n}\n\n@media (max-width: 600px) {\n  .cards {\n    grid-template-columns: 1fr;\n  }\n}\n"
+      },
+      "focusRegion": {
+        "file": "styles.css",
+        "startLine": 12,
+        "endLine": 17
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-media-query",
+          "description": "Definiert @media (max-width: 600px)",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "@media\\s*\\(\\s*max-width\\s*:\\s*600px\\s*\\)",
+          "failureHint": "Füge `@media (max-width: 600px) { ... }` am Ende von `styles.css` hinzu."
+        },
+        {
+          "id": "a-media-1fr",
+          "description": "Schaltet .cards in der Media Query auf grid-template-columns: 1fr um",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "@media\\s*\\(\\s*max-width\\s*:\\s*600px\\s*\\)\\s*\\{[\\s\\S]*?\\.cards\\s*\\{[^}]*grid-template-columns\\s*:\\s*1fr\\s*;",
+          "failureHint": "Schreibe innerhalb von `@media (max-width: 600px)` die Regel `.cards { grid-template-columns: 1fr; }`."
+        }
+      ],
+      "hints": [
+        "Schreibe ganz unten `@media (max-width: 600px) {`.",
+        "Setze darin `.cards { grid-template-columns: 1fr; }` und schließe beide geschweiften Klammern."
+      ],
+      "explanation": "Geschafft! Schalte in der Vorschau-Leiste auf **Mobil**, um dein responsives Layout sofort in Aktion zu sehen."
+    }
+  ],
+  "summary": "Mit `@media (max-width: 600px)` passt du Layouts gezielt an schmale Displays an und machst deine Seite überall angenehm bedienbar."
+}

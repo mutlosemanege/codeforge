@@ -1,0 +1,137 @@
+{
+  "id": "ts-11-for-while",
+  "unitId": "ts-u3",
+  "courseId": "typescript",
+  "order": 3,
+  "title": "Zählschleife for & while",
+  "subtitle": "Abläufe gezielt wiederholen – ohne in Endlosschleifen zu landen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:for-while"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-11-sec-1",
+      "heading": "Die klassische for-Zählschleife",
+      "bodyMarkdown": "Manchmal hast du keine fertige Liste, sondern möchtest etwas **genau N-mal** wiederholen – etwa von `1` bis `5` zählen. Die klassische `for`-Schleife bündelt drei Teile in einer Zeile:\n\n1. **Startwert**: `let i = 1`\n2. **Laufbedingung**: `i <= 5` (solange dies `true` ist, läuft sie weiter)\n3. **Schritt**: `i++` (erhöht `i` nach jedem Durchlauf um `1`)",
+      "codeExample": {
+        "language": "typescript",
+        "code": "for (let i = 1; i <= 3; i++) {\n  console.log(`Runde ${i}`);\n}",
+        "caption": "Gibt Runde 1, Runde 2 und Runde 3 aus."
+      }
+    },
+    {
+      "id": "ts-11-sec-2",
+      "heading": "while-Schleifen und Endlosschleifen",
+      "bodyMarkdown": "Eine `while (bedingung)`-Schleife läuft, *solange* die Bedingung wahr ist. Das ist praktisch, wenn du vorab nicht genau weißt, wie viele Schritte nötig sind.",
+      "callout": {
+        "tone": "warning",
+        "text": "Achtung vor Endlosschleifen: Wenn sich der Zähler in einer `while`-Schleife nie verändert (z. B. `zaehler++` vergessen), wird die Bedingung niemals `false` und das Programm hängt!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-11-task-1",
+      "type": "multiple-choice",
+      "title": "Endlosschleife rechtzeitig erkennen",
+      "prompt": "Schau dir diesen Code an:\n```ts\nlet schritt = 1;\nwhile (schritt <= 3) {\n  console.log(schritt);\n}\n```\nWarum stoppt diese Schleife nie von allein?",
+      "conceptTag": "ts:for-while",
+      "options": [
+        {
+          "id": "opt-inc",
+          "label": "`schritt` wird in der Schleife nie erhöht, daher bleibt `schritt <= 3` immer `true`",
+          "feedback": "Ganz genau! Ohne `schritt++` (oder `schritt += 1`) bleibt `schritt` dauerhaft `1`."
+        },
+        {
+          "id": "opt-let",
+          "label": "Weil `schritt` mit `let` statt `const` deklariert wurde",
+          "feedback": "Im Gegenteil – ein Zähler muss sogar mit `let` angelegt werden, damit wir ihn hochzählen können."
+        },
+        {
+          "id": "opt-while",
+          "label": "Weil `while` grundsätzlich nur mit Booleans und nicht mit Zahlen funktioniert",
+          "feedback": "`schritt <= 3` ist ja bereits ein Vergleich, der einen Boolean liefert – das Problem liegt allein am fehlenden Hochzählen."
+        }
+      ],
+      "correctOptionIds": ["opt-inc"],
+      "allowMultiple": false,
+      "hints": [
+        "Welchen Wert hat `schritt` nach dem ersten `console.log(schritt)`?"
+      ],
+      "explanation": "Jede `while`-Schleife braucht innerhalb ihres Blocks einen Schritt, der die Bedingung irgendwann `false` werden lässt."
+    },
+    {
+      "id": "ts-11-task-2",
+      "type": "fill-blank",
+      "title": "Klassische for-Schleife vervollständigen",
+      "prompt": "Ergänze Start, Bedingung und Schrittweite so, dass die Zahlen `1`, `2` und `3` ausgegeben werden.",
+      "conceptTag": "ts:for-while",
+      "language": "typescript",
+      "codeTemplate": "for ({{init}}; {{cond}}; {{step}}) {\n  console.log(i);\n}",
+      "blanks": [
+        {
+          "id": "init",
+          "acceptedAnswers": ["let i = 1", "let i: number = 1"],
+          "placeholder": "let i = ...",
+          "caseSensitive": true
+        },
+        {
+          "id": "cond",
+          "acceptedAnswers": ["i <= 3", "i < 4"],
+          "placeholder": "i <= ...",
+          "caseSensitive": true
+        },
+        {
+          "id": "step",
+          "acceptedAnswers": ["i++", "i += 1", "i = i + 1"],
+          "placeholder": "i...",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Starte mit `let i = 1`, laufe bis einschließlich `3` (`i <= 3`) und erhöhe mit `i++`."
+      ],
+      "explanation": "`for (let i = 1; i <= 3; i++)` zählt sauber von `1` bis `3` hoch."
+    },
+    {
+      "id": "ts-11-task-3",
+      "type": "debug",
+      "title": "while-Schleife sauber bis 3 zählen lassen",
+      "prompt": "Diese `while`-Schleife gibt aktuell gar nichts aus, weil die Startbedingung falsch herum steht. Korrigiere die Bedingung in `main.ts`, sodass genau `1`, `2` und `3` untereinander ausgegeben werden!",
+      "conceptTag": "ts:for-while",
+      "language": "typescript",
+      "bugDescription": "Die Bedingung `zaehler > 3` ist bei Startwert `1` sofort `false`.",
+      "starterFiles": {
+        "main.ts": "let zaehler: number = 1;\n\nwhile (zaehler > 3) {\n  console.log(zaehler);\n  zaehler++;\n}\n"
+      },
+      "solutionFiles": {
+        "main.ts": "let zaehler: number = 1;\n\nwhile (zaehler <= 3) {\n  console.log(zaehler);\n  zaehler++;\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts11-while",
+          "description": "Nutzt eine gültige while-Bedingung für 1 bis 3",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "while\\s*\\(",
+          "failureHint": "Behalte die `while`-Schleife bei und drehe nur den Vergleich richtig herum."
+        },
+        {
+          "id": "a-ts11-out",
+          "description": "Gibt 1, 2 und 3 untereinander in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "1\n2\n3",
+          "trim": true,
+          "failureHint": "Sorge dafür, dass genau `1`, `2`, `3` ausgegeben werden (`zaehler <= 3`)."
+        }
+      ],
+      "hints": [
+        "Mit `zaehler = 1` ist `zaehler > 3` falsch. Wir wollen laufen, *solange* `zaehler` kleiner oder gleich `3` ist."
+      ],
+      "explanation": "Mit `zaehler <= 3` und `zaehler++` zählt die `while`-Schleife sicher von `1` bis `3` und beendet sich dann sauber."
+    }
+  ],
+  "summary": "`for (let i = 1; i <= n; i++)` wiederholt Code gezielt N-mal; bei `while`-Schleifen sorgt die Aktualisierung des Werts dafür, dass keine Endlosschleife entsteht."
+}

@@ -1,0 +1,150 @@
+{
+  "id": "html-02",
+  "unitId": "html-u1",
+  "courseId": "html",
+  "order": 2,
+  "title": "Überschriften mit h1 bis h6",
+  "subtitle": "Eine klare Gliederung für Leserinnen, Leser und Suchmaschinen",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:headings"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-02-s1",
+      "heading": "Sechs Ebenen von wichtig bis fein",
+      "bodyMarkdown": "Für Überschriften kennt HTML sechs Stufen: `<h1>` für die wichtigste Hauptüberschrift bis `<h6>` für kleine Unterüberschriften.\n\nWichtig ist die **inhaltliche Reihenfolge** (wie in einem Buch): Zuerst kommt genau eine `<h1>` für den Seitentitel, darunter folgen `<h2>`-Kapitel und darin bei Bedarf `<h3>`-Unterpunkte.",
+      "codeExample": {
+        "language": "html",
+        "code": "<h1>Mein Kochbuch</h1>\n<h2>Sommer-Rezepte</h2>\n<h3>Zitronen-Pasta</h3>",
+        "caption": "Überschriften bauen eine logische Hierarchie ohne Ebenen zu überspringen."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "Wähle Überschriften nicht wegen ihrer Schriftgröße, sondern nach ihrer Bedeutung – die Größe passen wir später mit CSS an."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-02-t1",
+      "type": "predict-output",
+      "title": "Die größte Überschrift erkennen",
+      "prompt": "Welche Zeile erscheint im Browser standardmäßig am größten?",
+      "conceptTag": "html:headings",
+      "hints": [
+        "Je kleiner die Zahl nach dem `h`, desto wichtiger und größer ist die Überschrift.",
+        "`h1` steht an erster Stelle der Hierarchie."
+      ],
+      "explanation": "`<h1>` ist die oberste Überschriftenebene und wird vom Browser am größten dargestellt. Danach werden die Stufen bis `<h6>` schrittweise kleiner.",
+      "xpReward": 5,
+      "language": "html",
+      "code": "<h3>Tipp des Tages</h3>\n<h1>CodePfad Magazin</h1>\n<h2>Aktuelle Themen</h2>",
+      "options": [
+        "Tipp des Tages",
+        "CodePfad Magazin",
+        "Aktuelle Themen",
+        "Alle drei sind gleich groß"
+      ],
+      "expectedOutput": "CodePfad Magazin"
+    },
+    {
+      "id": "html-02-t2",
+      "type": "parsons",
+      "title": "Gliederung sinnvoll ordnen",
+      "prompt": "Bringe die Überschriften eines Reiseberichts in eine logische Reihenfolge von oben nach unten. Ein Baustein passt nicht in die saubere Hierarchie.",
+      "conceptTag": "html:headings",
+      "hints": [
+        "Ganz oben steht die Hauptüberschrift `<h1>`.",
+        "Auf `<h1>` folgt `<h2>`, danach `<h3>` – überspringe keine Ebene auf `<h5>`."
+      ],
+      "explanation": "Eine klare Hierarchie (`h1` → `h2` → `h3`) hilft sowohl Menschen als auch Screenreadern beim schnellen Zurechtfinden.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "<h2>Tag 1: Ankunft am See</h2>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b2",
+          "code": "<h5>Packliste</h5>",
+          "indentLevel": 0,
+          "isDistractor": true
+        },
+        {
+          "id": "b3",
+          "code": "<h1>Reisebericht Alpen</h1>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b4",
+          "code": "<h3>Abendessen auf der Hütte</h3>",
+          "indentLevel": 0
+        }
+      ],
+      "solutionOrder": [
+        "b3",
+        "b1",
+        "b4"
+      ]
+    },
+    {
+      "id": "html-02-t3",
+      "type": "debug",
+      "title": "Fehlerhafte Überschrift reparieren",
+      "prompt": "In `index.html` wurde die Unterüberschrift versehentlich ebenfalls als `<h1>` geschrieben und das End-Tag der Hauptüberschrift hat einen Tippfehler. Korrigiere beides so, dass es eine `<h1>` und eine `<h2>` gibt.",
+      "conceptTag": "html:headings",
+      "bugDescription": "Die Hauptüberschrift hat einen Fehler im schließenden Tag (`</h2>` statt `</h1>`), und der Untertitel nutzt `<h1>` statt `<h2>`.",
+      "hints": [
+        "Schau dir das schließende Tag der ersten Überschrift genau an: `<h1>...</h2>` passt nicht zusammen.",
+        "Ändere die zweite Überschrift von `<h1>` / `</h1>` auf `<h2>` / `</h2>`."
+      ],
+      "explanation": "Super gefunden! Jede Seite braucht genau eine passende `<h1>`-Hauptüberschrift und saubere `<h2>`-Unterüberschriften mit übereinstimmendem End-Tag.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<h1>Willkommen im Studio</h2>\n<h1>Unsere Kurse</h1>\n",
+        "styles.css": "h1 { color: #1c1c1e; }\nh2 { color: #475569; }\n"
+      },
+      "solutionFiles": {
+        "index.html": "<h1>Willkommen im Studio</h1>\n<h2>Unsere Kurse</h2>\n",
+        "styles.css": "h1 { color: #1c1c1e; }\nh2 { color: #475569; }\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "h1",
+          "minCount": 1,
+          "description": "Eine <h1>-Hauptüberschrift ist vorhanden",
+          "failureHint": "Achte darauf, dass die erste Überschrift mit `<h1>` beginnt und mit `</h1>` endet."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-exists",
+          "selector": "h2",
+          "minCount": 1,
+          "description": "Eine <h2>-Unterüberschrift ist vorhanden",
+          "failureHint": "Mache aus der zweiten Zeile eine `<h2>...</h2>`-Überschrift."
+        },
+        {
+          "id": "a3",
+          "kind": "code-matches",
+          "file": "index.html",
+          "pattern": "<h1>\\s*Willkommen im Studio\\s*</h1>",
+          "description": "Die <h1>-Überschrift wird korrekt mit </h1> geschlossen",
+          "failureHint": "Ersetze das falsche `</h2>` in der ersten Zeile durch `</h1>`."
+        }
+      ]
+    }
+  ],
+  "summary": "Nutze `<h1>` einmal für den Haupttitel und `<h2>` bis `<h6>` der Reihe nach für Unterabschnitte, ohne Ebenen zu überspringen."
+}

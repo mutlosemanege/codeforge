@@ -1,0 +1,117 @@
+{
+  "id": "css-16-schatten-uebergaenge",
+  "unitId": "css-u4",
+  "courseId": "css",
+  "order": 2,
+  "title": "Schatten und sanfte Übergänge",
+  "subtitle": "Tiefe mit box-shadow und flüssige Animationen mit transition",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:box-shadow", "css:transition"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-16-sec-1",
+      "heading": "Dezente Tiefe mit box-shadow",
+      "bodyMarkdown": "Ein feiner Schatten hebt Karten sanft vom Hintergrund ab. `box-shadow` nimmt vier Zahlen und eine transparente Farbe:\n`box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);`\n\nDie Werte bedeuten: `0` Versatz waagerecht, `8px` nach unten, `24px` Weichzeichnung (*Blur*) und eine leichte schwarze Transparenz.",
+      "codeExample": {
+        "language": "css",
+        "code": ".card {\n  background-color: #ffffff;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n  transition: background-color 0.2s ease;\n}",
+        "caption": "Ruhiger Schatten plus sanfter Farbwechsel in 0,2 Sekunden."
+      }
+    },
+    {
+      "id": "css-16-sec-2",
+      "heading": "Sanfte Übergänge mit transition",
+      "bodyMarkdown": "Ohne `transition` springt ein `:hover`-Effekt ruckartig um. Mit `transition: background-color 0.2s ease;` blendet der Browser geschmeidig über.\n\nWichtig: Schreibe `transition` immer in den **Grundzustand** (z. B. `.btn`), nicht erst in `.btn:hover` – dann wirkt der Übergang beim Hin- *und* Zurückwechseln!",
+      "callout": {
+        "tone": "tip",
+        "text": "Kurze Dauern zwischen `0.15s` und `0.25s` fühlen sich direkt und hochwertig an – zu lange Übergänge wirken träge."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-16-task-1",
+      "type": "predict-output",
+      "title": "Wo gehört transition hin?",
+      "prompt": "Warum schreiben Entwickler `transition: background-color 0.2s ease;` in `.btn` statt nur in `.btn:hover`?",
+      "conceptTag": "css:transition",
+      "language": "css",
+      "code": ".btn {\n  background-color: #0071e3;\n  transition: background-color 0.2s ease;\n}\n.btn:hover {\n  background-color: #0077ed;\n}",
+      "options": [
+        "Damit der Button sowohl beim Drauffahren als auch beim Verlassen weich überblendet",
+        "Weil CSS transition innerhalb von :hover komplett verbietet",
+        "Damit der Schatten automatisch größer wird"
+      ],
+      "expectedOutput": "Damit der Button sowohl beim Drauffahren als auch beim Verlassen weich überblendet",
+      "hints": [
+        "Was passiert, sobald die Maus den Button wieder verlässt, wenn `transition` nur in `:hover` steht?"
+      ],
+      "explanation": "Im Grundzustand `.btn` gilt die Übergangsregel dauerhaft in beide Richtungen."
+    },
+    {
+      "id": "css-16-task-2",
+      "type": "parsons",
+      "title": "Karte mit Schatten und Übergang aufbauen",
+      "prompt": "Bringe die Bausteine in die richtige Reihenfolge, sodass `.card` einen feinen Schatten und eine `0.2s`-Transition bekommt.",
+      "conceptTag": "css:box-shadow",
+      "language": "css",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": ".card {", "indentLevel": 0 },
+        { "id": "b2", "code": "  border-radius: 12px;", "indentLevel": 1 },
+        { "id": "b3", "code": "  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);", "indentLevel": 1 },
+        { "id": "b4", "code": "  transition: transform 0.2s ease;", "indentLevel": 1 },
+        { "id": "b5", "code": "}", "indentLevel": 0 }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5"],
+      "hints": [
+        "Beginne mit `.card {`, ordne die drei Eigenschaften dazwischen an und schließe mit `}`."
+      ],
+      "explanation": "Runde Ecken, ein sanfter Schatten und eine kurze Transition geben der Karte sofort Tiefe."
+    },
+    {
+      "id": "css-16-task-3",
+      "type": "debug",
+      "title": "Fehlende Zeiteinheit und Schatten reparieren",
+      "prompt": "Bei `.karte` fehlen bei `transition` die Zeiteinheit (`0.2s`) und bei `box-shadow` das `px` beim Blur-Wert (`24px`). Korrigiere beide Zeilen in `styles.css`!",
+      "conceptTag": "css:transition",
+      "language": "css",
+      "bugDescription": "`transition: background-color 0.2 ease;` hat keine Einheit (`s`), und `box-shadow` fehlt bei `24` das `px`.",
+      "starterFiles": {
+        "index.html": "<div class=\"karte\">Fahre mit der Maus über diese Karte!</div>",
+        "styles.css": ".karte {\n  background-color: #ffffff;\n  padding: 24px;\n  border-radius: 12px;\n  box-shadow: 0 8px 24 rgba(0, 0, 0, 0.08);\n  transition: background-color 0.2 ease;\n}\n\n.karte:hover {\n  background-color: #ececee;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"karte\">Fahre mit der Maus über diese Karte!</div>",
+        "styles.css": ".karte {\n  background-color: #ffffff;\n  padding: 24px;\n  border-radius: 12px;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);\n  transition: background-color 0.2s ease;\n}\n\n.karte:hover {\n  background-color: #ececee;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-shadow-px",
+          "description": "box-shadow verwendet gültige px-Einheiten (0 8px 24px ...)",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "box-shadow\\s*:\\s*0\\s+8px\\s+24px\\s+rgba\\(",
+          "failureHint": "Ergänze `px` nach `24`: `box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);`."
+        },
+        {
+          "id": "a-transition-sec",
+          "description": "transition verwendet eine gültige Zeitangabe mit s (z. B. 0.2s)",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "transition\\s*:\\s*background-color\\s+0\\.2s",
+          "failureHint": "Ergänze das `s` bei der Zeit: `transition: background-color 0.2s ease;`."
+        }
+      ],
+      "hints": [
+        "CSS braucht bei Längen (außer `0`) immer `px`, also `24px`.",
+        "Zeiten brauchen `s` (Sekunden) oder `ms` (Millisekunden), also `0.2s`."
+      ],
+      "explanation": "Sobald jede Zahl ihre passende Einheit hat, zeichnet der Browser den weichen Schatten und animiert den Farbwechsel flüssig."
+    }
+  ],
+  "summary": "`box-shadow` verleiht Boxen dezente Tiefe, und `transition` im Grundzustand lässt Zustandswechsel geschmeidig ablaufen."
+}

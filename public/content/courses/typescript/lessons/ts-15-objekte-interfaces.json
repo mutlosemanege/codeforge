@@ -1,0 +1,136 @@
+{
+  "id": "ts-15-objekte-interfaces",
+  "unitId": "ts-u4",
+  "courseId": "typescript",
+  "order": 3,
+  "title": "Objekte & interface",
+  "subtitle": "Zusammengehörige Daten in strukturierten Bauplänen beschreiben",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:interfaces"],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "ts-15-sec-1",
+      "heading": "Werte bündeln mit Objekten { ... }",
+      "bodyMarkdown": "Eine einzelne Aufgabe, ein Buch oder ein Benutzer hat meistens mehrere Eigenschaften gleichzeitig – zum Beispiel einen Titel, eine Seitenzahl und einen Status. In TypeScript bündelst du solche zusammengehörigen Eigenschaften in einem **Objekt** mit geschweiften Klammern `{ schluessel: wert }`.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "interface Aufgabe {\n  id: number;\n  titel: string;\n  erledigt: boolean;\n}\n\nconst ersteAufgabe: Aufgabe = {\n  id: 1,\n  titel: \"TypeScript üben\",\n  erledigt: false,\n};\n\nconsole.log(ersteAufgabe.titel);",
+        "caption": "Mit dem Punkt `.` greifst du direkt auf einzelne Eigenschaften zu."
+      }
+    },
+    {
+      "id": "ts-15-sec-2",
+      "heading": "Das interface als Bauplan",
+      "bodyMarkdown": "Ein **`interface`** ist der Typ-Bauplan für ein Objekt: Es legt fest, welche Felder existieren müssen und welchen Typ jedes Feld hat. Schreibst du versehentlich `titl` statt `titel` oder vergisst `erledigt`, meldet sich TypeScript sofort.",
+      "callout": {
+        "tone": "note",
+        "text": "Konvention: Namen von `interface`-Bauplänen beginnen immer mit einem **Großbuchstaben** (z. B. `Aufgabe`, `Buch`, `Todo`)."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-15-task-1",
+      "type": "multiple-choice",
+      "title": "Wofür steht ein interface?",
+      "prompt": "Welchen Hauptnutzen hat `interface Produkt { name: string; preis: number; }` in TypeScript?",
+      "conceptTag": "ts:interfaces",
+      "options": [
+        {
+          "id": "opt-blueprint",
+          "label": "Es definiert einen festen Bauplan (Typ) für Produkt-Objekte, damit kein Feld fehlt oder falsch geschrieben wird",
+          "feedback": "Ganz genau! Ein `interface` beschreibt die Struktur eines Objekts und prüft sie schon beim Schreiben."
+        },
+        {
+          "id": "opt-auto",
+          "label": "Es legt automatisch eine HTML-Tabelle auf der Webseite an",
+          "feedback": "Ein `interface` ist nur ein Typ-Bauplan im Code – es erzeugt weder Daten noch HTML von selbst."
+        },
+        {
+          "id": "opt-loop",
+          "label": "Es wiederholt ein Objekt so oft wie eine for-Schleife",
+          "feedback": "Für Wiederholungen sind Schleifen zuständig; ein `interface` beschreibt die Form eines Objekts."
+        }
+      ],
+      "correctOptionIds": ["opt-blueprint"],
+      "allowMultiple": false,
+      "hints": [
+        "Denke an einen Architekten-Bauplan, gegen den Objekte geprüft werden."
+      ],
+      "explanation": "Interfaces sorgen dafür, dass alle Objekte derselben Art exakt dieselben Felder und Typen besitzen."
+    },
+    {
+      "id": "ts-15-task-2",
+      "type": "parsons",
+      "title": "Interface und passendes Objekt bauen",
+      "prompt": "Setze `interface Kurs` und ein passendes Objekt `meinKurs` korrekt zusammen. Ein Baustein verwendet einen falschen Typnamen.",
+      "conceptTag": "ts:interfaces",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "interface Kurs {", "indentLevel": 0 },
+        { "id": "b2", "code": "  titel: string;", "indentLevel": 1 },
+        { "id": "b3", "code": "  stunden: number;", "indentLevel": 1 },
+        { "id": "b4", "code": "}", "indentLevel": 0 },
+        { "id": "b5", "code": "const meinKurs: Kurs = { titel: \"TS\", stunden: 2 };", "indentLevel": 0 },
+        { "id": "b6", "code": "console.log(meinKurs.titel);", "indentLevel": 0 },
+        { "id": "b-dist", "code": "  titel: text;", "indentLevel": 1, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5", "b6"],
+      "hints": [
+        "Zuerst kommt der Bauplan `interface Kurs { ... }`, erst danach wird `meinKurs` angelegt.",
+        "Texte heißen in TypeScript `string`, nicht `text`."
+      ],
+      "explanation": "Erst das `interface`, dann das konkrete Objekt vom Typ `Kurs`, danach der Zugriff über `meinKurs.titel`."
+    },
+    {
+      "id": "ts-15-task-3",
+      "type": "code-write",
+      "title": "Ein Buch-Interface und Objekt anlegen",
+      "prompt": "Definiere in `main.ts` ein `interface Buch` mit `titel: string`, `seiten: number` und `gelesen: boolean`. Lege anschließend `const meinBuch: Buch = { titel: \"Clean Code\", seiten: 320, gelesen: true };` an und gib `` `${meinBuch.titel} (${meinBuch.seiten} S.)` `` per `console.log` aus.",
+      "conceptTag": "ts:interfaces",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "// 1. Definiere interface Buch\n\n// 2. Lege meinBuch: Buch an und gib titel + seiten aus\n"
+      },
+      "solutionFiles": {
+        "main.ts": "interface Buch {\n  titel: string;\n  seiten: number;\n  gelesen: boolean;\n}\n\nconst meinBuch: Buch = {\n  titel: \"Clean Code\",\n  seiten: 320,\n  gelesen: true,\n};\n\nconsole.log(`${meinBuch.titel} (${meinBuch.seiten} S.)`);\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts15-iface",
+          "description": "Definiert interface Buch mit titel, seiten und gelesen",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "interface\\s+Buch\\s*\\{[\\s\\S]*titel\\s*:\\s*string[\\s\\S]*seiten\\s*:\\s*number[\\s\\S]*gelesen\\s*:\\s*boolean",
+          "failureHint": "Definiere `interface Buch` mit `titel: string; seiten: number; gelesen: boolean;`."
+        },
+        {
+          "id": "a-ts15-typed",
+          "description": "Typisiert meinBuch mit : Buch",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "const\\s+meinBuch\\s*:\\s*Buch\\s*=",
+          "failureHint": "Gib `meinBuch` die Typ-Annotation `: Buch`."
+        },
+        {
+          "id": "a-ts15-out",
+          "description": "Gibt \"Clean Code (320 S.)\" in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "Clean Code (320 S.)",
+          "trim": true,
+          "failureHint": "Gib `` `${meinBuch.titel} (${meinBuch.seiten} S.)` `` mit `console.log` aus."
+        }
+      ],
+      "hints": [
+        "Schreibe zuerst `interface Buch { titel: string; seiten: number; gelesen: boolean; }`.",
+        "Im Objekt trennst du die Felder mit Kommas `,`: `{ titel: \"Clean Code\", seiten: 320, gelesen: true }`."
+      ],
+      "explanation": "Super! Dieses `interface`-Muster nutzt du ab jetzt auch für echte To-do-Einträge."
+    }
+  ],
+  "summary": "Objekte bündeln zusammengehörige Eigenschaften mit `{ ... }`; ein `interface` legt ihren genauen Bauplan fest."
+}

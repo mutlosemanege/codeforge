@@ -1,0 +1,123 @@
+{
+  "id": "ts-06-if-else",
+  "unitId": "ts-u2",
+  "courseId": "typescript",
+  "order": 2,
+  "title": "Entscheidungen mit if, else if & else",
+  "subtitle": "Den Programmablauf je nach Bedingung verzweigen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:if-else"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-06-sec-1",
+      "heading": "Wenn-Dann-Sonst im Code",
+      "bodyMarkdown": "Mit `if (...) { ... }` führst du einen Codeblock nur dann aus, wenn die Bedingung in den runden Klammern `true` ergibt. Mit `else if (...)` hängst du weitere Prüfungen an, und `else` fängt alle übrigen Fälle ab.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const akku: number = 15;\n\nif (akku >= 50) {\n  console.log(\"Genug Akku\");\n} else if (akku >= 20) {\n  console.log(\"Bald laden\");\n} else {\n  console.log(\"Jetzt laden!\");\n}",
+        "caption": "Nur der erste passende Zweig wird ausgeführt."
+      }
+    },
+    {
+      "id": "ts-06-sec-2",
+      "heading": "Die Reihenfolge entscheidet",
+      "bodyMarkdown": "TypeScript prüft von **oben nach unten** und steigt nach dem ersten Treffer aus der Kette aus. Deshalb prüfst du strengere oder größere Schwellenwerte meistens zuerst.",
+      "callout": {
+        "tone": "tip",
+        "text": "Geschweifte Klammern `{ ... }` machen sofort sichtbar, welche Zeilen zu einem `if`- oder `else`-Zweig gehören."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-06-task-1",
+      "type": "predict-output",
+      "title": "Welcher Zweig wird ausgeführt?",
+      "prompt": "Was erscheint bei `geschwindigkeit = 65` in der Konsole?",
+      "conceptTag": "ts:if-else",
+      "language": "typescript",
+      "code": "const geschwindigkeit: number = 65;\n\nif (geschwindigkeit > 80) {\n  console.log(\"Schnell\");\n} else if (geschwindigkeit > 50) {\n  console.log(\"Mittel\");\n} else {\n  console.log(\"Langsam\");\n}",
+      "options": ["Schnell", "Mittel", "Langsam"],
+      "expectedOutput": "Mittel",
+      "hints": [
+        "Prüfe zuerst `65 > 80` (nein), dann `65 > 50` (ja)."
+      ],
+      "explanation": "Da `65 > 80` falsch ist, springt TypeScript zu `else if (65 > 50)` – das trifft zu und gibt `Mittel` aus."
+    },
+    {
+      "id": "ts-06-task-2",
+      "type": "parsons",
+      "title": "Temperatur-Check zusammensetzen",
+      "prompt": "Ordne die Bausteine zu einer vollständigen `if / else if / else`-Prüfung. Ein Baustein stammt aus einer anderen Programmiersprache und gehört nicht dazu.",
+      "conceptTag": "ts:if-else",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "const grad: number = 22;", "indentLevel": 0 },
+        { "id": "b2", "code": "if (grad >= 25) {", "indentLevel": 0 },
+        { "id": "b3", "code": "  console.log(\"Heiß\");", "indentLevel": 1 },
+        { "id": "b4", "code": "} else if (grad >= 15) {", "indentLevel": 0 },
+        { "id": "b5", "code": "  console.log(\"Angenehm\");", "indentLevel": 1 },
+        { "id": "b6", "code": "} else {", "indentLevel": 0 },
+        { "id": "b7", "code": "  console.log(\"Kühl\");", "indentLevel": 1 },
+        { "id": "b8", "code": "}", "indentLevel": 0 },
+        { "id": "b-dist", "code": "} elif (grad >= 15) {", "indentLevel": 0, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+      "hints": [
+        "In TypeScript heißt es `else if`, niemals `elif`.",
+        "Jeder Zweig braucht am Ende oder vor dem nächsten `else` eine schließende Klammer `}`."
+      ],
+      "explanation": "Mit `if`, `else if` und `else` deckst du sauber alle Temperaturbereiche ab."
+    },
+    {
+      "id": "ts-06-task-3",
+      "type": "code-extend",
+      "title": "Noten-Feedback um else if und else erweitern",
+      "prompt": "In `main.ts` wird bisher nur `punktzahl >= 90` geprüft. Erweitere den Block um `else if (punktzahl >= 50)` (Ausgabe `\"Bestanden\"`) und `else` (Ausgabe `\"Noch üben\"`).",
+      "conceptTag": "ts:if-else",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "const punktzahl: number = 68;\n\nif (punktzahl >= 90) {\n  console.log(\"Top!\");\n}\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const punktzahl: number = 68;\n\nif (punktzahl >= 90) {\n  console.log(\"Top!\");\n} else if (punktzahl >= 50) {\n  console.log(\"Bestanden\");\n} else {\n  console.log(\"Noch üben\");\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts06-elseif",
+          "description": "Enthält einen else if-Zweig für punktzahl >= 50",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "else\\s+if\\s*\\(\\s*punktzahl\\s*>=\\s*50\\s*\\)",
+          "failureHint": "Füge `} else if (punktzahl >= 50) { ... }` direkt nach dem `if`-Block an."
+        },
+        {
+          "id": "a-ts06-else",
+          "description": "Enthält einen else-Zweig mit \"Noch üben\"",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "else\\s*\\{[^}]*Noch üben",
+          "failureHint": "Ergänze am Ende `} else { console.log(\"Noch üben\"); }`."
+        },
+        {
+          "id": "a-ts06-out",
+          "description": "Gibt bei punktzahl = 68 \"Bestanden\" aus",
+          "kind": "stdout-equals",
+          "expected": "Bestanden",
+          "trim": true,
+          "failureHint": "Bei 68 Punkten sollte genau `Bestanden` in der Konsole stehen."
+        }
+      ],
+      "hints": [
+        "Setze direkt hinter die schließende Klammer `}` des `if`-Blocks ein `else if (punktzahl >= 50)`.",
+        "Schließe die Kette mit `} else { console.log(\"Noch üben\"); }` ab."
+      ],
+      "explanation": "Jetzt reagiert dein Programm flexibel auf hervorragende, bestandene und noch ausbaufähige Punktzahlen."
+    }
+  ],
+  "summary": "Mit `if`, `else if` und `else` prüfst du Bedingungen von oben nach unten und führst genau den passenden Codezweig aus."
+}

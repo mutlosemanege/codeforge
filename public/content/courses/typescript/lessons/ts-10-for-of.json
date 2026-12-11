@@ -1,0 +1,109 @@
+{
+  "id": "ts-10-for-of",
+  "unitId": "ts-u3",
+  "courseId": "typescript",
+  "order": 2,
+  "title": "Listen durchlaufen mit for...of",
+  "subtitle": "Jedes Element eines Arrays bequem der Reihe nach verarbeiten",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:for-of"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-10-sec-1",
+      "heading": "Kein manuelles Abzählen nötig",
+      "bodyMarkdown": "Wenn du alle Einträge einer Liste anzeigen oder zusammenrechnen willst, brauchst du nicht `liste[0]`, `liste[1]`, `liste[2]` einzeln abzutippen. Mit `for (const element of liste)` nimmt sich TypeScript automatisch **jeden Eintrag von vorne bis hinten** vor.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const speisen: string[] = [\"Pizza\", \"Salat\", \"Suppe\"];\n\nfor (const gericht of speisen) {\n  console.log(`Heute im Menü: ${gericht}`);\n}",
+        "caption": "In jedem Durchlauf enthält `gericht` das nächste Element aus `speisen`."
+      }
+    },
+    {
+      "id": "ts-10-sec-2",
+      "heading": "Werte während der Schleife einsammeln",
+      "bodyMarkdown": "Möchtest du zum Beispiel alle Preise eines Einkaufskorbs addieren, legst du **vor** der Schleife eine `let summe: number = 0;` an und erhöhst sie in jedem Schritt mit `summe = summe + preis;` (oder kurz `summe += preis;`).",
+      "callout": {
+        "tone": "tip",
+        "text": "Die Schleifenvariable (`const gericht`) bekommt von TypeScript ganz automatisch den richtigen Element-Typ (`string`), weil `speisen` ein `string[]` ist!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-10-task-1",
+      "type": "predict-output",
+      "title": "Schleifensumme im Kopf verfolgen",
+      "prompt": "Welchen Wert gibt `console.log(gesamt);` am Ende aus?",
+      "conceptTag": "ts:for-of",
+      "language": "typescript",
+      "code": "const preise: number[] = [5, 10, 3];\nlet gesamt: number = 0;\n\nfor (const preis of preise) {\n  gesamt += preis;\n}\n\nconsole.log(gesamt);",
+      "expectedOutput": "18",
+      "hints": [
+        "Starte bei `0`, addiere zuerst `5`, dann `10`, dann `3`."
+      ],
+      "explanation": "`0 + 5 + 10 + 3` ergibt `18`. Erst nach der Schleife wird das Gesamtergebnis ausgegeben."
+    },
+    {
+      "id": "ts-10-task-2",
+      "type": "parsons",
+      "title": "Städteliste mit for...of ausgeben",
+      "prompt": "Setze die `for...of`-Schleife richtig zusammen. Achte auf den kleinen Unterschied zwischen `of` und einem falschen Schlüsselwort!",
+      "conceptTag": "ts:for-of",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "const staedte: string[] = [\"Berlin\", \"Wien\"];", "indentLevel": 0 },
+        { "id": "b2", "code": "for (const stadt of staedte) {", "indentLevel": 0 },
+        { "id": "b3", "code": "  console.log(stadt);", "indentLevel": 1 },
+        { "id": "b4", "code": "}", "indentLevel": 0 },
+        { "id": "b-dist", "code": "for (const stadt in staedte) {", "indentLevel": 0, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4"],
+      "hints": [
+        "Für die Werte eines Arrays verwendest du `of` (nicht `in`)."
+      ],
+      "explanation": "`for (const stadt of staedte)` liefert dir in jedem Durchlauf direkt den Städtenamen."
+    },
+    {
+      "id": "ts-10-task-3",
+      "type": "code-write",
+      "title": "Alle Teammitglieder begrüßen",
+      "prompt": "Durchlaufe `const team: string[] = [\"Lea\", \"Tom\", \"Mia\"];` mit einer `for (const person of team)`-Schleife und gib für jede Person `\"Hallo <name>\"` (z. B. `\"Hallo Lea\"`) in der Konsole aus.",
+      "conceptTag": "ts:for-of",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "const team: string[] = [\"Lea\", \"Tom\", \"Mia\"];\n// Durchlaufe team mit for...of und begrüße jede Person\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const team: string[] = [\"Lea\", \"Tom\", \"Mia\"];\n\nfor (const person of team) {\n  console.log(`Hallo ${person}`);\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts10-forof",
+          "description": "Verwendet eine for...of-Schleife",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "for\\s*\\(\\s*(?:const|let)\\s+\\w+\\s+of\\s+team\\s*\\)",
+          "failureHint": "Nutze `for (const person of team) { ... }`."
+        },
+        {
+          "id": "a-ts10-out",
+          "description": "Gibt alle drei Begrüßungen untereinander aus",
+          "kind": "stdout-equals",
+          "expected": "Hallo Lea\nHallo Tom\nHallo Mia",
+          "trim": true,
+          "failureHint": "Gib in jedem Durchlauf `Hallo ${person}` aus."
+        }
+      ],
+      "hints": [
+        "Starte mit `for (const person of team) {`.",
+        "Schreibe in den Schleifenkörper ``console.log(`Hallo ${person}`);``."
+      ],
+      "explanation": "Sauber! Egal ob 3 oder 300 Personen im Array stehen – deine `for...of`-Schleife begrüßt alle automatisch."
+    }
+  ],
+  "summary": "Mit `for (const element of liste)` verarbeitest du jedes Element eines Arrays der Reihe nach, ohne Indizes selbst zu zählen."
+}

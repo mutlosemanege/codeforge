@@ -1,0 +1,141 @@
+{
+  "id": "ts-19-inputs-forms",
+  "unitId": "ts-u5",
+  "courseId": "typescript",
+  "order": 3,
+  "title": "Formulare, HTMLInputElement & preventDefault",
+  "subtitle": "Texteingaben sicher auslesen und das Neuladen beim Absenden stoppen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:inputs-forms"],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "ts-19-sec-1",
+      "heading": "Das Eingabefeld genau benennen: HTMLInputElement",
+      "bodyMarkdown": "Ein allgemeines `Element` kennt noch kein `.value` (denn z. B. ein `<p>` hat keinen Eingabewert). Damit TypeScript weiß, dass `#name-input` wirklich ein `<input>`-Feld ist, verfeinerst du den Typ mit `as HTMLInputElement | null`.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const form = document.querySelector(\"#gruss-form\");\nconst input = document.querySelector(\"#name-input\") as HTMLInputElement | null;\n\nif (form !== null && input !== null) {\n  form.addEventListener(\"submit\", (event) => {\n    event.preventDefault();\n    const text: string = input.value.trim();\n    console.log(text);\n    input.value = \"\";\n  });\n}",
+        "caption": "Mit `.trim()` entfernst du versehentliche Leerzeichen am Rand; `input.value = \"\"` leert das Feld."
+      }
+    },
+    {
+      "id": "ts-19-sec-2",
+      "heading": "Warum event.preventDefault() unverzichtbar ist",
+      "bodyMarkdown": "Standardmäßig lädt ein HTML-`<form>` beim Absenden (`submit`) die ganze Seite neu – und dein gesamter JavaScript-Zustand wäre weg! Ein einziger Aufruf von `event.preventDefault()` verhindert dieses Neuladen zuverlässig.",
+      "callout": {
+        "tone": "warning",
+        "text": "Hänge den Listener immer auf das `<form>`-Element mit dem Event `\"submit\"` – dann funktioniert sowohl ein Klick auf den Button als auch die `Enter`-Taste!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-19-task-1",
+      "type": "multiple-choice",
+      "title": "Wozu dient event.preventDefault()?",
+      "prompt": "Was verhindert `event.preventDefault()` innerhalb eines `submit`-Event-Listeners auf einem `<form>`?",
+      "conceptTag": "ts:inputs-forms",
+      "options": [
+        {
+          "id": "opt-reload",
+          "label": "Das standardmäßige Absenden & Neuladen der Seite durch den Browser",
+          "feedback": "Genau richtig! Ohne `event.preventDefault()` lädt der Browser die Seite neu und alle Variablen starten wieder von vorn."
+        },
+        {
+          "id": "opt-type",
+          "label": "Dass Nutzer Buchstaben in das `<input>`-Feld eintippen können",
+          "feedback": "Das Tippen bleibt ganz normal möglich – `preventDefault()` im `submit`-Event stoppt nur das Neuladen beim Absenden."
+        },
+        {
+          "id": "opt-clear",
+          "label": "Es leert automatisch das Eingabefeld nach dem Absenden",
+          "feedback": "Das Feld musst du explizit selbst über `input.value = \"\";` leeren."
+        }
+      ],
+      "correctOptionIds": ["opt-reload"],
+      "allowMultiple": false,
+      "hints": [
+        "Was tut ein HTML-Formular standardmäßig, wenn man auf einen Submit-Button klickt?"
+      ],
+      "explanation": "`event.preventDefault()` hält die Seite im aktuellen Zustand, sodass dein TypeScript-Code die Eingabe direkt weiterverarbeiten kann."
+    },
+    {
+      "id": "ts-19-task-2",
+      "type": "fill-blank",
+      "title": "Formular-Submit sauber typisieren",
+      "prompt": "Ergänze den Input-Elementtyp, `preventDefault()` und die `.value`-Eigenschaft.",
+      "conceptTag": "ts:inputs-forms",
+      "language": "typescript",
+      "codeTemplate": "const feld = document.querySelector(\"#suche\") as {{elType}} | null;\nform.addEventListener(\"submit\", (event) => {\n  event.{{prevMethod}}();\n  if (feld !== null) {\n    const text = feld.{{valProp}}.trim();\n    console.log(text);\n  }\n});",
+      "blanks": [
+        {
+          "id": "elType",
+          "acceptedAnswers": ["HTMLInputElement"],
+          "placeholder": "Element-Typ",
+          "caseSensitive": true
+        },
+        {
+          "id": "prevMethod",
+          "acceptedAnswers": ["preventDefault"],
+          "placeholder": "Methode",
+          "caseSensitive": true
+        },
+        {
+          "id": "valProp",
+          "acceptedAnswers": ["value"],
+          "placeholder": "Eigenschaft",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Eingabefelder heißen im DOM `HTMLInputElement`.",
+        "Der aktuelle Text eines `<input>` steht in `.value`."
+      ],
+      "explanation": "Mit `HTMLInputElement`, `event.preventDefault()` und `.value` hast du sichere Formularverarbeitung im Griff."
+    },
+    {
+      "id": "ts-19-task-3",
+      "type": "code-write",
+      "title": "Interaktives Begrüßungs-Formular bauen",
+      "prompt": "Verbinde in `main.ts` das Formular `#gruss-form`, das Eingabefeld `#name-input` (`as HTMLInputElement | null`) und die Ausgabe `#gruss-ausgabe`. Reagiere auf `submit`: rufe `event.preventDefault()` auf, lies `input.value.trim()` aus, schreibe bei nicht-leerem Namen `` `Hallo, ${name}!` `` in `#gruss-ausgabe` und leere danach `input.value = \"\";`.",
+      "conceptTag": "ts:inputs-forms",
+      "language": "typescript",
+      "starterFiles": {
+        "index.html": "<form id=\"gruss-form\">\n  <input id=\"name-input\" type=\"text\" placeholder=\"Dein Name\" />\n  <button type=\"submit\">Begrüßen</button>\n</form>\n<p id=\"gruss-ausgabe\">Noch niemand begrüßt.</p>",
+        "styles.css": "#gruss-form {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 12px;\n}\ninput {\n  padding: 8px 12px;\n  border: 1px solid #d2d2d7;\n  border-radius: 8px;\n}\nbutton {\n  padding: 8px 14px;\n  border: none;\n  border-radius: 8px;\n  background: #0a84ff;\n  color: #ffffff;\n}\n",
+        "main.ts": "const form = document.querySelector(\"#gruss-form\");\nconst nameInput = document.querySelector(\"#name-input\") as HTMLInputElement | null;\nconst ausgabe = document.querySelector(\"#gruss-ausgabe\");\n\n// Hänge den submit-Listener an form und verarbeite die Eingabe\n"
+      },
+      "solutionFiles": {
+        "index.html": "<form id=\"gruss-form\">\n  <input id=\"name-input\" type=\"text\" placeholder=\"Dein Name\" />\n  <button type=\"submit\">Begrüßen</button>\n</form>\n<p id=\"gruss-ausgabe\">Noch niemand begrüßt.</p>",
+        "styles.css": "#gruss-form {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 12px;\n}\ninput {\n  padding: 8px 12px;\n  border: 1px solid #d2d2d7;\n  border-radius: 8px;\n}\nbutton {\n  padding: 8px 14px;\n  border: none;\n  border-radius: 8px;\n  background: #0a84ff;\n  color: #ffffff;\n}\n",
+        "main.ts": "const form = document.querySelector(\"#gruss-form\");\nconst nameInput = document.querySelector(\"#name-input\") as HTMLInputElement | null;\nconst ausgabe = document.querySelector(\"#gruss-ausgabe\");\n\nif (form !== null && nameInput !== null && ausgabe !== null) {\n  form.addEventListener(\"submit\", (event) => {\n    event.preventDefault();\n    const name: string = nameInput.value.trim();\n    if (name.length > 0) {\n      ausgabe.textContent = `Hallo, ${name}!`;\n      nameInput.value = \"\";\n    }\n  });\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-ts19-prevent",
+          "description": "Verhindert Neuladen mit event.preventDefault()",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "\\.preventDefault\\(\\s*\\)",
+          "failureHint": "Rufe im `submit`-Listener `event.preventDefault();` auf."
+        },
+        {
+          "id": "a-ts19-submit",
+          "description": "Setzt beim Absenden von \"Mira\" die Ausgabe auf \"Hallo, Mira!\" und leert das Input-Feld",
+          "kind": "custom-script",
+          "script": "const form = document.querySelector('#gruss-form'); const input = document.querySelector('#name-input'); const out = document.querySelector('#gruss-ausgabe'); if (!form || !input || !out) throw new Error('Formular-Elemente fehlen'); input.value = 'Mira'; const ev = new Event('submit', { bubbles: true, cancelable: true }); form.dispatchEvent(ev); if (!ev.defaultPrevented) throw new Error('event.preventDefault() wurde nicht aufgerufen'); if ((out.textContent || '').trim() !== 'Hallo, Mira!') throw new Error('Erwartet: Hallo, Mira!, erhalten: ' + out.textContent); if (input.value !== '') throw new Error('Input-Feld sollte nach dem Absenden geleert werden'); return true;",
+          "failureHint": "Prüfe `event.preventDefault()`, `ausgabe.textContent = \\`Hallo, ${name}!\\`` und `nameInput.value = \"\"`."
+        }
+      ],
+      "hints": [
+        "Prüfe `if (form !== null && nameInput !== null && ausgabe !== null)`.",
+        "Lies `const name = nameInput.value.trim();`, prüfe `if (name.length > 0)` und setze `ausgabe.textContent` sowie `nameInput.value = \"\"`."
+      ],
+      "explanation": "Klasse! Genau dieses Formularmuster brauchst du gleich im Abschlussprojekt für neue To-do-Einträge."
+    }
+  ],
+  "summary": "Mit `as HTMLInputElement | null` liest du `.value` typsicher aus, und `event.preventDefault()` stoppt das Neuladen beim `submit`."
+}

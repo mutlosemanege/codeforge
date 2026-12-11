@@ -1,0 +1,116 @@
+{
+  "id": "ts-09-arrays",
+  "unitId": "ts-u3",
+  "courseId": "typescript",
+  "order": 1,
+  "title": "Typisierte Arrays & Index ab 0",
+  "subtitle": "Listen mit string[] und number[] speichern und auslesen",
+  "estimatedMinutes": 4,
+  "conceptTags": ["ts:arrays"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "ts-09-sec-1",
+      "heading": "Mehrere Werte in einer Liste bündeln",
+      "bodyMarkdown": "Ein **Array** ist eine geordnete Liste von Werten in eckigen Klammern `[...]`. In TypeScript schreibst du einfach `[]` hinter den Element-Typ:\n\n- `string[]`: Eine Liste aus Texten\n- `number[]`: Eine Liste aus Zahlen\n\nSo stellt TypeScript sicher, dass keine Zahl versehentlich in deine Namensliste rutscht.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const fruechte: string[] = [\"Apfel\", \"Birne\", \"Kiwi\"];\nconsole.log(fruechte[0]);      // \"Apfel\"\nconsole.log(fruechte.length);  // 3",
+        "caption": "Der erste Eintrag hat immer den Index 0, `.length` zählt alle Einträge."
+      }
+    },
+    {
+      "id": "ts-09-sec-2",
+      "heading": "Warum das erste Element bei 0 startet",
+      "bodyMarkdown": "Informatiker zählen Positionen (*Indizes*) ab **`0`**: Das erste Element liegt auf `[0]`, das zweite auf `[1]` und das letzte auf `[liste.length - 1]`.",
+      "callout": {
+        "tone": "warning",
+        "text": "Typischer Stolperstein: Bei 3 Einträgen ist der letzte gültige Index `2` (also `3 - 1`), nicht `3`! Index `3` liefert `undefined`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-09-task-1",
+      "type": "predict-output",
+      "title": "Index und Länge eines Arrays bestimmen",
+      "prompt": "Was geben diese beiden `console.log`-Zeilen nacheinander aus?",
+      "conceptTag": "ts:arrays",
+      "language": "typescript",
+      "code": "const farben: string[] = [\"Rot\", \"Blau\", \"Grün\", \"Gelb\"];\nconsole.log(farben[1]);\nconsole.log(farben.length);",
+      "expectedOutput": "Blau\n4",
+      "hints": [
+        "Index `0` ist `\"Rot\"`, was steht dann an Index `1`?",
+        "`.length` zählt einfach alle Elemente in der Liste."
+      ],
+      "explanation": "`farben[1]` ist das zweite Element (`\"Blau\"`), und `.length` beträgt `4`."
+    },
+    {
+      "id": "ts-09-task-2",
+      "type": "fill-blank",
+      "title": "Typisiertes Array und Zugriff ergänzen",
+      "prompt": "Vervollständige den Array-Typ für Zahlen sowie den Zugriff auf das allererste Element.",
+      "conceptTag": "ts:arrays",
+      "language": "typescript",
+      "codeTemplate": "const noten: {{arrType}} = [2, 1, 3];\nconst ersteNote: number = noten[{{firstIndex}}];\nconsole.log(noten.{{lenProp}});",
+      "blanks": [
+        {
+          "id": "arrType",
+          "acceptedAnswers": ["number[]"],
+          "placeholder": "Typ[]",
+          "caseSensitive": true
+        },
+        {
+          "id": "firstIndex",
+          "acceptedAnswers": ["0"],
+          "placeholder": "Index",
+          "caseSensitive": true
+        },
+        {
+          "id": "lenProp",
+          "acceptedAnswers": ["length"],
+          "placeholder": "Eigenschaft",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Eine Liste aus Zahlen bekommt den Typ `number[]`.",
+        "Das allererste Element hat Index `0`; die Listengröße heißt `length`."
+      ],
+      "explanation": "`number[]`, `[0]` und `.length` sind das Grundgerüst für jede Liste in TypeScript."
+    },
+    {
+      "id": "ts-09-task-3",
+      "type": "debug",
+      "title": "Verrutschten Listen-Index reparieren",
+      "prompt": "Das Programm soll den **ersten** und den **letzten** Wochentag ausgeben, druckt aber den zweiten Tag und `undefined`. Korrigiere die beiden Indizes!",
+      "conceptTag": "ts:arrays",
+      "language": "typescript",
+      "bugDescription": "Es wurden die Indizes `1` und `tage.length` verwendet statt `0` und `tage.length - 1`.",
+      "starterFiles": {
+        "main.ts": "const tage: string[] = [\"Montag\", \"Dienstag\", \"Mittwoch\"];\nconsole.log(tage[1]);\nconsole.log(tage[tage.length]);\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const tage: string[] = [\"Montag\", \"Dienstag\", \"Mittwoch\"];\nconsole.log(tage[0]);\nconsole.log(tage[tage.length - 1]);\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts09-out",
+          "description": "Gibt \"Montag\" und danach \"Mittwoch\" aus",
+          "kind": "stdout-equals",
+          "expected": "Montag\nMittwoch",
+          "trim": true,
+          "failureHint": "Nutze Index `0` für den ersten Tag und `tage.length - 1` (oder `2`) für den letzten Tag."
+        }
+      ],
+      "hints": [
+        "Denke daran: Index `0` ist das erste Element (`\"Montag\"`).",
+        "Bei Länge 3 steht das letzte Element auf Index `3 - 1`, also `tage.length - 1`."
+      ],
+      "explanation": "Mit `[0]` und `[tage.length - 1]` triffst du exakt das erste und das letzte Element jeder Liste."
+    }
+  ],
+  "summary": "Arrays wie `string[]` oder `number[]` speichern geordnete Listen; der erste Platz hat immer Index `0`."
+}

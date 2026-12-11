@@ -1,0 +1,99 @@
+{
+  "id": "html-15",
+  "unitId": "html-u4",
+  "courseId": "html",
+  "order": 2,
+  "title": "Button oder Link? (<button> vs. <a>)",
+  "subtitle": "Navigation von Aktionen klar unterscheiden",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:button-vs-link"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-15-s1",
+      "heading": "Wohin gehen vs. etwas tun",
+      "bodyMarkdown": "Im Design sehen Knöpfe und Links manchmal ähnlich aus – in HTML erfüllen sie aber zwei ganz verschiedene Aufgaben:\n\n- **Link (`<a href=\"...\">`)**: bringt dich zu einem **anderen Ort** (einer Seite, einem Abschnitt `#kontakt` oder einer `mailto:`-Adresse).\n- **Button (`<button type=\"button\">`)**: löst eine **Aktion auf der Seite** aus (z. B. Menü öffnen, Dark-Mode umschalten, Formular absenden mit `type=\"submit\"`).",
+      "codeExample": {
+        "language": "html",
+        "code": "<!-- Navigation zu einem Bereich -> Link -->\n<a href=\"#kontakt\">Zum Kontakt</a>\n\n<!-- Aktion direkt auf der Seite -> Button -->\n<button type=\"button\">Menü öffnen</button>",
+        "caption": "Merksatz: Links führen wohin, Buttons lösen etwas aus."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "Verschachtele niemals einen `<button>` in ein `<a>` (oder umgekehrt). Auch auf `<div>` sollte kein Klick-Button gebaut werden – echte `<button>`-Elemente funktionieren automatisch per Tastatur (`Enter` / `Leertaste`)."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-15-t1",
+      "type": "predict-output",
+      "title": "Link und Button per Tastatur bedienen",
+      "prompt": "Warum ist ein echtes `<button type=\"button\">` einem `<div class=\"knopf\">` überlegen, wenn jemand nur die **Tastatur** benutzt?",
+      "conceptTag": "html:button-vs-link",
+      "hints": [
+        "Teste gedanklich, was mit der `Tab`-Taste passiert.",
+        "Ein `<div>` ist kein interaktives Element."
+      ],
+      "explanation": "Ein `<button>` lässt sich automatisch per `Tab`-Taste ansteuern und mit `Enter` oder der Leertaste auslösen – bei einem `<div>` fehlt all das.",
+      "xpReward": 10,
+      "language": "html",
+      "code": "<div class=\"knopf\">Speichern</div>\n<button type=\"button\" class=\"knopf\">Speichern</button>",
+      "options": [
+        "Nur der echte <button> ist per Tab-Taste erreichbar und mit Enter oder Leertaste aktivierbar.",
+        "Das <div> wird beim Laden automatisch angeklickt.",
+        "Beide verhalten sich für Tastatur und Screenreader exakt gleich.",
+        "Ein <button> kann keinen Text anzeigen, nur Symbole."
+      ],
+      "expectedOutput": "Nur der echte <button> ist per Tab-Taste erreichbar und mit Enter oder Leertaste aktivierbar."
+    },
+    {
+      "id": "html-15-t2",
+      "type": "debug",
+      "title": "Falsche Elemente austauschen",
+      "prompt": "In `index.html` wurden die beiden Bedienelemente vertauscht: Der Sprung zu `#kontakt` steckt in einem `<button>` und das Öffnen der Vorschau in einem leeren `<a>`. Tausche beides semantisch richtig: `<a href=\"#kontakt\">Zum Kontakt</a>` und `<button type=\"button\">Vorschau umschalten</button>`.",
+      "conceptTag": "html:button-vs-link",
+      "bugDescription": "Für das Sprungziel `#kontakt` wurde `<button>` benutzt, und für die UI-Aktion ein `<a>` ohne sinnvolles Ziel.",
+      "hints": [
+        "Ein Ziel (`#kontakt`) gehört in `<a href=\"#kontakt\">Zum Kontakt</a>`.",
+        "Eine Seitenaktion (`Vorschau umschalten`) gehört in `<button type=\"button\">Vorschau umschalten</button>`."
+      ],
+      "explanation": "Perfekt getrennt! Jetzt funktionieren Tastaturnavigation, Rechtsklick („Link öffnen“) und Screenreader für beide Elemente genau wie erwartet.",
+      "xpReward": 15,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<button type=\"button\">Zum Kontakt</button>\n<a href=\"#\">Vorschau umschalten</a>\n\n<h2 id=\"kontakt\">Kontakt</h2>\n<p>Schreib mir jederzeit!</p>\n",
+        "styles.css": "a, button {\n  display: inline-block;\n  margin-right: 10px;\n  padding: 8px 14px;\n  border-radius: 8px;\n  font: inherit;\n}\na { background-color: #e2e8f0; color: #0f172a; text-decoration: none; }\nbutton { background-color: #0a84ff; color: #ffffff; border: none; cursor: pointer; }\n"
+      },
+      "solutionFiles": {
+        "index.html": "<a href=\"#kontakt\">Zum Kontakt</a>\n<button type=\"button\">Vorschau umschalten</button>\n\n<h2 id=\"kontakt\">Kontakt</h2>\n<p>Schreib mir jederzeit!</p>\n",
+        "styles.css": "a, button {\n  display: inline-block;\n  margin-right: 10px;\n  padding: 8px 14px;\n  border-radius: 8px;\n  font: inherit;\n}\na { background-color: #e2e8f0; color: #0f172a; text-decoration: none; }\nbutton { background-color: #0a84ff; color: #ffffff; border: none; cursor: pointer; }\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-text-contains",
+          "selector": "a[href='#kontakt']",
+          "expected": "Zum Kontakt",
+          "description": "„Zum Kontakt“ ist ein <a href=\"#kontakt\">-Link",
+          "failureHint": "Mache aus dem ersten Element `<a href=\"#kontakt\">Zum Kontakt</a>`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-text-contains",
+          "selector": "button[type='button']",
+          "expected": "Vorschau umschalten",
+          "description": "„Vorschau umschalten“ ist ein <button type=\"button\">",
+          "failureHint": "Mache aus dem zweiten Element `<button type=\"button\">Vorschau umschalten</button>`."
+        }
+      ]
+    }
+  ],
+  "summary": "Nutze `<a href=\"...\">` für Ziele und Navigation, und `<button>` für Aktionen auf der aktuellen Seite."
+}

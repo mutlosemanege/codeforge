@@ -1,0 +1,150 @@
+{
+  "id": "html-10",
+  "unitId": "html-u3",
+  "courseId": "html",
+  "order": 1,
+  "title": "Bilder mit img und alt einbinden",
+  "subtitle": "Grafiken anzeigen und für Screenreader sinnvoll beschreiben",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:images"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-10-s1",
+      "heading": "Das selbstschließende <img>-Element",
+      "bodyMarkdown": "Bilder bindest du mit `<img>` (*Image*) ein. Anders als `<p>` oder `<h1>` umschließt `<img>` keinen Text – es braucht deshalb **kein** schließendes `</img>`.\n\nZwei Attribute sind dafür immer wichtig:\n- `src`: die Bildquelle (z. B. ein Dateiname wie `berg.png` oder in unseren lokalen Übungen eine eingebettete SVG-Datenadresse `data:image/svg+xml;base64,...`).\n- `alt`: ein kurzer Alternativtext, der das Bild beschreibt – für Menschen mit Screenreader und falls das Bild einmal nicht geladen werden kann.",
+      "codeExample": {
+        "language": "html",
+        "code": "<img\n  src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMiIgZmlsbD0iI2UwZjJmZSIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iMjQiIHI9IjEwIiBmaWxsPSIjZjU5ZTBiIi8+PHBhdGggZD0iTTEwIDcyIEw0NiAzMiBMNzYgNjIgTDkyIDQ2IEwxMTIgNzIgWiIgZmlsbD0iIzAyODRjNyIvPjwvc3ZnPg==\"\n  alt=\"Blaue Bergkette unter einer gelben Sonne\"\n  width=\"160\"\n/>",
+        "caption": "Ein <img>-Element besitzt keinen End-Tag, aber immer src und alt."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Gute `alt`-Texte beschreiben kurz, was auf dem Bild zu sehen ist – ohne mit „Bild von ...“ zu beginnen."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-10-t1",
+      "type": "multiple-choice",
+      "title": "Warum ist das alt-Attribut so wichtig?",
+      "prompt": "Welchen Zweck erfüllt das `alt`-Attribut in einem `<img>`-Element?",
+      "conceptTag": "html:images",
+      "hints": [
+        "Denke an Personen, die den Bildschirm nicht sehen können, oder an langsame Verbindungen.",
+        "Das Wort `alt` steht für *Alternativtext*."
+      ],
+      "explanation": "Das `alt`-Attribut macht Bilder für Screenreader zugänglich und zeigt einen Ersatztext an, falls die Grafik nicht geladen werden kann.",
+      "xpReward": 5,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "Es liefert eine Bildbeschreibung für Screenreader und als Ersatz, wenn das Bild nicht lädt.",
+          "feedback": "Genau richtig! Ohne `alt` wüssten Screenreader nicht, was auf der Grafik zu sehen ist."
+        },
+        {
+          "id": "opt-b",
+          "label": "Es legt fest, wie viele Pixel breit das Bild sein soll.",
+          "feedback": "Für die Breite gibt es `width` oder CSS – `alt` beschreibt den Inhalt des Bildes in Worten."
+        },
+        {
+          "id": "opt-c",
+          "label": "Es öffnet beim Anklicken automatisch eine größere Ansicht.",
+          "feedback": "Ein `alt`-Text wird nicht als Klick-Aktion genutzt; er dient als zugängliche Beschreibung."
+        },
+        {
+          "id": "opt-d",
+          "label": "Es sagt dem Browser, ob das Bild ein Foto oder ein Video ist.",
+          "feedback": "Das Dateiformat erkennt der Browser über die Quelle (`src`) – Videos verwenden ohnehin `<video>`."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-a"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-10-t2",
+      "type": "fill-blank",
+      "title": "Bild-Attribute ergänzen",
+      "prompt": "Ergänze die beiden fehlenden Attributnamen für die Bildquelle und die Bildbeschreibung.",
+      "conceptTag": "html:images",
+      "hints": [
+        "Die Bildquelle (*Source*) heißt kurz `src`.",
+        "Die Beschreibung (*Alternative*) heißt kurz `alt`."
+      ],
+      "explanation": "Mit `src` gibst du die Quelle an und mit `alt` eine klare Beschreibung.",
+      "xpReward": 10,
+      "language": "html",
+      "codeTemplate": "<img {{sourceAttr}}=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMiIgZmlsbD0iI2UwZjJmZSIvPjwvc3ZnPg==\" {{altAttr}}=\"Blaues Himmel-Symbol\" />",
+      "blanks": [
+        {
+          "id": "sourceAttr",
+          "acceptedAnswers": [
+            "src"
+          ],
+          "placeholder": "Quelle",
+          "caseSensitive": false
+        },
+        {
+          "id": "altAttr",
+          "acceptedAnswers": [
+            "alt"
+          ],
+          "placeholder": "Beschreibung",
+          "caseSensitive": false
+        }
+      ]
+    },
+    {
+      "id": "html-10-t3",
+      "type": "debug",
+      "title": "Unsichtbares Bild reparieren",
+      "prompt": "In `index.html` wird das Bild nicht angezeigt und es fehlt ein beschreibender `alt`-Text. Korrigiere das falsche Attribut `scr` auf `src` und ergänze `alt=\"Berge bei Sonnenschein\"`.",
+      "conceptTag": "html:images",
+      "bugDescription": "Das Attribut heißt `scr` statt `src`, und das `alt`-Attribut ist leer.",
+      "hints": [
+        "`scr` ist ein klassischer Buchstabendreher – es muss `src` (für *source*) heißen.",
+        "Trage zwischen die Anführungszeichen von `alt=\"\"` den Text `Berge bei Sonnenschein` ein."
+      ],
+      "explanation": "Super repariert! Jetzt erscheint das lokale SVG-Bild in der Vorschau und besitzt gleichzeitig einen hilfreichen Alternativtext.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<h2>Postkarte aus den Alpen</h2>\n<img\n  scr=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMiIgZmlsbD0iI2UwZjJmZSIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iMjQiIHI9IjEwIiBmaWxsPSIjZjU5ZTBiIi8+PHBhdGggZD0iTTEwIDcyIEw0NiAzMiBMNzYgNjIgTDkyIDQ2IEwxMTIgNzIgWiIgZmlsbD0iIzAyODRjNyIvPjwvc3ZnPg==\"\n  alt=\"\"\n  width=\"180\"\n/>\n",
+        "styles.css": "img {\n  display: block;\n  border-radius: 12px;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<h2>Postkarte aus den Alpen</h2>\n<img\n  src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMiIgZmlsbD0iI2UwZjJmZSIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iMjQiIHI9IjEwIiBmaWxsPSIjZjU5ZTBiIi8+PHBhdGggZD0iTTEwIDcyIEw0NiAzMiBMNzYgNjIgTDkyIDQ2IEwxMTIgNzIgWiIgZmlsbD0iIzAyODRjNyIvPjwvc3ZnPg==\"\n  alt=\"Berge bei Sonnenschein\"\n  width=\"180\"\n/>\n",
+        "styles.css": "img {\n  display: block;\n  border-radius: 12px;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "img[src^='data:image/svg+xml']",
+          "minCount": 1,
+          "description": "Ein <img> mit gültigem src-Attribut ist vorhanden",
+          "failureHint": "Ändere `scr=` zu `src=`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-attribute",
+          "selector": "img",
+          "attribute": "alt",
+          "expected": "Berge bei Sonnenschein",
+          "description": "Das alt-Attribut lautet „Berge bei Sonnenschein“",
+          "failureHint": "Setze `alt=\"Berge bei Sonnenschein\"` im `<img>`-Tag."
+        }
+      ]
+    }
+  ],
+  "summary": "Bilder werden mit `<img src=\"...\" alt=\"...\" />` eingebunden. Das `src`-Attribut liefert die Grafik, `alt` beschreibt sie für alle zugänglich."
+}

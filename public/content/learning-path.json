@@ -1,0 +1,7 @@
+{
+  "id": "codepfad-standard",
+  "title": "CodePfad Lernpfad",
+  "description": "Dein strukturierter Weg vom ersten HTML-Tag bis zu Datenbankabfragen mit SQL. Du kannst die Reihenfolge der Kurse jederzeit über courseOrder in dieser Datei anpassen.",
+  "courseOrder": ["html", "css", "typescript", "python", "sql"],
+  "bridgeLessonIds": []
+}

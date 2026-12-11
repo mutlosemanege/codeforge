@@ -1,0 +1,121 @@
+{
+  "id": "css-07-margin",
+  "unitId": "css-u2",
+  "courseId": "css",
+  "order": 2,
+  "title": "Außenabstand mit margin & Zentrieren",
+  "subtitle": "Abstand zwischen Elementen schaffen und Container mittig ausrichten",
+  "estimatedMinutes": 5,
+  "conceptTags": ["css:margin", "css:centering"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-07-sec-1",
+      "heading": "Luft zwischen Boxen mit margin",
+      "bodyMarkdown": "Während `padding` *innerhalb* einer Box wirkt, sorgt `margin` für **Außenabstand** zu benachbarten Elementen. Ein Außenabstand ist immer durchsichtig – er übernimmt also nicht die Hintergrundfarbe der Box.",
+      "codeExample": {
+        "language": "css",
+        "code": ".notiz {\n  background-color: #ececee;\n  padding: 16px;\n  margin-bottom: 16px;\n}",
+        "caption": "Jede Notiz hält 16px Abstand nach unten zur nächsten Notiz."
+      }
+    },
+    {
+      "id": "css-07-sec-2",
+      "heading": "Einen Container mit margin: 0 auto zentrieren",
+      "bodyMarkdown": "Hat ein Block-Element (wie `<main>` oder `<div class=\"container\">`) eine begrenzte Breite (z. B. `max-width: 600px;`), kannst du es mit einem Trick exakt mittig platzieren:\n`margin: 0 auto;`\n\n`0` setzt oben und unten auf null, und `auto` verteilt den freien Platz links und rechts genau gleichmäßig.",
+      "callout": {
+        "tone": "note",
+        "text": "`margin: 0 auto;` funktioniert nur, wenn das Element schmaler ist als der Bildschirm – also eine Breite oder `max-width` hat."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-07-task-1",
+      "type": "predict-output",
+      "title": "Wirkung von margin: 0 auto",
+      "prompt": "Was bewirkt diese CSS-Regel auf einem breiten Desktop-Bildschirm?",
+      "conceptTag": "css:centering",
+      "language": "css",
+      "code": ".container {\n  max-width: 600px;\n  margin: 0 auto;\n}",
+      "options": [
+        "Der Container ist höchstens 600px breit und sitzt horizontal genau in der Mitte",
+        "Der Container dehnt sich auf 100% Bildschirmbreite aus",
+        "Der Text im Container wird automatisch zentriert, die Box bleibt links"
+      ],
+      "expectedOutput": "Der Container ist höchstens 600px breit und sitzt horizontal genau in der Mitte",
+      "hints": [
+        "`auto` für links und rechts teilt den übrigen Raum gleichmäßig auf beide Seiten auf."
+      ],
+      "explanation": "`max-width: 600px` begrenzt die Box, und `margin: 0 auto` zentriert die gesamte Box waagerecht auf der Seite."
+    },
+    {
+      "id": "css-07-task-2",
+      "type": "parsons",
+      "title": "Zentrierten Seiten-Container bauen",
+      "prompt": "Sortiere die Zeilen zu einer sauberen `.wrapper`-Regel, die den Inhalt auf `640px` begrenzt und zentriert.",
+      "conceptTag": "css:centering",
+      "language": "css",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b-open", "code": ".wrapper {", "indentLevel": 0 },
+        { "id": "b-width", "code": "  max-width: 640px;", "indentLevel": 1 },
+        { "id": "b-margin", "code": "  margin: 0 auto;", "indentLevel": 1 },
+        { "id": "b-close", "code": "}", "indentLevel": 0 }
+      ],
+      "solutionOrder": ["b-open", "b-width", "b-margin", "b-close"],
+      "hints": [
+        "Beginne mit `.wrapper {`, füge danach beide Eigenschaften ein und schließe mit `}`."
+      ],
+      "explanation": "Die Kombination aus `max-width` und `margin: 0 auto` ist eines der nützlichsten Muster im Webdesign."
+    },
+    {
+      "id": "css-07-task-3",
+      "type": "code-extend",
+      "title": "Karten zentrieren und trennen",
+      "prompt": "Ergänze `styles.css`: Zentriere `.container` mit `margin: 0 auto;` und gib `.karte` einen unteren Außenabstand von `16px` (`margin-bottom: 16px;`).",
+      "conceptTag": "css:margin",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"container\">\n  <div class=\"karte\">Erste Karte</div>\n  <div class=\"karte\">Zweite Karte</div>\n</div>",
+        "styles.css": ".container {\n  max-width: 520px;\n}\n\n.karte {\n  background-color: #ececee;\n  padding: 16px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"container\">\n  <div class=\"karte\">Erste Karte</div>\n  <div class=\"karte\">Zweite Karte</div>\n</div>",
+        "styles.css": ".container {\n  max-width: 520px;\n  margin: 0 auto;\n}\n\n.karte {\n  background-color: #ececee;\n  padding: 16px;\n  margin-bottom: 16px;\n}"
+      },
+      "focusRegion": {
+        "file": "styles.css",
+        "startLine": 1,
+        "endLine": 8
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-container-center",
+          "description": ".container nutzt margin: 0 auto zum Zentrieren",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "margin\\s*:\\s*0\\s+auto\\s*;",
+          "failureHint": "Ergänze `margin: 0 auto;` in `.container`."
+        },
+        {
+          "id": "a-card-margin-bottom",
+          "description": ".karte hat 16px Außenabstand nach unten",
+          "kind": "css-computed-style",
+          "selector": ".karte",
+          "property": "margin-bottom",
+          "expected": "16px",
+          "failureHint": "Ergänze `margin-bottom: 16px;` in `.karte`."
+        }
+      ],
+      "hints": [
+        "Füge `margin: 0 auto;` innerhalb von `.container { ... }` hinzu.",
+        "Füge `margin-bottom: 16px;` innerhalb von `.karte { ... }` hinzu."
+      ],
+      "explanation": "Der Container steht nun mittig, und zwischen beiden Karten entsteht eine klare weiße Lücke."
+    }
+  ],
+  "summary": "`margin` schafft durchsichtigen Abstand außerhalb eines Elements; `margin: 0 auto;` zentriert einen Block mit fester oder maximaler Breite."
+}

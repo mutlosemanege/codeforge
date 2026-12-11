@@ -1,0 +1,146 @@
+{
+  "id": "html-12",
+  "unitId": "html-u3",
+  "courseId": "html",
+  "order": 3,
+  "title": "Container und Klassen: div, span und class",
+  "subtitle": "Elemente gruppieren und für gezieltes Styling vorbereiten",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:containers",
+    "html:classes"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-12-s1",
+      "heading": "Block-Container <div> vs. Inline-Container <span>",
+      "bodyMarkdown": "Wenn du Elemente nur für Layout oder Design gruppieren möchtest, ohne dass es ein eigenes Bedeutungselement gibt, nutzt du neutrale Container:\n\n- `<div>` (*Division*) ist ein **Block-Container** – er beginnt in einer neuen Zeile und bündelt zum Beispiel alle Teile einer Karte.\n- `<span>` ist ein **Inline-Container** – er bleibt mitten im laufenden Text und umschließt nur einzelne Wörter.\n\nMit dem Attribut `class=\"...\"` gibst du ihnen sprechende Namen (z. B. `class=\"karte\"`), damit CSS sie später gezielt gestalten kann.",
+      "codeExample": {
+        "language": "html",
+        "code": "<div class=\"karte\">\n  <h3>Tagesziel</h3>\n  <p>Heute lerne ich <span class=\"hervorhebung\">HTML-Container</span>.</p>\n</div>",
+        "caption": "<div> umschließt den ganzen Kasten, <span> nur zwei Wörter im Satz."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Eine `class` darf – anders als eine `id` – beliebig oft auf derselben Seite verwendet werden, z. B. für mehrere `.karte`-Boxen."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-12-t1",
+      "type": "predict-output",
+      "title": "Verhalten von div und span verstehen",
+      "prompt": "Was passiert in der Vorschau mit dem Text, wenn zwei Wörter in `<span>` gegenüber zwei Wörter in `<div>` stehen?",
+      "conceptTag": "html:containers",
+      "hints": [
+        "`<span>` fließt einfach im laufenden Satz weiter.",
+        "`<div>` erzeugt als Block-Element einen Zeilenumbruch davor und danach."
+      ],
+      "explanation": "`<span>` bricht die Textzeile nicht um (Inline), während `<div>` einen eigenen Block mit Umbruch beginnt.",
+      "xpReward": 5,
+      "language": "html",
+      "code": "<p>Hallo <span>CodePfad</span> Welt!</p>\n<p>Hallo <div>CodePfad</div> Welt!</p>",
+      "options": [
+        "Im ersten Absatz bleibt alles in einer Zeile; im zweiten rutscht „CodePfad“ in eine eigene Zeile.",
+        "Beide Absätze bleiben komplett in einer einzigen Zeile.",
+        "In beiden Absätzen bekommt „CodePfad“ eine eigene Zeile.",
+        "„CodePfad“ wird in <div> automatisch fett dargestellt."
+      ],
+      "expectedOutput": "Im ersten Absatz bleibt alles in einer Zeile; im zweiten rutscht „CodePfad“ in eine eigene Zeile."
+    },
+    {
+      "id": "html-12-t2",
+      "type": "multiple-choice",
+      "title": "Wann nutzt man class statt id?",
+      "prompt": "Du möchtest auf deiner Webseite **drei gleiche Info-Karten** gestalten. Welches Attribut passt für `infokarte` am besten?",
+      "conceptTag": "html:classes",
+      "hints": [
+        "Eine `id` darf auf einer Seite nur ein einziges Mal vorkommen.",
+        "Welches Attribut ist dafür gedacht, mehreren Elementen denselben Stil zu geben?"
+      ],
+      "explanation": "Klassen (`class=\"infokarte\"`) sind genau für wiederverwendbare Gruppen von Elementen gedacht.",
+      "xpReward": 10,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "class=\"infokarte\"",
+          "feedback": "Richtig! Eine Klasse kann auf beliebig vielen Elementen gleichzeitig stehen."
+        },
+        {
+          "id": "opt-b",
+          "label": "id=\"infokarte\"",
+          "feedback": "Eine `id` muss auf der ganzen Seite eindeutig sein und darf nicht dreimal vergeben werden."
+        },
+        {
+          "id": "opt-c",
+          "label": "alt=\"infokarte\"",
+          "feedback": "`alt` ist nur der Alternativtext für Bilder (`<img>`), kein Gruppierungsattribut."
+        },
+        {
+          "id": "opt-d",
+          "label": "href=\"infokarte\"",
+          "feedback": "`href` legt Linkziele fest und hat nichts mit CSS-Gruppierungen zu tun."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-a"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-12-t3",
+      "type": "code-write",
+      "title": "Eine Info-Karte mit class bauen",
+      "prompt": "Erstelle in `index.html` einen `<div class=\"hinweis-box\">`, der eine `<h3>`-Überschrift (`Kurzer Tipp`) und einen `<p>`-Absatz enthält. Markiere darin das Wort `wichtig` mit `<span class=\"betont\">wichtig</span>`.",
+      "conceptTag": "html:containers",
+      "hints": [
+        "Öffne zuerst `<div class=\"hinweis-box\">` und schließe ganz unten mit `</div>`.",
+        "Schreibe im `<p>`-Satz zum Beispiel: `Saubere Struktur ist <span class=\"betont\">wichtig</span>.`"
+      ],
+      "explanation": "Toll gemacht! In der Vorschau siehst du direkt, wie das vorbereitete CSS auf deine Klassen `.hinweis-box` und `.betont` greift.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<!-- Baue hier deine div.hinweis-box -->\n",
+        "styles.css": ".hinweis-box {\n  padding: 16px;\n  border-radius: 12px;\n  background-color: #f8fafc;\n  border: 1px solid #cbd5e1;\n}\n.betont {\n  color: #c24d2c;\n  font-weight: 700;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"hinweis-box\">\n  <h3>Kurzer Tipp</h3>\n  <p>Eine klare HTML-Struktur ist <span class=\"betont\">wichtig</span> für jedes Projekt.</p>\n</div>\n",
+        "styles.css": ".hinweis-box {\n  padding: 16px;\n  border-radius: 12px;\n  background-color: #f8fafc;\n  border: 1px solid #cbd5e1;\n}\n.betont {\n  color: #c24d2c;\n  font-weight: 700;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "div.hinweis-box",
+          "minCount": 1,
+          "description": "Ein <div class=\"hinweis-box\"> ist vorhanden",
+          "failureHint": "Lege `<div class=\"hinweis-box\">...</div>` an."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-text-contains",
+          "selector": "div.hinweis-box h3",
+          "expected": "Kurzer Tipp",
+          "description": "In der Box steht <h3>Kurzer Tipp</h3>",
+          "failureHint": "Füge `<h3>Kurzer Tipp</h3>` innerhalb von `.hinweis-box` ein."
+        },
+        {
+          "id": "a3",
+          "kind": "dom-text-contains",
+          "selector": "div.hinweis-box p span.betont",
+          "expected": "wichtig",
+          "description": "Im Absatz liegt <span class=\"betont\">wichtig</span>",
+          "failureHint": "Setze `<span class=\"betont\">wichtig</span>` in den `<p>`-Absatz."
+        }
+      ]
+    }
+  ],
+  "summary": "`<div>` gruppiert ganze Blöcke, `<span>` markiert kurze Textteile im Satz, und `class=\"...\"` gibt beiden wiederverwendbare Namen."
+}

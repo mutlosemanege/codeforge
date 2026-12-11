@@ -1,0 +1,164 @@
+{
+  "id": "html-08",
+  "unitId": "html-u2",
+  "courseId": "html",
+  "order": 3,
+  "title": "Links mit a und href",
+  "subtitle": "Seiten verknüpfen und E-Mail-Links mit klarem Text erstellen",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:links"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-08-s1",
+      "heading": "Das Anker-Element <a>",
+      "bodyMarkdown": "Das Web lebt von Verbindungen! Mit dem `<a>`-Tag (*Anchor*) machst du Text anklickbar. Wohin der Link führt, steht im **Attribut** `href` (*Hypertext Reference*) direkt im öffnenden Tag:\n\n- Zu einer anderen Seite im Projekt: `href=\"kontakt.html\"`\n- Zu einer E-Mail-Adresse: `href=\"mailto:hallo@beispiel.de\"`\n\nDer sichtbare Text zwischen `<a>` und `</a>` sollte immer klar sagen, was passiert (also lieber `Kontaktseite öffnen` statt nur `Hier klicken`).",
+      "codeExample": {
+        "language": "html",
+        "code": "<p>\n  Mehr Infos findest du auf der\n  <a href=\"ueber-mich.html\">Über-mich-Seite</a>.\n</p>\n<p>\n  Fragen? <a href=\"mailto:hallo@beispiel.de\">Schreib mir eine E-Mail</a>.\n</p>",
+        "caption": "Attribute wie href=\"...\" stehen immer im öffnenden Tag."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Attribute bestehen fast immer aus `name=\"wert\"` mit Anführungszeichen um den Wert."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-08-t1",
+      "type": "fill-blank",
+      "title": "E-Mail-Link ergänzen",
+      "prompt": "Vervollständige den Link so, dass er eine E-Mail an `team@beispiel.de` startet.",
+      "conceptTag": "html:links",
+      "hints": [
+        "Das Attribut für das Linkziel heißt `href`.",
+        "Für E-Mail-Links beginnt der Wert mit `mailto:`."
+      ],
+      "explanation": "Mit `href=\"mailto:team@beispiel.de\"` öffnet der Browser direkt das Standard-Mailprogramm.",
+      "xpReward": 5,
+      "language": "html",
+      "codeTemplate": "<a {{attr}}=\"{{prefix}}team@beispiel.de\">E-Mail senden</a>",
+      "blanks": [
+        {
+          "id": "attr",
+          "acceptedAnswers": [
+            "href"
+          ],
+          "placeholder": "Attribut",
+          "caseSensitive": false
+        },
+        {
+          "id": "prefix",
+          "acceptedAnswers": [
+            "mailto:"
+          ],
+          "placeholder": "Präfix",
+          "caseSensitive": false
+        }
+      ]
+    },
+    {
+      "id": "html-08-t2",
+      "type": "debug",
+      "title": "Defekten Link reparieren",
+      "prompt": "Dieser Link führt nirgendwohin, weil das Attribut falsch geschrieben ist und die Anführungszeichen am Ende fehlen. Korrigiere ihn auf `href=\"projekte.html\"`.",
+      "conceptTag": "html:links",
+      "bugDescription": "Statt `href` wurde `ref` geschrieben und hinter `projekte.html` fehlt das schließende Anführungszeichen `\"`.",
+      "hints": [
+        "Schau dir den Attributnamen im `<a>`-Tag genau an: Fehlt dort vorn ein `h`?",
+        "Vergiss nicht das schließende `\"` nach `projekte.html`."
+      ],
+      "explanation": "Prima! Schon ein einzelner fehlender Buchstabe oder ein fehlendes Anführungszeichen verhindert, dass ein Link funktioniert.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<p>Schau dir gerne <a ref=\"projekte.html>meine Projekte</a> an.</p>\n",
+        "styles.css": "a {\n  color: #0a84ff;\n  font-weight: 500;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<p>Schau dir gerne <a href=\"projekte.html\">meine Projekte</a> an.</p>\n",
+        "styles.css": "a {\n  color: #0a84ff;\n  font-weight: 500;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-attribute",
+          "selector": "a",
+          "attribute": "href",
+          "expected": "projekte.html",
+          "description": "Link besitzt href=\"projekte.html\"",
+          "failureHint": "Schreibe im öffnenden Tag exakt `href=\"projekte.html\"`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-text-contains",
+          "selector": "a",
+          "expected": "meine Projekte",
+          "description": "Linktext „meine Projekte“ ist sichtbar",
+          "failureHint": "Achte darauf, dass `meine Projekte` zwischen `<a>` und `</a>` bleibt."
+        }
+      ]
+    },
+    {
+      "id": "html-08-t3",
+      "type": "code-write",
+      "title": "Kontakt-Link schreiben",
+      "prompt": "Schreibe in `index.html` einen Absatz `<p>`, der einen `<a>`-Link mit `href=\"mailto:hallo@beispiel.de\"` und dem Text `Nachricht schreiben` enthält.",
+      "conceptTag": "html:links",
+      "hints": [
+        "Starte mit `<p>...</p>` und setze den Link dazwischen.",
+        "Der Link lautet `<a href=\"mailto:hallo@beispiel.de\">Nachricht schreiben</a>`."
+      ],
+      "explanation": "Super! Der Link hat sowohl ein gültiges `href`-Ziel als auch einen klaren, sprechenden Linktext.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<!-- Schreibe hier einen Absatz mit deinem Kontakt-Link -->\n",
+        "styles.css": "a {\n  color: #0a84ff;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<p>Du erreichst mich direkt hier: <a href=\"mailto:hallo@beispiel.de\">Nachricht schreiben</a>.</p>\n",
+        "styles.css": "a {\n  color: #0a84ff;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "p a",
+          "minCount": 1,
+          "description": "Ein <a>-Link innerhalb von <p> ist vorhanden",
+          "failureHint": "Setze das `<a>`-Element in ein `<p>...</p>`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-attribute",
+          "selector": "p a",
+          "attribute": "href",
+          "expected": "mailto:hallo@beispiel.de",
+          "description": "href zeigt auf mailto:hallo@beispiel.de",
+          "failureHint": "Nutze `href=\"mailto:hallo@beispiel.de\"`."
+        },
+        {
+          "id": "a3",
+          "kind": "dom-text-contains",
+          "selector": "p a",
+          "expected": "Nachricht schreiben",
+          "description": "Linktext lautet „Nachricht schreiben“",
+          "failureHint": "Schreibe zwischen `<a>` und `</a>` den Text `Nachricht schreiben`."
+        }
+      ]
+    }
+  ],
+  "summary": "Mit `<a href=\"ziel\">Linktext</a>` erstellst du Links zu anderen Dateien oder `mailto:`-Adressen. Aussagekräftige Linktexte machen Seiten für alle verständlich."
+}

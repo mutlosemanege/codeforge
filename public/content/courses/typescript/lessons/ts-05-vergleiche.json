@@ -1,0 +1,127 @@
+{
+  "id": "ts-05-vergleiche",
+  "unitId": "ts-u2",
+  "courseId": "typescript",
+  "order": 1,
+  "title": "Vergleiche & Booleans",
+  "subtitle": "Werte mit ===, !==, < und > prüfen",
+  "estimatedMinutes": 4,
+  "conceptTags": ["ts:comparisons"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "ts-05-sec-1",
+      "heading": "Jeder Vergleich liefert true oder false",
+      "bodyMarkdown": "Bevor ein Programm Entscheidungen treffen kann, muss es Werte vergleichen. Das Ergebnis eines Vergleichs ist immer ein **`boolean`** (`true` oder `false`):\n\n- `===` : genau gleich (Wert **und** Typ stimmen überein)\n- `!==` : ungleich\n- `<` und `>` : kleiner bzw. größer als\n- `<=` und `>=` : kleiner gleich bzw. größer gleich",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const punkte: number = 85;\nconst bestanden: boolean = punkte >= 50;\nconst perfekt: boolean = punkte === 100;\nconsole.log(bestanden, perfekt);",
+        "caption": "bestanden wird true, perfekt wird false."
+      }
+    },
+    {
+      "id": "ts-05-sec-2",
+      "heading": "Warum immer === statt == ?",
+      "bodyMarkdown": "Ein einzelnes `=` weist einen Wert zu. Für einen **Vergleich auf Gleichheit** nutzt du in TypeScript immer **drei Gleichheitszeichen `===`** (und `!==` für Ungleichheit). So verwechselst du Zuweisung und Vergleich nie und vermeidest seltsame Typ-Umwandlungen.",
+      "callout": {
+        "tone": "note",
+        "text": "Merksatz: `=` bedeutet „setze auf“, `===` fragt „ist es exakt gleich?“."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-05-task-1",
+      "type": "predict-output",
+      "title": "Vergleichsergebnisse vorhersagen",
+      "prompt": "Was geben die beiden `console.log`-Zeilen nacheinander aus?",
+      "conceptTag": "ts:comparisons",
+      "language": "typescript",
+      "code": "const alter: number = 16;\nconsole.log(alter >= 18);\nconsole.log(alter !== 20);",
+      "expectedOutput": "false\ntrue",
+      "hints": [
+        "Ist `16` größer oder gleich `18`?",
+        "Ist `16` ungleich `20`?"
+      ],
+      "explanation": "`16 >= 18` ist `false`, und `16 !== 20` (16 ungleich 20) ist `true`."
+    },
+    {
+      "id": "ts-05-task-2",
+      "type": "multiple-choice",
+      "title": "Zuweisung und Vergleich unterscheiden",
+      "prompt": "Welche Zeile prüft sauber, ob `passwort` genau `\"geheim\"` entspricht?",
+      "conceptTag": "ts:comparisons",
+      "options": [
+        {
+          "id": "opt-triple",
+          "label": "const gueltig: boolean = passwort === \"geheim\";",
+          "feedback": "Genau richtig! Mit `===` prüfst du streng auf Gleichheit, ohne die Variable zu überschreiben."
+        },
+        {
+          "id": "opt-single",
+          "label": "const gueltig: boolean = passwort = \"geheim\";",
+          "feedback": "Ein einzelnes `=` würde versuchen, `passwort` neu zuzuweisen – statt zu vergleichen."
+        },
+        {
+          "id": "opt-not",
+          "label": "const gueltig: boolean = passwort !== \"geheim\";",
+          "feedback": "`!==` prüft auf Ungleichheit, liefert also `true`, wenn das Passwort NICHT `\"geheim\"` ist."
+        }
+      ],
+      "correctOptionIds": ["opt-triple"],
+      "allowMultiple": false,
+      "hints": [
+        "Für „genau gleich“ braucht es drei Gleichheitszeichen."
+      ],
+      "explanation": "Mit `===` vergleichst du Werte zuverlässig und typsicher."
+    },
+    {
+      "id": "ts-05-task-3",
+      "type": "code-write",
+      "title": "Volljährigkeit und Geheimzahl prüfen",
+      "prompt": "Ergänze `main.ts`: Speichere in `istVolljaehrig: boolean`, ob `alter >= 18` ist, und in `codePasst: boolean`, ob `code === 42` ist. Gib beide Ergebnisse mit `console.log(istVolljaehrig, codePasst);` aus.",
+      "conceptTag": "ts:comparisons",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "const alter: number = 20;\nconst code: number = 42;\n// Lege istVolljaehrig und codePasst an und gib beide aus\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const alter: number = 20;\nconst code: number = 42;\nconst istVolljaehrig: boolean = alter >= 18;\nconst codePasst: boolean = code === 42;\nconsole.log(istVolljaehrig, codePasst);\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts05-triple",
+          "description": "Nutzt den strengen Gleichheitsoperator ===",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "===\\s*42",
+          "failureHint": "Prüfe die Geheimzahl mit `code === 42`."
+        },
+        {
+          "id": "a-ts05-gte",
+          "description": "Prüft Volljährigkeit mit >=",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "alter\\s*>=\\s*18",
+          "failureHint": "Prüfe das Alter mit `alter >= 18`."
+        },
+        {
+          "id": "a-ts05-out",
+          "description": "Gibt true true in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "true true",
+          "trim": true,
+          "failureHint": "Gib beide Booleans mit `console.log(istVolljaehrig, codePasst);` aus."
+        }
+      ],
+      "hints": [
+        "Definiere `const istVolljaehrig: boolean = alter >= 18;`.",
+        "Definiere `const codePasst: boolean = code === 42;` und rufe `console.log(istVolljaehrig, codePasst);` auf."
+      ],
+      "explanation": "Beide Vergleiche ergeben `true` und sind dank `: boolean` klar dokumentiert."
+    }
+  ],
+  "summary": "Vergleiche mit `===`, `!==`, `<`, `>`, `<=` und `>=` liefern immer einen Wahrheitswert (`true` oder `false`)."
+}

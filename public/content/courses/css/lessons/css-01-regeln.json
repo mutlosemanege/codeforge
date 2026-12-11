@@ -1,0 +1,133 @@
+{
+  "id": "css-01-regeln",
+  "unitId": "css-u1",
+  "courseId": "css",
+  "order": 1,
+  "title": "Deine erste CSS-Regel",
+  "subtitle": "Selektor, Eigenschaft und Wert im Zusammenspiel",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:rules", "css:syntax"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-01-sec-1",
+      "heading": "HTML baut das Gerüst, CSS sorgt für den Look",
+      "bodyMarkdown": "Mit **HTML** legst du fest, *was* auf deiner Seite steht – zum Beispiel eine Überschrift `<h1>` oder ein Absatz `<p>`. Mit **CSS** (*Cascading Style Sheets*) entscheidest du, *wie* alles aussieht.\n\nJede CSS-Regel folgt demselben klaren Muster:\n1. **Selektor**: Wen möchtest du gestalten? (z. B. `h1`)\n2. **Geschweifte Klammern `{ ... }`**: Darin stehen alle Stil-Anweisungen.\n3. **Eigenschaft und Wert**: Mit einem Doppelpunkt `:` getrennt und mit einem Semikolon `;` beendet.",
+      "codeExample": {
+        "language": "css",
+        "code": "h1 {\n  color: #0a84ff;\n}",
+        "caption": "Der Selektor h1 wählt alle h1-Überschriften aus und färbt den Text blau."
+      }
+    },
+    {
+      "id": "css-01-sec-2",
+      "heading": "Doppelpunkt und Semikolon nicht vergessen",
+      "bodyMarkdown": "Zwischen dem Namen der Eigenschaft (wie `color`) und ihrem Wert steht immer ein **Doppelpunkt `:`**. Am Ende jeder Zeile steht ein **Semikolon `;`**, damit CSS genau weiß, wo die Anweisung endet.",
+      "callout": {
+        "tone": "tip",
+        "text": "Wenn eine Regel plötzlich nicht wirkt, fehlt meistens genau ein Semikolon `;` am Zeilenende oder eine schließende Klammer `}`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-01-task-1",
+      "type": "multiple-choice",
+      "title": "Aufbau einer CSS-Regel",
+      "prompt": "Schau dir diese CSS-Regel an. Welcher Teil ist der **Selektor**?",
+      "conceptTag": "css:rules",
+      "codeSnippet": {
+        "language": "css",
+        "code": "p {\n  color: #1d1d1f;\n}"
+      },
+      "options": [
+        {
+          "id": "opt-p",
+          "label": "p",
+          "feedback": "Genau richtig! Der Selektor steht vor den geschweiften Klammern und wählt alle <p>-Absätze aus."
+        },
+        {
+          "id": "opt-color",
+          "label": "color",
+          "feedback": "Fast – `color` ist die CSS-Eigenschaft, die beschreibt, was geändert wird (hier die Textfarbe)."
+        },
+        {
+          "id": "opt-hex",
+          "label": "#1d1d1f",
+          "feedback": "Nicht ganz: `#1d1d1f` ist der Wert für die Farbe. Der Selektor steht ganz vorne vor `{`."
+        }
+      ],
+      "correctOptionIds": ["opt-p"],
+      "allowMultiple": false,
+      "hints": [
+        "Der Selektor steht immer ganz am Anfang der Regel, noch vor der ersten Klammer `{`."
+      ],
+      "explanation": "Eine CSS-Regel besteht aus Selektor (`p`), Eigenschaft (`color`) und Wert (`#1d1d1f`)."
+    },
+    {
+      "id": "css-01-task-2",
+      "type": "parsons",
+      "title": "Regel richtig zusammensetzen",
+      "prompt": "Bringe die Bausteine in die richtige Reihenfolge, sodass alle `h1`-Überschriften blau (`#0a84ff`) werden. Ein Baustein gehört nicht dazu.",
+      "conceptTag": "css:syntax",
+      "language": "css",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b-open", "code": "h1 {", "indentLevel": 0 },
+        { "id": "b-decl", "code": "  color: #0a84ff;", "indentLevel": 1 },
+        { "id": "b-close", "code": "}", "indentLevel": 0 },
+        { "id": "b-dist", "code": "  color = #0a84ff", "indentLevel": 1, "isDistractor": true }
+      ],
+      "solutionOrder": ["b-open", "b-decl", "b-close"],
+      "hints": [
+        "Beginne mit dem Selektor und der öffnenden geschweiften Klammer.",
+        "In CSS trennst du Eigenschaft und Wert mit `:`, niemals mit `=`."
+      ],
+      "explanation": "Erst `h1 {`, dann `color: #0a84ff;` und zum Schluss die schließende Klammer `}`."
+    },
+    {
+      "id": "css-01-task-3",
+      "type": "debug",
+      "title": "Syntaxfehler in der Regel beheben",
+      "prompt": "In `styles.css` haben sich zwei kleine Tippfehler eingeschlichen, sodass die Überschrift nicht blau wird. Repariere die Regel!",
+      "conceptTag": "css:syntax",
+      "language": "css",
+      "bugDescription": "Die `h1`-Überschrift bleibt schwarz statt blau (`#0a84ff`).",
+      "starterFiles": {
+        "index.html": "<h1>Willkommen bei CodePfad</h1>\n<p>Dein erster Schritt mit CSS.</p>",
+        "styles.css": "h1 {\n  color = #0a84ff\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<h1>Willkommen bei CodePfad</h1>\n<p>Dein erster Schritt mit CSS.</p>",
+        "styles.css": "h1 {\n  color: #0a84ff;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-h1-color",
+          "description": "h1 hat die Textfarbe #0a84ff",
+          "kind": "css-computed-style",
+          "selector": "h1",
+          "property": "color",
+          "expected": "#0a84ff",
+          "failureHint": "Ersetze `=` durch einen Doppelpunkt `:` und beende die Zeile mit `;`."
+        },
+        {
+          "id": "a-semicolon",
+          "description": "Die Regel enthält ein gültiges Semikolon nach dem Farbwert",
+          "kind": "code-matches",
+          "file": "styles.css",
+          "pattern": "color\\s*:\\s*#0a84ff\\s*;",
+          "failureHint": "Achte auf die genaue Schreibweise `color: #0a84ff;`."
+        }
+      ],
+      "hints": [
+        "Schau dir das Zeichen zwischen `color` und `#0a84ff` genau an.",
+        "Vergiss auch das Semikolon `;` am Ende der Zeile nicht."
+      ],
+      "explanation": "Mit Doppelpunkt `:` und Semikolon `;` erkennt der Browser deine CSS-Anweisung sofort und färbt die Überschrift blau."
+    }
+  ],
+  "summary": "Eine CSS-Regel besteht aus einem Selektor, geschweiften Klammern `{ }` sowie Eigenschaft-Wert-Paaren mit `:` und `;`."
+}

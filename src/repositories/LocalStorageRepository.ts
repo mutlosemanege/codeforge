@@ -404,6 +404,7 @@ export class LocalStorageRepository implements AppRepository {
           cardsAgain: existing.cardsAgain + (delta.cardsAgain ?? 0),
           testsAttempted: existing.testsAttempted + (delta.testsAttempted ?? 0),
           testsPassed: existing.testsPassed + (delta.testsPassed ?? 0),
+          pathTasksSolved: (existing.pathTasksSolved ?? 0) + (delta.pathTasksSolved ?? 0),
           studyMinutes: existing.studyMinutes + (delta.studyMinutes ?? 0),
           updated_at: now,
         }
@@ -414,6 +415,7 @@ export class LocalStorageRepository implements AppRepository {
           cardsAgain: delta.cardsAgain ?? 0,
           testsAttempted: delta.testsAttempted ?? 0,
           testsPassed: delta.testsPassed ?? 0,
+          pathTasksSolved: delta.pathTasksSolved ?? 0,
           studyMinutes: delta.studyMinutes ?? 0,
           user_id: LOCAL_USER_ID,
           created_at: now,

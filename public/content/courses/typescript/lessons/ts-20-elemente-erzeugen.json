@@ -1,0 +1,135 @@
+{
+  "id": "ts-20-elemente-erzeugen",
+  "unitId": "ts-u5",
+  "courseId": "typescript",
+  "order": 4,
+  "title": "DOM-Elemente erzeugen & Listen rendern",
+  "subtitle": "Aus Arrays dynamisch neue HTML-Elemente bauen mit createElement",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:create-element"],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "ts-20-sec-1",
+      "heading": "Neue HTML-Knoten aus TypeScript erschaffen",
+      "bodyMarkdown": "Statt alle Listeneinträge fest in `index.html` zu schreiben, erzeugst du sie dynamisch aus einem Array! Dafür reichen drei Schritte:\n\n1. `const li = document.createElement(\"li\");` baut ein neues `<li>`-Element.\n2. `li.textContent = eintrag;` füllt es mit Text (optional + `li.classList.add(...)`).\n3. `listeEl.appendChild(li);` hängt es sichtbar in dein `<ul>` ein.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const themen: string[] = [\"HTML\", \"CSS\", \"TypeScript\"];\nconst ul = document.querySelector(\"#themen-liste\");\n\nif (ul !== null) {\n  ul.innerHTML = \"\";\n  for (const thema of themen) {\n    const li = document.createElement(\"li\");\n    li.textContent = thema;\n    ul.appendChild(li);\n  }\n}",
+        "caption": "Vor dem Neuzeichnen leert `ul.innerHTML = \"\"` die Liste, damit nichts doppelt erscheint."
+      }
+    },
+    {
+      "id": "ts-20-sec-2",
+      "heading": "Das Render-Muster: Daten -> DOM",
+      "bodyMarkdown": "Wenn sich dein Array ändert (z. B. ein neuer Eintrag hinzukommt), rufst du einfach deine `render()`-Funktion noch einmal auf: Liste leeren, einmal über das Array laufen, fertig!",
+      "callout": {
+        "tone": "warning",
+        "text": "Vergisst du `ul.innerHTML = \"\";` am Anfang von `render()`, hängen sich bei jedem Aufruf alle alten Elemente erneut an!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-20-task-1",
+      "type": "parsons",
+      "title": "Ein Listenelement per createElement einhängen",
+      "prompt": "Bringe die Bausteine in die richtige Reihenfolge, um eine Liste zu leeren und für jeden Eintrag ein `<li>` anzuhängen. Ein Baustein erstellt kein echtes DOM-Element.",
+      "conceptTag": "ts:create-element",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "ul.innerHTML = \"\";", "indentLevel": 0 },
+        { "id": "b2", "code": "for (const punkt of punkte) {", "indentLevel": 0 },
+        { "id": "b3", "code": "  const li = document.createElement(\"li\");", "indentLevel": 1 },
+        { "id": "b4", "code": "  li.textContent = punkt;", "indentLevel": 1 },
+        { "id": "b5", "code": "  ul.appendChild(li);", "indentLevel": 1 },
+        { "id": "b6", "code": "}", "indentLevel": 0 },
+        { "id": "b-dist", "code": "  const li = document.querySelector(\"li\");", "indentLevel": 1, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5", "b6"],
+      "hints": [
+        "Zum *Neu-Erzeugen* nutzt du `document.createElement(\"li\")`, nicht `querySelector`.",
+        "Zuerst `textContent` setzen, dann mit `appendChild(li)` in `ul` einhängen."
+      ],
+      "explanation": "Erst `ul.innerHTML = \"\";`, dann in der Schleife `createElement`, `textContent` und `appendChild`!"
+    },
+    {
+      "id": "ts-20-task-2",
+      "type": "debug",
+      "title": "Doppelte Listeneinträge beim Neuzeichnen verhindern",
+      "prompt": "Wenn du auf **Notiz ergänzen** klickst, erscheinen die ersten beiden Notizen plötzlich doppelt! Ergänze in `renderNotizen()` die fehlende Zeile zum Leeren der Liste vor der Schleife.",
+      "conceptTag": "ts:create-element",
+      "language": "typescript",
+      "bugDescription": "In `renderNotizen()` fehlt `listeEl.innerHTML = \"\";`, sodass alte `<li>`-Elemente beim erneuten Rendern stehen bleiben.",
+      "starterFiles": {
+        "index.html": "<button id=\"add-btn\">Notiz ergänzen</button>\n<ul id=\"notizen-liste\"></ul>",
+        "styles.css": "button {\n  padding: 8px 14px;\n  border: none;\n  border-radius: 8px;\n  background: #0a84ff;\n  color: #ffffff;\n  margin-bottom: 12px;\n}\n",
+        "main.ts": "const notizen: string[] = [\"Milch\", \"Brot\"];\nconst listeEl = document.querySelector(\"#notizen-liste\");\nconst addBtn = document.querySelector(\"#add-btn\");\n\nfunction renderNotizen(): void {\n  if (listeEl === null) return;\n  // Hier fehlt noch das Leeren von listeEl vor dem Neuaufbau!\n  for (const text of notizen) {\n    const li = document.createElement(\"li\");\n    li.textContent = text;\n    listeEl.appendChild(li);\n  }\n}\n\nif (addBtn !== null) {\n  addBtn.addEventListener(\"click\", () => {\n    notizen.push(\"Äpfel\");\n    renderNotizen();\n  });\n}\n\nrenderNotizen();\n"
+      },
+      "solutionFiles": {
+        "index.html": "<button id=\"add-btn\">Notiz ergänzen</button>\n<ul id=\"notizen-liste\"></ul>",
+        "styles.css": "button {\n  padding: 8px 14px;\n  border: none;\n  border-radius: 8px;\n  background: #0a84ff;\n  color: #ffffff;\n  margin-bottom: 12px;\n}\n",
+        "main.ts": "const notizen: string[] = [\"Milch\", \"Brot\"];\nconst listeEl = document.querySelector(\"#notizen-liste\");\nconst addBtn = document.querySelector(\"#add-btn\");\n\nfunction renderNotizen(): void {\n  if (listeEl === null) return;\n  listeEl.innerHTML = \"\";\n  for (const text of notizen) {\n    const li = document.createElement(\"li\");\n    li.textContent = text;\n    listeEl.appendChild(li);\n  }\n}\n\nif (addBtn !== null) {\n  addBtn.addEventListener(\"click\", () => {\n    notizen.push(\"Äpfel\");\n    renderNotizen();\n  });\n}\n\nrenderNotizen();\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-ts20-no-dups",
+          "description": "Nach Klick auf #add-btn stehen genau 3 Einträge in #notizen-liste (keine Duplikate)",
+          "kind": "custom-script",
+          "script": "const btn = document.querySelector('#add-btn'); const ul = document.querySelector('#notizen-liste'); if (!btn || !ul) throw new Error('Elemente fehlen'); if (ul.querySelectorAll('li').length !== 2) throw new Error('Startliste sollte 2 Einträge haben'); btn.click(); const items = ul.querySelectorAll('li'); if (items.length !== 3) throw new Error('Nach 1 Klick erwartet: 3 Einträge, gefunden: ' + items.length); return true;",
+          "failureHint": "Leere `#notizen-liste` am Anfang von `renderNotizen()` mit `listeEl.innerHTML = \"\";`."
+        }
+      ],
+      "hints": [
+        "Setze `listeEl.innerHTML = \"\";` direkt vor der `for`-Schleife ein."
+      ],
+      "explanation": "Perfekt! Durch `listeEl.innerHTML = \"\";` bleibt die Liste nach jedem Update sauber und frei von Duplikaten."
+    },
+    {
+      "id": "ts-20-task-3",
+      "type": "code-extend",
+      "title": "Einkaufsliste aus Array rendern",
+      "prompt": "In `main.ts` wartet das Array `eintraege`. Schreibe die Funktion `renderListe()`, die `#item-liste` leert und für jeden Eintrag ein neues `<li>` mit `document.createElement(\"li\")` und `appendChild` einhängt. Rufe `renderListe()` am Ende einmal auf.",
+      "conceptTag": "ts:create-element",
+      "language": "typescript",
+      "starterFiles": {
+        "index.html": "<h2>Packliste</h2>\n<ul id=\"item-liste\"></ul>",
+        "styles.css": "#item-liste {\n  padding-left: 20px;\n  line-height: 1.8;\n}\n",
+        "main.ts": "const eintraege: string[] = [\"Kaffee\", \"Notizbuch\", \"Stift\"];\nconst itemListe = document.querySelector(\"#item-liste\");\n\nfunction renderListe(): void {\n  if (itemListe === null) return;\n  // Leere itemListe und erzeuge für jeden Eintrag ein <li>\n}\n\nrenderListe();\n"
+      },
+      "solutionFiles": {
+        "index.html": "<h2>Packliste</h2>\n<ul id=\"item-liste\"></ul>",
+        "styles.css": "#item-liste {\n  padding-left: 20px;\n  line-height: 1.8;\n}\n",
+        "main.ts": "const eintraege: string[] = [\"Kaffee\", \"Notizbuch\", \"Stift\"];\nconst itemListe = document.querySelector(\"#item-liste\");\n\nfunction renderListe(): void {\n  if (itemListe === null) return;\n  itemListe.innerHTML = \"\";\n  for (const eintrag of eintraege) {\n    const li = document.createElement(\"li\");\n    li.textContent = eintrag;\n    itemListe.appendChild(li);\n  }\n}\n\nrenderListe();\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-ts20-create",
+          "description": "Nutzt document.createElement('li')",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "document\\.createElement\\(\\s*['\"]li['\"]\\s*\\)",
+          "failureHint": "Erzeuge jedes Listenelement mit `document.createElement(\"li\")`."
+        },
+        {
+          "id": "a-ts20-rendered",
+          "description": "Rendert alle 3 Packlisten-Einträge als <li> in #item-liste",
+          "kind": "custom-script",
+          "script": "const lis = Array.from(document.querySelectorAll('#item-liste li')); if (lis.length !== 3) throw new Error('Erwartet: 3 <li>-Elemente, gefunden: ' + lis.length); const texts = lis.map((el) => (el.textContent || '').trim()); if (texts[0] !== 'Kaffee' || texts[1] !== 'Notizbuch' || texts[2] !== 'Stift') throw new Error('Unerwartete Texte: ' + texts.join(', ')); return true;",
+          "failureHint": "Durchlaufe `eintraege` in `renderListe()`, setze `li.textContent` und hänge es per `itemListe.appendChild(li)` an."
+        }
+      ],
+      "hints": [
+        "Nutze `itemListe.innerHTML = \"\";` und dann `for (const eintrag of eintraege)`.",
+        "In der Schleife: `const li = document.createElement(\"li\"); li.textContent = eintrag; itemListe.appendChild(li);`"
+      ],
+      "explanation": "Herzlichen Glückwunsch – du beherrschst jetzt den kompletten Kreislauf vom Array über TypeScript bis ins echte Browser-DOM!"
+    }
+  ],
+  "summary": "Mit `document.createElement(...)`, `.textContent` und `.appendChild(...)` baust du aus Arrays dynamische HTML-Listen."
+}

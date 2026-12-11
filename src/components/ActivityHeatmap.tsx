@@ -61,9 +61,13 @@ export function buildHeatmapLayout(days: readonly HeatmapDay[]): HeatmapLayout {
       month: 'long',
       year: 'numeric',
     });
+    const pathTasksSolved = day.pathTasksSolved ?? 0;
     const parts = [
       `${day.cardsReviewed} ${plural(day.cardsReviewed, 'Karte', 'Karten')}`,
       `${day.testsPassed} ${plural(day.testsPassed, 'Test', 'Tests')}`,
+      ...(pathTasksSolved > 0
+        ? [`${pathTasksSolved} ${plural(pathTasksSolved, 'Pfad-Aufgabe', 'Pfad-Aufgaben')}`]
+        : []),
     ];
     const cellLabel = `${formattedDate}: ${parts.join(', ')}${day.goalMet ? ' · Tagesziel erreicht' : ''}`;
 
@@ -200,6 +204,15 @@ export function ActivityHeatmap({ days, interactive = false }: ActivityHeatmapPr
               <strong>{selectedCell.day.testsPassed}</strong>{' '}
               {plural(selectedCell.day.testsPassed, 'Code-Test', 'Code-Tests')} bestanden
             </span>
+            {(selectedCell.day.pathTasksSolved ?? 0) > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  <strong>{selectedCell.day.pathTasksSolved}</strong>{' '}
+                  {plural(selectedCell.day.pathTasksSolved ?? 0, 'Pfad-Aufgabe', 'Pfad-Aufgaben')}
+                </span>
+              </>
+            )}
             <span aria-hidden="true">·</span>
             <span>
               <strong>{selectedCell.day.count}</strong>{' '}

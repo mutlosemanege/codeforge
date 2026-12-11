@@ -1,11 +1,21 @@
 import { useMemo, useState, type CSSProperties, type FormEvent } from 'react';
-import { Play, Terminal } from 'lucide-react';
+import { ArrowRight, Code2, Play, RotateCcw, Route, Terminal } from 'lucide-react';
 import type { LanguageRankResult } from '../domain/rankEngine';
 import type { StreakStats } from '../domain/streakEngine';
 import { LANGUAGES, MASTERY_LEVELS, type LanguageDefinition, type LanguageId } from '../types/domain';
 import { ActivityHeatmap } from './ActivityHeatmap';
 import { CompanionMascot, type CompanionMood } from './CompanionMascot';
 import type { StatusModalMode } from './StatusModalDialog';
+
+export interface DashboardPathSummary {
+  nextLessonId: string | null;
+  nextLessonTitle: string | null;
+  nextLessonMeta: string | null;
+  completedLessons: number;
+  totalLessons: number;
+  totalXp: number;
+  dueReviewCount: number;
+}
 
 interface DashboardViewProps {
   streakStats: StreakStats;
@@ -21,6 +31,12 @@ interface DashboardViewProps {
   preferredLanguage?: LanguageId;
   /** Öffnet bei Klick auf Streak- oder Tagesziel-Kennzahlen das Detailfenster */
   onOpenStatusModal?: (mode: StatusModalMode) => void;
+  /** Zusammenfassung des Duolingo-Lernpfads (CodePfad) */
+  pathSummary?: DashboardPathSummary;
+  onOpenPath?: () => void;
+  onOpenLesson?: (lessonId: string) => void;
+  onOpenPathReview?: () => void;
+  onOpenPlayground?: () => void;
 }
 
 const RANK_COUNT = MASTERY_LEVELS.length;
@@ -80,11 +96,23 @@ export function DashboardView({
   totalChallenges,
   preferredLanguage,
   onOpenStatusModal,
+  pathSummary,
+  onOpenPath,
+  onOpenLesson,
+  onOpenPathReview,
+  onOpenPlayground,
 }: DashboardViewProps) {
   const [goalInput, setGoalInput] = useState(String(dailyGoal));
   const [goalSavedMsg, setGoalSavedMsg] = useState('');
 
-  const todayUnits = streakStats.todayReviewed + streakStats.todayTests;
+  const todayPathTasks = streakStats.todayPathTasks ?? 0;
+  const todayUnits = streakStats.todayReviewed + streakStats.todayTests + todayPathTasks;
+  const pathPercent = pathSummary
+    ? Math.min(
+        100,
+        Math.round((pathSummary.completedLessons / Math.max(1, pathSummary.totalLessons)) * 100),
+      )
+    : 0;
   const remainingUnits = Math.max(0, dailyGoal - todayUnits);
   const dailyPercent = Math.min(100, Math.round((todayUnits / Math.max(1, dailyGoal)) * 100));
 
@@ -234,6 +262,9 @@ export function DashboardView({
               <span className="text-muted">
                 {streakStats.todayReviewed} {plural(streakStats.todayReviewed, 'Karte', 'Karten')} ·{' '}
                 {streakStats.todayTests} {plural(streakStats.todayTests, 'Test', 'Tests')}
+                {todayPathTasks > 0
+                  ? ` · ${todayPathTasks} ${plural(todayPathTasks, 'Pfad-Aufgabe', 'Pfad-Aufgaben')}`
+                  : ''}
               </span>
             </div>
             <div
@@ -354,6 +385,88 @@ export function DashboardView({
           </div>
         </section>
       </div>
+
+      {/* Geführter Lernpfad (Duolingo-Modus aus CodePfad) */}
+      {pathSummary && (
+        <section
+          className="panel stack-md"
+          aria-labelledby="dashboard-path-heading"
+        >
+          <div className="row-between" style={{ gap: 'var(--space-4)' }}>
+            <div className="stack-sm" style={{ gap: '4px' }}>
+              <div className="row-wrap">
+                <span className="badge badge-rank">
+                  <Route size={14} aria-hidden="true" />
+                  Geführter Lernpfad
+                </span>
+                <span className="badge tabular-nums">
+                  {formatNumber(pathSummary.completedLessons)} / {formatNumber(pathSummary.totalLessons)} Lektionen ({pathPercent} %)
+                </span>
+                <span className="badge tabular-nums">
+                  {formatNumber(pathSummary.totalXp)} Pfad-XP
+                </span>
+              </div>
+              <h2 id="dashboard-path-heading" className="panel-title">
+                {pathSummary.nextLessonTitle
+                  ? `Weiter im Lernpfad: ${pathSummary.nextLessonTitle}`
+                  : 'Alle verfügbaren Lektionen im Lernpfad abgeschlossen'}
+              </h2>
+              {pathSummary.nextLessonMeta && (
+                <p className="panel-caption">{pathSummary.nextLessonMeta}</p>
+              )}
+            </div>
+
+            <div className="row-wrap">
+              {pathSummary.nextLessonId && onOpenLesson && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => onOpenLesson(pathSummary.nextLessonId!)}
+                >
+                  <Play size={16} aria-hidden="true" />
+                  Lektion starten
+                </button>
+              )}
+              {onOpenPath && (
+                <button type="button" className="btn" onClick={onOpenPath}>
+                  <Route size={16} aria-hidden="true" />
+                  Zum Lernpfad
+                  <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              )}
+              {onOpenPlayground && (
+                <button type="button" className="btn" onClick={onOpenPlayground}>
+                  <Code2 size={16} aria-hidden="true" />
+                  Playground
+                </button>
+              )}
+              {pathSummary.dueReviewCount > 0 && onOpenPathReview && (
+                <button type="button" className="btn" onClick={onOpenPathReview}>
+                  <RotateCcw size={15} aria-hidden="true" />
+                  Schwache Themen ({pathSummary.dueReviewCount})
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div
+            className="progress-track"
+            role="progressbar"
+            aria-label="Fortschritt im geführten Lernpfad"
+            aria-valuenow={pathSummary.completedLessons}
+            aria-valuemin={0}
+            aria-valuemax={Math.max(1, pathSummary.totalLessons)}
+          >
+            <div
+              className="progress-fill"
+              style={{
+                width: `${pathPercent}%`,
+                backgroundColor: pathPercent === 100 ? 'var(--success)' : undefined,
+              }}
+            />
+          </div>
+        </section>
+      )}
 
       {/* 5 Disziplinen: Aspirant → Grandmaster */}
       <section aria-labelledby="languages-heading" className="stack-md">

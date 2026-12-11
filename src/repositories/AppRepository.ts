@@ -12,6 +12,7 @@ export interface DailyActivityDelta {
   cardsAgain?: number;
   testsAttempted?: number;
   testsPassed?: number;
+  pathTasksSolved?: number;
   studyMinutes?: number;
 }
 

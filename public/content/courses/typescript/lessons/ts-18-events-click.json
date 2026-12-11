@@ -1,0 +1,128 @@
+{
+  "id": "ts-18-events-click",
+  "unitId": "ts-u5",
+  "courseId": "typescript",
+  "order": 2,
+  "title": "Klick-Events mit addEventListener",
+  "subtitle": "Auf Benutzerklicks reagieren und die Anzeige live aktualisieren",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:events-click"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-18-sec-1",
+      "heading": "Auf Klicks lauschen",
+      "bodyMarkdown": "Eine Webseite wird erst lebendig, wenn sie auf Aktionen der Nutzer reagiert. Mit `element.addEventListener(\"click\", () => { ... })` hängst du eine Arrow Function an einen Button: Immer wenn jemand klickt, läuft genau dieser Codeblock los.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "let zaehler: number = 0;\nconst btn = document.querySelector(\"#klick-btn\");\nconst ausgabe = document.querySelector(\"#ausgabe\");\n\nif (btn !== null && ausgabe !== null) {\n  btn.addEventListener(\"click\", () => {\n    zaehler++;\n    ausgabe.textContent = String(zaehler);\n  });\n}",
+        "caption": "Jeder Klick erhöht `zaehler` und schreibt den neuen Stand ins DOM."
+      }
+    },
+    {
+      "id": "ts-18-sec-2",
+      "heading": "Zustand ändern UND Anzeige aktualisieren",
+      "bodyMarkdown": "Ein Klassiker am Anfang: Man erhöht zwar `zaehler++`, vergisst aber `ausgabe.textContent = ...` danach neu zu setzen. Der Browser aktualisiert das HTML nämlich nicht von allein – beides gehört zusammen!",
+      "callout": {
+        "tone": "note",
+        "text": "`textContent` erwartet immer einen `string` (oder `null`). Mit `String(zaehler)` oder `` `${zaehler}` `` wandelst du eine `number` sauber in Text um."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-18-task-1",
+      "type": "parsons",
+      "title": "Klick-Listener richtig zusammensetzen",
+      "prompt": "Ordne die Bausteine so an, dass ein Klick auf `#like-btn` den Text von `#likes` auf `\"1\"` setzt. Ein Baustein hat den falschen Event-Namen.",
+      "conceptTag": "ts:events-click",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "const btn = document.querySelector(\"#like-btn\");", "indentLevel": 0 },
+        { "id": "b2", "code": "const likesEl = document.querySelector(\"#likes\");", "indentLevel": 0 },
+        { "id": "b3", "code": "if (btn !== null && likesEl !== null) {", "indentLevel": 0 },
+        { "id": "b4", "code": "  btn.addEventListener(\"click\", () => {", "indentLevel": 1 },
+        { "id": "b5", "code": "    likesEl.textContent = \"1\";", "indentLevel": 2 },
+        { "id": "b6", "code": "  });", "indentLevel": 1 },
+        { "id": "b7", "code": "}", "indentLevel": 0 },
+        { "id": "b-dist", "code": "  btn.addEventListener(\"onclick\", () => {", "indentLevel": 1, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5", "b6", "b7"],
+      "hints": [
+        "Bei `addEventListener` heißt das Ereignis `\"click\"` (ohne `on` davor!)."
+      ],
+      "explanation": "Erst beide Elemente holen, gemeinsam auf `!== null` prüfen und dann `btn.addEventListener(\"click\", ...)` registrieren."
+    },
+    {
+      "id": "ts-18-task-2",
+      "type": "debug",
+      "title": "Klick-Zähler zum Laufen bringen",
+      "prompt": "Wenn du in der Vorschau auf **+1** klickst, bleibt der Zähler bei `0` stehen! Finde die zwei Fehler in `main.ts` (Event-Name und fehlendes DOM-Update) und repariere den Zähler.",
+      "conceptTag": "ts:events-click",
+      "language": "typescript",
+      "bugDescription": "Es wird auf `'klick'` statt `'click'` gelauscht und `counterEl.textContent` wird beim Klick nicht aktualisiert.",
+      "starterFiles": {
+        "index.html": "<div class=\"counter-box\">\n  <p>Klicks: <strong id=\"counter\">0</strong></p>\n  <button id=\"plus-btn\">+1</button>\n</div>",
+        "styles.css": ".counter-box {\n  padding: 16px;\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\nbutton {\n  padding: 8px 14px;\n  border-radius: 8px;\n  border: none;\n  background: #0a84ff;\n  color: #ffffff;\n  cursor: pointer;\n}\n",
+        "main.ts": "let klicks: number = 0;\nconst plusBtn = document.querySelector(\"#plus-btn\");\nconst counterEl = document.querySelector(\"#counter\");\n\nif (plusBtn !== null && counterEl !== null) {\n  plusBtn.addEventListener(\"klick\", () => {\n    klicks++;\n    // Hier fehlt noch das Update von counterEl.textContent!\n  });\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"counter-box\">\n  <p>Klicks: <strong id=\"counter\">0</strong></p>\n  <button id=\"plus-btn\">+1</button>\n</div>",
+        "styles.css": ".counter-box {\n  padding: 16px;\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\nbutton {\n  padding: 8px 14px;\n  border-radius: 8px;\n  border: none;\n  background: #0a84ff;\n  color: #ffffff;\n  cursor: pointer;\n}\n",
+        "main.ts": "let klicks: number = 0;\nconst plusBtn = document.querySelector(\"#plus-btn\");\nconst counterEl = document.querySelector(\"#counter\");\n\nif (plusBtn !== null && counterEl !== null) {\n  plusBtn.addEventListener(\"click\", () => {\n    klicks++;\n    counterEl.textContent = String(klicks);\n  });\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-ts18-click-two",
+          "description": "Zweimaliges Klicken auf #plus-btn setzt #counter auf 2",
+          "kind": "custom-script",
+          "script": "const btn = document.querySelector('#plus-btn'); const out = document.querySelector('#counter'); if (!btn || !out) throw new Error('#plus-btn oder #counter fehlt'); btn.click(); btn.click(); if ((out.textContent || '').trim() !== '2') throw new Error('Nach 2 Klicks erwartet: 2, erhalten: ' + out.textContent); return true;",
+          "failureHint": "Ändere `\"klick\"` auf `\"click\"` und setze `counterEl.textContent = String(klicks);`."
+        }
+      ],
+      "hints": [
+        "Der englische Event-Name lautet `\"click\"` mit `c`.",
+        "Schreibe nach `klicks++;` noch `counterEl.textContent = String(klicks);`."
+      ],
+      "explanation": "Jetzt stimmt sowohl der Event-Name `\"click\"` als auch das Aktualisieren von `counterEl.textContent`."
+    },
+    {
+      "id": "ts-18-task-3",
+      "type": "code-extend",
+      "title": "Reset-Button für den Zähler ergänzen",
+      "prompt": "Der `+1`-Button funktioniert schon. Erweitere `main.ts` so, dass ein Klick auf `#reset-btn` die Variable `klicks` wieder auf `0` setzt und `#counter` auf `\"0\"` aktualisiert.",
+      "conceptTag": "ts:events-click",
+      "language": "typescript",
+      "starterFiles": {
+        "index.html": "<div class=\"counter-box\">\n  <p>Klicks: <strong id=\"counter\">0</strong></p>\n  <button id=\"plus-btn\">+1</button>\n  <button id=\"reset-btn\">Zurücksetzen</button>\n</div>",
+        "styles.css": ".counter-box {\n  padding: 16px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n",
+        "main.ts": "let klicks: number = 0;\nconst plusBtn = document.querySelector(\"#plus-btn\");\nconst resetBtn = document.querySelector(\"#reset-btn\");\nconst counterEl = document.querySelector(\"#counter\");\n\nif (plusBtn !== null && counterEl !== null) {\n  plusBtn.addEventListener(\"click\", () => {\n    klicks++;\n    counterEl.textContent = String(klicks);\n  });\n}\n\n// Ergänze hier den click-Listener für resetBtn\n"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"counter-box\">\n  <p>Klicks: <strong id=\"counter\">0</strong></p>\n  <button id=\"plus-btn\">+1</button>\n  <button id=\"reset-btn\">Zurücksetzen</button>\n</div>",
+        "styles.css": ".counter-box {\n  padding: 16px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n",
+        "main.ts": "let klicks: number = 0;\nconst plusBtn = document.querySelector(\"#plus-btn\");\nconst resetBtn = document.querySelector(\"#reset-btn\");\nconst counterEl = document.querySelector(\"#counter\");\n\nif (plusBtn !== null && counterEl !== null) {\n  plusBtn.addEventListener(\"click\", () => {\n    klicks++;\n    counterEl.textContent = String(klicks);\n  });\n}\n\nif (resetBtn !== null && counterEl !== null) {\n  resetBtn.addEventListener(\"click\", () => {\n    klicks = 0;\n    counterEl.textContent = \"0\";\n  });\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-ts18-reset",
+          "description": "Klick auf #reset-btn setzt #counter nach vorherigen Klicks auf 0 zurück",
+          "kind": "custom-script",
+          "script": "const plus = document.querySelector('#plus-btn'); const reset = document.querySelector('#reset-btn'); const out = document.querySelector('#counter'); if (!plus || !reset || !out) throw new Error('Elemente fehlen'); plus.click(); plus.click(); if ((out.textContent || '').trim() !== '2') throw new Error('Hochzählen klappt nicht'); reset.click(); if ((out.textContent || '').trim() !== '0') throw new Error('Nach Reset erwartet: 0, erhalten: ' + out.textContent); return true;",
+          "failureHint": "Prüfe `resetBtn !== null && counterEl !== null` und setze im `click`-Handler `klicks = 0` sowie `counterEl.textContent = \"0\"`."
+        }
+      ],
+      "hints": [
+        "Prüfe wie bei `plusBtn` zuerst `if (resetBtn !== null && counterEl !== null)`.",
+        "Vergiss nicht, `klicks = 0;` UND `counterEl.textContent = \"0\";` zu setzen!"
+      ],
+      "explanation": "Prima! Wenn man beim Reset nur `textContent` auf `\"0\"` setzt, würde der nächste `+1`-Klick beim alten Stand weiterzählen – du hast beide sauber zurückgesetzt."
+    }
+  ],
+  "summary": "Mit `addEventListener(\"click\", () => { ... })` reagierst du auf Klicks und hältst Zustand und DOM-Anzeige synchron."
+}

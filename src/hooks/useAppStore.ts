@@ -20,7 +20,14 @@ import {
   type UserSettings,
 } from '../types/domain';
 
-export type AppView = 'dashboard' | 'study' | 'tests' | 'library' | 'history';
+export type AppView =
+  | 'dashboard'
+  | 'path'
+  | 'study'
+  | 'tests'
+  | 'playground'
+  | 'library'
+  | 'history';
 
 const DEFAULT_SETTINGS: UserSettings = {
   id: 'settings-local',
@@ -35,9 +42,21 @@ const DEFAULT_SETTINGS: UserSettings = {
   is_deleted: false,
 };
 
-function applyColorSchemeToDocument(preference: ColorSchemePreference): void {
+export function resolveColorScheme(preference: ColorSchemePreference): 'light' | 'dark' {
+  if (preference === 'light' || preference === 'dark') {
+    return preference;
+  }
+  const prefersDark =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return prefersDark ? 'dark' : 'light';
+}
+
+function applyColorSchemeToDocument(preference: ColorSchemePreference): 'light' | 'dark' {
+  const resolved = resolveColorScheme(preference);
   if (typeof document === 'undefined') {
-    return;
+    return resolved;
   }
 
   const meta = document.querySelector('meta[name="color-scheme"]');
@@ -47,15 +66,10 @@ function applyColorSchemeToDocument(preference: ColorSchemePreference): void {
     meta.setAttribute('content', metaContent);
   }
 
-  const prefersDark =
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const resolved = preference === 'system' ? (prefersDark ? 'dark' : 'light') : preference;
-
   document.documentElement.setAttribute('data-theme', resolved);
   document.documentElement.style.colorScheme = metaContent;
   document.documentElement.classList.toggle('dark', resolved === 'dark');
+  return resolved;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -135,14 +149,17 @@ export interface StudioOverride {
   code?: string;
 }
 
-export function useAppStore() {
-  const [activeView, setActiveView] = useState<AppView>('dashboard');
+export function useAppStore(initialView: AppView = 'dashboard') {
+  const [activeView, setActiveView] = useState<AppView>(initialView);
   const [isLoading, setIsLoading] = useState(true);
   const [cards, setCards] = useState<Flashcard[]>([]);
   const [progressMap, setProgressMap] = useState<Record<string, CardProgress>>({});
   const [testAttempts, setTestAttempts] = useState<TestAttempt[]>([]);
   const [dailyActivities, setDailyActivities] = useState<Record<string, DailyActivity>>({});
   const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
+  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() =>
+    resolveColorScheme(DEFAULT_SETTINGS.colorScheme),
+  );
   const [liveMessage, setLiveMessage] = useState('');
 
   // Navigations-Vorgaben zwischen Views
@@ -178,7 +195,7 @@ export function useAppStore() {
       );
       setDailyActivities(loadedActivities);
       setSettings(loadedSettings);
-      applyColorSchemeToDocument(loadedSettings.colorScheme);
+      setResolvedTheme(applyColorSchemeToDocument(loadedSettings.colorScheme));
     } finally {
       setIsLoading(false);
     }
@@ -189,11 +206,15 @@ export function useAppStore() {
   }, [loadAll]);
 
   useEffect(() => {
-    if (settings.colorScheme !== 'system' || typeof window === 'undefined') {
+    if (
+      settings.colorScheme !== 'system' ||
+      typeof window === 'undefined' ||
+      typeof window.matchMedia !== 'function'
+    ) {
       return;
     }
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = () => applyColorSchemeToDocument('system');
+    const handleChange = () => setResolvedTheme(applyColorSchemeToDocument('system'));
     media.addEventListener('change', handleChange);
     return () => media.removeEventListener('change', handleChange);
   }, [settings.colorScheme]);
@@ -256,7 +277,10 @@ export function useAppStore() {
       setProgressMap((prev) => ({ ...prev, [card.id]: updated }));
       setDailyActivities((prev) => ({ ...prev, [dateKey]: updatedActivity }));
 
-      const unitsNow = updatedActivity.cardsReviewed + updatedActivity.testsPassed;
+      const unitsNow =
+        updatedActivity.cardsReviewed +
+        updatedActivity.testsPassed +
+        (updatedActivity.pathTasksSolved ?? 0);
       if (!wasGoalMet && unitsNow >= settings.dailyGoal) {
         announce(
           `Tagesziel von ${settings.dailyGoal} Einheiten erreicht! Deine Lernserie wächst weiter.`,
@@ -282,7 +306,10 @@ export function useAppStore() {
       setDailyActivities((prev) => ({ ...prev, [dateKey]: updatedActivity }));
 
       if (saved.passed) {
-        const unitsNow = updatedActivity.cardsReviewed + updatedActivity.testsPassed;
+        const unitsNow =
+          updatedActivity.cardsReviewed +
+          updatedActivity.testsPassed +
+          (updatedActivity.pathTasksSolved ?? 0);
         if (!wasGoalMet && unitsNow >= settings.dailyGoal) {
           announce(
             `Code-Test „${saved.challengeTitle}“ bestanden und Tagesziel erreicht!`,
@@ -297,6 +324,35 @@ export function useAppStore() {
       }
 
       return saved;
+    },
+    [streakStats.isGoalMetToday, settings.dailyGoal, announce],
+  );
+
+  const recordPathActivity = useCallback(
+    async (units = 1): Promise<DailyActivity | null> => {
+      const safeUnits = Math.max(0, Math.round(units));
+      if (safeUnits === 0) {
+        return null;
+      }
+      const dateKey = getLocalDateKey(new Date());
+      const wasGoalMet = streakStats.isGoalMetToday;
+      const updatedActivity = await localRepository.incrementDailyActivity(dateKey, {
+        pathTasksSolved: safeUnits,
+      });
+
+      setDailyActivities((prev) => ({ ...prev, [dateKey]: updatedActivity }));
+
+      const unitsNow =
+        updatedActivity.cardsReviewed +
+        updatedActivity.testsPassed +
+        (updatedActivity.pathTasksSolved ?? 0);
+      if (!wasGoalMet && unitsNow >= settings.dailyGoal) {
+        announce(
+          `Tagesziel von ${settings.dailyGoal} Einheiten im Lernpfad erreicht! Deine Lernserie wächst weiter.`,
+        );
+      }
+
+      return updatedActivity;
     },
     [streakStats.isGoalMetToday, settings.dailyGoal, announce],
   );
@@ -330,7 +386,7 @@ export function useAppStore() {
       };
       const saved = await localRepository.saveSettings(next);
       setSettings(saved);
-      applyColorSchemeToDocument(saved.colorScheme);
+      setResolvedTheme(applyColorSchemeToDocument(saved.colorScheme));
       return saved;
     },
     [settings],
@@ -442,6 +498,7 @@ export function useAppStore() {
     testAttempts,
     dailyActivities,
     settings,
+    resolvedTheme,
     streakStats,
     rankByLanguage,
     dueCountByLanguage,
@@ -456,6 +513,7 @@ export function useAppStore() {
     clearStudioOverride: useCallback(() => setStudioOverride(null), []),
     rateCard,
     recordTestAttempt,
+    recordPathActivity,
     saveCard,
     deleteCard,
     updateSettings,

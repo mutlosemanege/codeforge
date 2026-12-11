@@ -1,0 +1,164 @@
+{
+  "id": "html-16",
+  "unitId": "html-u4",
+  "courseId": "html",
+  "order": 3,
+  "title": "Formulare mit form, label und input",
+  "subtitle": "Eingabefelder sauber beschriften und miteinander verknüpfen",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:forms"
+  ],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "html-16-s1",
+      "heading": "Eingabefelder richtig verknüpfen",
+      "bodyMarkdown": "Wenn Besucherinnen ihren Namen oder ihre E-Mail-Adresse eingeben sollen, brauchst du ein `<form>`-Element. Darin gehören immer zwei Bausteine zusammen:\n\n1. `<label for=\"feld-id\">`: die sichtbare Beschriftung\n2. `<input id=\"feld-id\" type=\"text\" />`: das eigentliche Eingabefeld (selbstschließend, ohne `</input>`)\n\nWenn `for` am `<label>` und `id` am `<input>` exakt übereinstimmen, fokussiert ein Klick auf das Label direkt das Feld – und Screenreader lesen die Beschriftung zuverlässig vor!",
+      "codeExample": {
+        "language": "html",
+        "code": "<form>\n  <label for=\"email\">E-Mail-Adresse</label>\n  <input id=\"email\" type=\"email\" placeholder=\"name@beispiel.de\" />\n  <button type=\"submit\">Anmelden</button>\n</form>",
+        "caption": "for=\"email\" und id=\"email\" verbinden Label und Eingabefeld."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Das `type`-Attribut hilft auch auf dem Handy: `type=\"email\"` zeigt direkt das `@`-Zeichen auf der Tastatur an!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-16-t1",
+      "type": "fill-blank",
+      "title": "Label und Input verknüpfen",
+      "prompt": "Verknüpfe das `<label>` über `for` mit dem `<input>` für den Benutzernamen.",
+      "conceptTag": "html:forms",
+      "hints": [
+        "Am `<label>` heißt das Verknüpfungsattribut `for`.",
+        "Der Wert von `for` muss genauso lauten wie die `id` des `<input>` (`vorname`)."
+      ],
+      "explanation": "Exakt! Durch `for=\"vorname\"` und `id=\"vorname\"` gehören Label und Input fest zusammen.",
+      "xpReward": 10,
+      "language": "html",
+      "codeTemplate": "<label {{labelAttr}}=\"vorname\">Vorname</label>\n<input id=\"{{inputId}}\" type=\"text\" />",
+      "blanks": [
+        {
+          "id": "labelAttr",
+          "acceptedAnswers": [
+            "for"
+          ],
+          "placeholder": "Attribut",
+          "caseSensitive": false
+        },
+        {
+          "id": "inputId",
+          "acceptedAnswers": [
+            "vorname"
+          ],
+          "placeholder": "id-Wert",
+          "caseSensitive": true
+        }
+      ]
+    },
+    {
+      "id": "html-16-t2",
+      "type": "debug",
+      "title": "Unverknüpftes Formularfeld reparieren",
+      "prompt": "Bei diesem Newsletter-Formular stimmen `for` und `id` nicht überein, und das E-Mail-Feld nutzt noch `type=\"text\"` statt `type=\"email\"`. Passe beides auf `id=\"mail\"` und `type=\"email\"` an.",
+      "conceptTag": "html:forms",
+      "bugDescription": "Das `<label>` zeigt auf `for=\"mail\"`, das `<input>` besitzt aber `id=\"email-feld\"` und `type=\"text\"`.",
+      "hints": [
+        "Ändere beim `<input>` das Attribut `id=\"email-feld\"` auf `id=\"mail\"`, damit es zu `for=\"mail\"` passt.",
+        "Setze außerdem `type=\"email\"` beim `<input>`."
+      ],
+      "explanation": "Prima gelöst! Jetzt öffnet ein Klick auf „E-Mail“ sofort das Feld, und der Browser weiß, dass hier eine E-Mail erwartet wird.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<form>\n  <label for=\"mail\">E-Mail</label>\n  <input id=\"email-feld\" type=\"text\" />\n  <button type=\"submit\">Abonnieren</button>\n</form>\n",
+        "styles.css": "form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 300px;\n}\ninput {\n  padding: 8px 10px;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n}\nbutton {\n  padding: 8px 12px;\n  border: none;\n  border-radius: 8px;\n  background-color: #0a84ff;\n  color: #ffffff;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<form>\n  <label for=\"mail\">E-Mail</label>\n  <input id=\"mail\" type=\"email\" />\n  <button type=\"submit\">Abonnieren</button>\n</form>\n",
+        "styles.css": "form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 300px;\n}\ninput {\n  padding: 8px 10px;\n  border: 1px solid #cbd5e1;\n  border-radius: 8px;\n}\nbutton {\n  padding: 8px 12px;\n  border: none;\n  border-radius: 8px;\n  background-color: #0a84ff;\n  color: #ffffff;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-attribute",
+          "selector": "input",
+          "attribute": "id",
+          "expected": "mail",
+          "description": "Input besitzt id=\"mail\" passend zu for=\"mail\"",
+          "failureHint": "Ändere `id` des `<input>`-Elements auf `mail`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-attribute",
+          "selector": "input",
+          "attribute": "type",
+          "expected": "email",
+          "description": "Input nutzt type=\"email\"",
+          "failureHint": "Setze `type=\"email\"` am `<input>`-Element."
+        }
+      ]
+    },
+    {
+      "id": "html-16-t3",
+      "type": "code-write",
+      "title": "Kleines Anmeldeformular schreiben",
+      "prompt": "Schreibe in `index.html` ein `<form>` mit:\n- `<label for=\"name\">Name</label>` und `<input id=\"name\" type=\"text\" required />`\n- `<button type=\"submit\">Absenden</button>`",
+      "conceptTag": "html:forms",
+      "hints": [
+        "Umschließe alle Felder mit `<form>...</form>`.",
+        "Achte darauf, dass `for=\"name\"` und `id=\"name\"` genau übereinstimmen."
+      ],
+      "explanation": "Klasse! Mit `<form>`, verknüpftem `<label>` + `<input>` und `<button type=\"submit\">` hast du das Fundament jedes Web-Formulars gemeistert.",
+      "xpReward": 10,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<!-- Schreibe hier dein <form> mit Label, Input und Submit-Button -->\n",
+        "styles.css": "form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 280px;\n}\ninput, button {\n  padding: 8px 12px;\n  border-radius: 8px;\n  font: inherit;\n}\ninput { border: 1px solid #cbd5e1; }\nbutton { border: none; background-color: #c24d2c; color: #ffffff; cursor: pointer; }\n"
+      },
+      "solutionFiles": {
+        "index.html": "<form>\n  <label for=\"name\">Name</label>\n  <input id=\"name\" type=\"text\" required />\n  <button type=\"submit\">Absenden</button>\n</form>\n",
+        "styles.css": "form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 280px;\n}\ninput, button {\n  padding: 8px 12px;\n  border-radius: 8px;\n  font: inherit;\n}\ninput { border: 1px solid #cbd5e1; }\nbutton { border: none; background-color: #c24d2c; color: #ffffff; cursor: pointer; }\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "form label[for='name']",
+          "minCount": 1,
+          "description": "<label for=\"name\"> ist im Formular vorhanden",
+          "failureHint": "Füge `<label for=\"name\">Name</label>` innerhalb von `<form>` ein."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-exists",
+          "selector": "form input#name[type='text']",
+          "minCount": 1,
+          "description": "<input id=\"name\" type=\"text\"> ist vorhanden",
+          "failureHint": "Ergänze `<input id=\"name\" type=\"text\" required />`."
+        },
+        {
+          "id": "a3",
+          "kind": "dom-text-contains",
+          "selector": "form button[type='submit']",
+          "expected": "Absenden",
+          "description": "<button type=\"submit\">Absenden</button> ist vorhanden",
+          "failureHint": "Schließe das Formular mit `<button type=\"submit\">Absenden</button>` ab."
+        }
+      ]
+    }
+  ],
+  "summary": "Formulare nutzen `<form>`, verknüpfte `<label for=\"...\">` + `<input id=\"...\" />` und einen `<button type=\"submit\">`."
+}

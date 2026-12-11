@@ -1,0 +1,129 @@
+{
+  "id": "ts-14-arrow-functions",
+  "unitId": "ts-u4",
+  "courseId": "typescript",
+  "order": 2,
+  "title": "Arrow Functions & Standardparameter",
+  "subtitle": "Kompakte Pfeil-Funktionen und optionale Vorgabewerte nutzen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:arrow-functions"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-14-sec-1",
+      "heading": "Die kurze Schreibweise mit =>",
+      "bodyMarkdown": "Neben `function name(...)` siehst du in TypeScript sehr oft **Arrow Functions** (*Pfeilfunktionen*). Dabei speicherst du die Funktion in einer `const`-Variable und trennst Parameter und Körper mit `=>`.\n\nBesteht der Funktionskörper nur aus einer einzigen Rückgabe, darfst du `{ return ... }` sogar komplett weglassen!",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const quadrat = (x: number): number => x * x;\nconsole.log(quadrat(6)); // 36",
+        "caption": "Ohne geschweifte Klammern wird `x * x` automatisch zurückgegeben."
+      }
+    },
+    {
+      "id": "ts-14-sec-2",
+      "heading": "Standardparameter mit = festlegen",
+      "bodyMarkdown": "Wenn ein Parameter beim Aufruf oft denselben Wert hat, gibst du ihm direkt hinter seinem Typ einen **Standardwert** mit `=`. Wird beim Aufruf kein Argument übergeben, greift automatisch dieser Standardwert.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const gruss = (name: string, anrede: string = \"Hallo\"): string => {\n  return `${anrede}, ${name}!`;\n};\n\nconsole.log(gruss(\"Lea\"));         // Hallo, Lea!\nconsole.log(gruss(\"Lea\", \"Moin\")); // Moin, Lea!",
+        "caption": "Ohne zweites Argument wird automatisch \"Hallo\" eingesetzt."
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "Arrow Functions kennst du übrigens schon von `.filter((n) => n >= 10)` – genau solche kompakten Pfeilfunktionen übergibt man an Array-Methoden und Event-Listener!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-14-task-1",
+      "type": "predict-output",
+      "title": "Arrow Function mit Standardparameter verfolgen",
+      "prompt": "Was geben die beiden `console.log`-Aufrufe nacheinander aus?",
+      "conceptTag": "ts:arrow-functions",
+      "language": "typescript",
+      "code": "const versand = (betrag: number, gebuehr: number = 5): number => betrag + gebuehr;\n\nconsole.log(versand(20));\nconsole.log(versand(20, 0));",
+      "expectedOutput": "25\n20",
+      "hints": [
+        "Beim ersten Aufruf fehlt `gebuehr` – also gilt der Standardwert `5`.",
+        "Beim zweiten Aufruf wird explizit `0` übergeben."
+      ],
+      "explanation": "`versand(20)` nutzt `gebuehr = 5` (ergibt `25`), während `versand(20, 0)` den übergebenen Wert `0` verwendet (ergibt `20`)."
+    },
+    {
+      "id": "ts-14-task-2",
+      "type": "fill-blank",
+      "title": "Pfeil und Standardparameter ergänzen",
+      "prompt": "Vervollständige die Arrow Function `rabattPreis`, sodass `rabatt` standardmäßig `0` ist.",
+      "conceptTag": "ts:arrow-functions",
+      "language": "typescript",
+      "codeTemplate": "const rabattPreis = (preis: number, rabatt: number {{defVal}}) {{arrow}} preis - rabatt;",
+      "blanks": [
+        {
+          "id": "defVal",
+          "acceptedAnswers": ["= 0", "=0"],
+          "placeholder": "= ...",
+          "caseSensitive": true
+        },
+        {
+          "id": "arrow",
+          "acceptedAnswers": ["=>"],
+          "placeholder": "=>",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "Standardwerte schreibst du mit `= 0` hinter den Parametertyp.",
+        "Eine Arrow Function braucht immer den Pfeil `=>`."
+      ],
+      "explanation": "Mit `rabatt: number = 0` und `=>` entsteht eine super kompakte, sichere Funktion."
+    },
+    {
+      "id": "ts-14-task-3",
+      "type": "code-extend",
+      "title": "Bruttopreis-Arrow-Function mit Standard-Steuersatz",
+      "prompt": "Erweitere `bruttoPreis` in `main.ts` so, dass `steuer: number = 0.19` als Standardparameter gilt und `netto * (1 + steuer)` per Arrow Function (`=>`) zurückgegeben wird. Gib anschließend `bruttoPreis(100)` und `bruttoPreis(100, 0.07)` in der Konsole aus.",
+      "conceptTag": "ts:arrow-functions",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "// Wandle in eine Arrow Function mit Standardparameter steuer: number = 0.19 um\nconst bruttoPreis = (netto: number, steuer: number): number => {\n  return netto * (1 + steuer);\n};\n\nconsole.log(bruttoPreis(100, 0.19));\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const bruttoPreis = (netto: number, steuer: number = 0.19): number => netto * (1 + steuer);\n\nconsole.log(bruttoPreis(100));\nconsole.log(bruttoPreis(100, 0.07));\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts14-default",
+          "description": "bruttoPreis(100) nutzt Standard-Steuersatz 0.19 und liefert 119",
+          "kind": "expression-equals",
+          "expression": "Math.round(bruttoPreis(100))",
+          "expected": 119,
+          "failureHint": "Setze `steuer: number = 0.19` als Standardparameter."
+        },
+        {
+          "id": "a-ts14-custom",
+          "description": "bruttoPreis(100, 0.07) liefert 107",
+          "kind": "expression-equals",
+          "expression": "Math.round(bruttoPreis(100, 0.07))",
+          "expected": 107,
+          "failureHint": "Berechne `netto * (1 + steuer)`."
+        },
+        {
+          "id": "a-ts14-out",
+          "description": "Gibt 119 und 107 in der Konsole aus",
+          "kind": "stdout-contains",
+          "expected": "107",
+          "failureHint": "Gib sowohl `bruttoPreis(100)` als auch `bruttoPreis(100, 0.07)` aus."
+        }
+      ],
+      "hints": [
+        "Schreibe `(netto: number, steuer: number = 0.19): number => ...`.",
+        "Ergänze zwei `console.log`-Zeilen für `bruttoPreis(100)` und `bruttoPreis(100, 0.07)`."
+      ],
+      "explanation": "Mit Standardparametern bleiben Funktionsaufrufe kurz und flexibel zugleich."
+    }
+  ],
+  "summary": "Arrow Functions (`=>`) schreiben Funktionen kompakt; Standardparameter (`= wert`) machen Argumente optional."
+}

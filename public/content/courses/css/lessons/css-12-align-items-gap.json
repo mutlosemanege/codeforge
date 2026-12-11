@@ -1,0 +1,160 @@
+{
+  "id": "css-12-align-items-gap",
+  "unitId": "css-u3",
+  "courseId": "css",
+  "order": 3,
+  "title": "Querachse ausrichten & Lücken mit gap",
+  "subtitle": "Elemente sauber zentrieren mit align-items und gleichmäßige Abstände via gap setzen",
+  "estimatedMinutes": 4,
+  "conceptTags": ["css:align-items", "css:gap"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "css-12-sec-1",
+      "heading": "Höhenunterschiede ausgleichen mit align-items",
+      "bodyMarkdown": "Stehen ein großes Logo und ein kleiner Text nebeneinander, wirkt alles ruhiger, wenn beide **vertikal auf einer Linie** sitzen. Dafür ist `align-items` zuständig (die *Querachse*):\n- `align-items: center;` → zentriert Elemente vertikal auf der Querachse\n- `align-items: flex-start;` → richtet oben aus\n- `align-items: stretch;` → dehnt Elemente auf die volle Höhe (Standard)",
+      "codeExample": {
+        "language": "css",
+        "code": ".row {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}",
+        "caption": "Vertikal mittig ausgerichtet mit exakt 16px Luft zwischen jedem Element."
+      }
+    },
+    {
+      "id": "css-12-sec-2",
+      "heading": "Saubere Abstände mit gap",
+      "bodyMarkdown": "Statt jedem Kind umständlich `margin-right` zu geben (und beim letzten Kind wieder zu entfernen), schreibst du einfach `gap: 16px;` auf den Flex-Container. CSS setzt den Abstand dann **nur zwischen** den Elementen!",
+      "callout": {
+        "tone": "tip",
+        "text": "`gap` funktioniert sowohl in Flexbox als auch in CSS Grid – ein riesiger Zeitsparer."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "css-12-task-1",
+      "type": "multiple-choice",
+      "title": "Warum ist gap so praktisch?",
+      "prompt": "Welchen Vorteil hat `gap: 16px;` auf dem Flex-Container gegenüber `margin-right: 16px;` auf den Kindern?",
+      "conceptTag": "css:gap",
+      "options": [
+        {
+          "id": "opt-between",
+          "label": "gap fügt den Abstand nur zwischen benachbarten Kindern ein – niemals überflüssig am Außenrand",
+          "feedback": "Richtig! Mit `gap` klebt das letzte Element sauber am Rand, ohne dass du Extra-Regeln für `:last-child` brauchst."
+        },
+        {
+          "id": "opt-color",
+          "label": "gap färbt die Lücken automatisch weiß",
+          "feedback": "Wie bei `margin` bleibt der Zwischenraum durchsichtig und zeigt den Hintergrund des Containers."
+        },
+        {
+          "id": "opt-font",
+          "label": "gap vergrößert automatisch den Text",
+          "feedback": "Nicht ganz: `gap` steuert ausschließlich den Abstand zwischen Flex- oder Grid-Kindern."
+        }
+      ],
+      "correctOptionIds": ["opt-between"],
+      "allowMultiple": false,
+      "hints": [
+        "Überlege, was am rechten Rand nach dem allerletzten Element bei `margin-right` passieren würde."
+      ],
+      "explanation": "`gap` wirkt ausschließlich *zwischen* den Items, hält Ränder sauber und spart Extra-Selektoren."
+    },
+    {
+      "id": "css-12-task-2",
+      "type": "debug",
+      "title": "Schräge Zeile und fehlende Lücke reparieren",
+      "prompt": "In `.header-row` kleben Avatar und Name aneinander und sind oben statt mittig ausgerichtet. Ändere `align-items` auf `center` und ergänze `gap: 12px;`.",
+      "conceptTag": "css:align-items",
+      "language": "css",
+      "bugDescription": "Die Elemente stehen oben (`flex-start`) und ohne Zwischenraum.",
+      "starterFiles": {
+        "index.html": "<div class=\"header-row\">\n  <div class=\"avatar\">JS</div>\n  <span>Jana Sommer · Webdesign</span>\n</div>",
+        "styles.css": ".header-row {\n  display: flex;\n  align-items: flex-start;\n  background-color: #ececee;\n  padding: 16px;\n}\n\n.avatar {\n  padding: 16px;\n  background-color: #0a84ff;\n  color: #ffffff;\n  border-radius: 12px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"header-row\">\n  <div class=\"avatar\">JS</div>\n  <span>Jana Sommer · Webdesign</span>\n</div>",
+        "styles.css": ".header-row {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  background-color: #ececee;\n  padding: 16px;\n}\n\n.avatar {\n  padding: 16px;\n  background-color: #0a84ff;\n  color: #ffffff;\n  border-radius: 12px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-row-align",
+          "description": ".header-row richtet Elemente vertikal mittig aus (align-items: center)",
+          "kind": "css-computed-style",
+          "selector": ".header-row",
+          "property": "align-items",
+          "expected": "center",
+          "failureHint": "Ändere `align-items: flex-start;` zu `align-items: center;`."
+        },
+        {
+          "id": "a-row-gap",
+          "description": ".header-row hat gap: 12px",
+          "kind": "css-computed-style",
+          "selector": ".header-row",
+          "property": "gap",
+          "expected": "12px",
+          "failureHint": "Ergänze `gap: 12px;` in `.header-row`."
+        }
+      ],
+      "hints": [
+        "Ersetze `flex-start` durch `center`.",
+        "Schreibe `gap: 12px;` in `.header-row`."
+      ],
+      "explanation": "Jetzt steht der Name exakt auf Höhe der Avatar-Mitte und hält angenehme `12px` Abstand."
+    },
+    {
+      "id": "css-12-task-3",
+      "type": "code-write",
+      "title": "Badge-Leiste perfekt ausrichten",
+      "prompt": "Gestalte `.badge-row` als Flex-Container (`display: flex;`) mit vertikaler Zentrierung (`align-items: center;`) und `16px` Abstand (`gap: 16px;`).",
+      "conceptTag": "css:gap",
+      "language": "css",
+      "starterFiles": {
+        "index.html": "<div class=\"badge-row\">\n  <span class=\"tag\">HTML</span>\n  <span class=\"tag\">CSS</span>\n  <span class=\"tag\">Flexbox</span>\n</div>",
+        "styles.css": ".badge-row {\n  \n}\n\n.tag {\n  background-color: #0a84ff;\n  color: #ffffff;\n  padding: 6px 12px;\n  border-radius: 8px;\n}"
+      },
+      "solutionFiles": {
+        "index.html": "<div class=\"badge-row\">\n  <span class=\"tag\">HTML</span>\n  <span class=\"tag\">CSS</span>\n  <span class=\"tag\">Flexbox</span>\n</div>",
+        "styles.css": ".badge-row {\n  display: flex;\n  align-items: center;\n  gap: 16px;\n}\n\n.tag {\n  background-color: #0a84ff;\n  color: #ffffff;\n  padding: 6px 12px;\n  border-radius: 8px;\n}"
+      },
+      "editableFiles": ["styles.css"],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a-badge-flex",
+          "description": ".badge-row hat display: flex",
+          "kind": "css-computed-style",
+          "selector": ".badge-row",
+          "property": "display",
+          "expected": "flex",
+          "failureHint": "Aktiviere Flexbox mit `display: flex;` auf `.badge-row`."
+        },
+        {
+          "id": "a-badge-align",
+          "description": ".badge-row hat align-items: center",
+          "kind": "css-computed-style",
+          "selector": ".badge-row",
+          "property": "align-items",
+          "expected": "center",
+          "failureHint": "Ergänze `align-items: center;`."
+        },
+        {
+          "id": "a-badge-gap",
+          "description": ".badge-row hat gap: 16px",
+          "kind": "css-computed-style",
+          "selector": ".badge-row",
+          "property": "gap",
+          "expected": "16px",
+          "failureHint": "Ergänze `gap: 16px;`."
+        }
+      ],
+      "hints": [
+        "Alle drei Eigenschaften kommen direkt in die Regel `.badge-row { ... }`."
+      ],
+      "explanation": "Die Kombination aus `display: flex`, `align-items: center` und `gap` ist das Schweizer Taschenmesser für saubere UI-Zeilen."
+    }
+  ],
+  "summary": "`align-items: center;` zentriert Flex-Items auf der Querachse, und `gap` sorgt für gleichmäßige Lücken zwischen ihnen."
+}

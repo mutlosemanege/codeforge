@@ -1,0 +1,137 @@
+{
+  "id": "ts-13-funktionen",
+  "unitId": "ts-u4",
+  "courseId": "typescript",
+  "order": 1,
+  "title": "Funktionen mit Parametern & Rückgabewert",
+  "subtitle": "Code in wiederverwendbare Bausteine mit klaren Ein- und Ausgaben verpacken",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:functions"],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "ts-13-sec-1",
+      "heading": "Eingabe rein, Ergebnis raus",
+      "bodyMarkdown": "Eine **Funktion** ist ein wiederverwendbares Rezept. In TypeScript gibst du genau an, welchen Typ jeder **Parameter** (Eingabe) hat und welchen Typ die Funktion per `return` zurückliefert (Rückgabetyp):",
+      "codeExample": {
+        "language": "typescript",
+        "code": "function addiere(a: number, b: number): number {\n  return a + b;\n}\n\nconst summe: number = addiere(7, 5);\nconsole.log(summe); // 12",
+        "caption": "a und b sind `number`, und nach `: number` hinter der Klammer folgt der Rückgabetyp."
+      }
+    },
+    {
+      "id": "ts-13-sec-2",
+      "heading": "return ist nicht dasselbe wie console.log",
+      "bodyMarkdown": "`console.log(...)` zeigt nur etwas für Menschen in der Konsole an. Erst **`return ...`** gibt den Wert tatsächlich an den Aufrufer zurück, sodass du mit ihm weiterrechnen oder ihn in einer Variable speichern kannst.",
+      "callout": {
+        "tone": "warning",
+        "text": "Sobald `return` ausgeführt wird, endet die Funktion sofort – Zeilen danach innerhalb derselben Funktion laufen nicht mehr."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-13-task-1",
+      "type": "parsons",
+      "title": "Typisierte Funktion zusammensetzen",
+      "prompt": "Bringe die Bausteine in die richtige Reihenfolge, um eine Funktion `verdoppeln` mit Rückgabewert zu bauen und aufzurufen. Ein Baustein vergisst das `return`.",
+      "conceptTag": "ts:functions",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "function verdoppeln(wert: number): number {", "indentLevel": 0 },
+        { "id": "b2", "code": "  return wert * 2;", "indentLevel": 1 },
+        { "id": "b3", "code": "}", "indentLevel": 0 },
+        { "id": "b4", "code": "console.log(verdoppeln(9));", "indentLevel": 0 },
+        { "id": "b-dist", "code": "  wert * 2;", "indentLevel": 1, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4"],
+      "hints": [
+        "Ohne `return` gibt die Funktion nichts zurück (`undefined`).",
+        "Die Funktion wird zuerst definiert (`{ ... }`) und danach mit `verdoppeln(9)` aufgerufen."
+      ],
+      "explanation": "Mit `return wert * 2;` liefert `verdoppeln(9)` sauber den Wert `18` zurück."
+    },
+    {
+      "id": "ts-13-task-2",
+      "type": "fill-blank",
+      "title": "Parameter- und Rückgabetyp ergänzen",
+      "prompt": "Ergänze den Typ des Parameters `name`, den Rückgabetyp der Funktion sowie das Schlüsselwort für die Rückgabe.",
+      "conceptTag": "ts:functions",
+      "language": "typescript",
+      "codeTemplate": "function begruesse(name: {{paramType}}): {{returnType}} {\n  {{retKw}} `Hallo ${name}!`;\n}",
+      "blanks": [
+        {
+          "id": "paramType",
+          "acceptedAnswers": ["string"],
+          "placeholder": "Typ",
+          "caseSensitive": true
+        },
+        {
+          "id": "returnType",
+          "acceptedAnswers": ["string"],
+          "placeholder": "Typ",
+          "caseSensitive": true
+        },
+        {
+          "id": "retKw",
+          "acceptedAnswers": ["return"],
+          "placeholder": "Schlüsselwort",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "`name` ist ein Text (`string`) und die Rückgabe `` `Hallo ${name}!` `` ebenfalls.",
+        "Werte gibst du mit `return` aus einer Funktion zurück."
+      ],
+      "explanation": "`begruesse(name: string): string` garantiert sowohl bei der Eingabe als auch bei der Ausgabe einen `string`."
+    },
+    {
+      "id": "ts-13-task-3",
+      "type": "code-write",
+      "title": "Flächen-Funktion programmieren",
+      "prompt": "Schreibe eine Funktion `rechteckFlaeche(breite: number, hoehe: number): number`, die `breite * hoehe` zurückgibt (`return`). Rufe danach `console.log(rechteckFlaeche(4, 5));` auf.",
+      "conceptTag": "ts:functions",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "// Definiere function rechteckFlaeche(breite: number, hoehe: number): number\n\n// Gib rechteckFlaeche(4, 5) per console.log aus\n"
+      },
+      "solutionFiles": {
+        "main.ts": "function rechteckFlaeche(breite: number, hoehe: number): number {\n  return breite * hoehe;\n}\n\nconsole.log(rechteckFlaeche(4, 5));\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts13-call-4-5",
+          "description": "rechteckFlaeche(4, 5) gibt 20 zurück",
+          "kind": "expression-equals",
+          "expression": "rechteckFlaeche(4, 5)",
+          "expected": 20,
+          "failureHint": "Stelle sicher, dass `rechteckFlaeche(breite, hoehe)` `breite * hoehe` per `return` zurückgibt."
+        },
+        {
+          "id": "a-ts13-call-3-7",
+          "description": "rechteckFlaeche(3, 7) gibt 21 zurück",
+          "kind": "expression-equals",
+          "expression": "rechteckFlaeche(3, 7)",
+          "expected": 21,
+          "failureHint": "Rechne allgemein mit den Parametern `breite * hoehe`, nicht mit festen Zahlen."
+        },
+        {
+          "id": "a-ts13-out",
+          "description": "Gibt 20 in der Konsole aus",
+          "kind": "stdout-contains",
+          "expected": "20",
+          "failureHint": "Rufe `console.log(rechteckFlaeche(4, 5));` auf."
+        }
+      ],
+      "hints": [
+        "Beginne mit `function rechteckFlaeche(breite: number, hoehe: number): number {`.",
+        "Schreibe in den Funktionskörper `return breite * hoehe;`."
+      ],
+      "explanation": "Top! Deine Funktion funktioniert für beliebige Maße und ist durch Typen perfekt abgesichert."
+    }
+  ],
+  "summary": "Funktionen definieren mit `(param: Typ): Rueckgabetyp` klare Verträge und liefern ihr Ergebnis per `return` zurück."
+}

@@ -1,0 +1,132 @@
+{
+  "id": "ts-02-const-let",
+  "unitId": "ts-u1",
+  "courseId": "typescript",
+  "order": 2,
+  "title": "Variablen mit const und let",
+  "subtitle": "Werte unter einem Namen merken und gezielt verändern",
+  "estimatedMinutes": 4,
+  "conceptTags": ["ts:const-let"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "ts-02-sec-1",
+      "heading": "Feste Werte mit const, veränderbare mit let",
+      "bodyMarkdown": "Eine **Variable** ist wie eine beschriftete Box, in der du einen Wert aufbewahrst. In TypeScript gibt es zwei wichtige Schlüsselwörter dafür:\n\n- **`const`** (*Konstante*): Der Wert bleibt fest und darf **nicht** neu zugewiesen werden. Das ist im Alltag dein Standard!\n- **`let`**: Den Wert kannst du später **überschreiben**, zum Beispiel bei einem Punktestand oder Zähler.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const appName = \"CodePfad\";\nlet punkte = 10;\npunkte = 25;\nconsole.log(appName, punkte);",
+        "caption": "appName bleibt gleich (const), punkte wächst von 10 auf 25 (let)."
+      }
+    },
+    {
+      "id": "ts-02-sec-2",
+      "heading": "Beim Ändern kein zweites let schreiben",
+      "bodyMarkdown": "Wenn du einer `let`-Variable einen neuen Wert gibst, schreibst du nur noch den Variablennamen – **ohne** noch einmal `let` davorzusetzen.",
+      "callout": {
+        "tone": "note",
+        "text": "Faustregel: Starte immer mit `const`. Erst wenn du merkst, dass sich der Wert später ändert, wechselst du auf `let`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-02-task-1",
+      "type": "multiple-choice",
+      "title": "const oder let wählen",
+      "prompt": "Du möchtest das Geburtsjahr einer Nutzerin speichern (ändert sich nie) und die aktuelle Anzahl an Versuchen (wird hochgezählt). Was passt am besten?",
+      "conceptTag": "ts:const-let",
+      "options": [
+        {
+          "id": "opt-both",
+          "label": "`const` für das Geburtsjahr und `let` für die Versuche",
+          "feedback": "Volltreffer! Feste Werte bekommen `const`, veränderbare Zähler bekommen `let`."
+        },
+        {
+          "id": "opt-all-const",
+          "label": "Beides mit `const`, weil TypeScript sonst meckert",
+          "feedback": "Das Geburtsjahr passt mit `const`, aber die Versuche müssen sich ja ändern dürfen – dafür brauchst du `let`."
+        },
+        {
+          "id": "opt-var",
+          "label": "Für beides `const`, und zum Hochzählen erneut `const` davor",
+          "feedback": "Eine Variable darf im selben Bereich nicht zweimal mit `const` angelegt werden, und `const`-Werte lassen sich nicht neu zuweisen."
+        }
+      ],
+      "correctOptionIds": ["opt-both"],
+      "allowMultiple": false,
+      "hints": [
+        "Frage dich bei jedem Wert: Wird ihm später mit `=` ein neuer Wert zugewiesen?"
+      ],
+      "explanation": "`const` schützt vor versehentlichem Überschreiben; `let` erlaubt gezielte Änderungen."
+    },
+    {
+      "id": "ts-02-task-2",
+      "type": "fill-blank",
+      "title": "Variablen passend deklarieren",
+      "prompt": "Ergänze `const` und `let` an den richtigen Stellen.",
+      "conceptTag": "ts:const-let",
+      "language": "typescript",
+      "codeTemplate": "{{fixed}} stadt = \"Hamburg\";\n{{mutable}} temperatur = 18;\ntemperatur = 21;\nconsole.log(stadt, temperatur);",
+      "blanks": [
+        {
+          "id": "fixed",
+          "acceptedAnswers": ["const"],
+          "placeholder": "const / let",
+          "caseSensitive": true
+        },
+        {
+          "id": "mutable",
+          "acceptedAnswers": ["let"],
+          "placeholder": "const / let",
+          "caseSensitive": true
+        }
+      ],
+      "hints": [
+        "`stadt` wird nicht mehr geändert.",
+        "`temperatur` bekommt in Zeile 3 einen neuen Wert (`21`)."
+      ],
+      "explanation": "`stadt` bleibt fest (`const`), während `temperatur` später überschrieben wird (`let`)."
+    },
+    {
+      "id": "ts-02-task-3",
+      "type": "debug",
+      "title": "Fehlerhafte Zuweisung reparieren",
+      "prompt": "In `main.ts` soll `level` von `1` auf `2` erhöht und ausgegeben werden. Warum blockiert TypeScript hier? Behebe den Fehler!",
+      "conceptTag": "ts:const-let",
+      "language": "typescript",
+      "bugDescription": "`level` wird neu zugewiesen, wurde aber mit `const` statt `let` erstellt.",
+      "starterFiles": {
+        "main.ts": "const level = 1;\nlevel = 2;\nconsole.log(level);\n"
+      },
+      "solutionFiles": {
+        "main.ts": "let level = 1;\nlevel = 2;\nconsole.log(level);\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts02-let",
+          "description": "Nutzt let für die veränderbare Variable level",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "\\blet\\s+level\\b",
+          "failureHint": "Ändere `const level = 1;` zu `let level = 1;`."
+        },
+        {
+          "id": "a-ts02-out",
+          "description": "Gibt den aktualisierten Wert 2 in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "2",
+          "trim": true,
+          "failureHint": "Sorge dafür, dass am Ende `2` in der Konsole erscheint."
+        }
+      ],
+      "hints": [
+        "Schau dir die erste Zeile an: Mit `const` darf `level` nicht neu gesetzt werden."
+      ],
+      "explanation": "Sobald eine Variable einen neuen Wert bekommen soll, nutzt du `let` statt `const`."
+    }
+  ],
+  "summary": "Mit `const` legst du feste Werte an, mit `let` Werte, die sich später verändern dürfen."
+}

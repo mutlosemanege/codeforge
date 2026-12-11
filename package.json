@@ -1,31 +1,44 @@
 {
-  "name": "codeforge-app",
+  "name": "codeforge",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "CodeForge – Kombinierte Lern-App mit Duolingo-Lernpfad, Spaced-Repetition-Karteikarten, Live-Code-Tests und 5-Sprachen-Playground",
   "scripts": {
     "predev": "node scripts/build-sandbox-react.mjs",
     "dev": "vite",
     "prebuild": "node scripts/build-sandbox-react.mjs",
-    "build": "tsc -b && vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "idb": "^8.0.2",
     "lucide-react": "^0.511.0",
+    "monaco-editor": "^0.52.2",
     "prism-react-renderer": "^2.4.1",
+    "pyodide": "^314.0.8",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "sql.js": "^1.17.0",
     "sucrase": "^3.35.0",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^22.13.9",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
+    "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "^4.4.1",
     "jsdom": "^26.1.0",
+    "tailwindcss": "^4.0.9",
     "vite": "^6.3.5",
-    "vitest": "^3.1.3"
+    "vitest": "^3.2.7"
   }
 }

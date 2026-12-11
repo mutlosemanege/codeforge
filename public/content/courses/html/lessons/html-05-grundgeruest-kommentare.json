@@ -1,0 +1,142 @@
+{
+  "id": "html-05",
+  "unitId": "html-u1",
+  "courseId": "html",
+  "order": 5,
+  "title": "HTML-Grundgerüst und Kommentare",
+  "subtitle": "Der vollständige Rahmen einer Webseite und unsichtbare Notizen im Code",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:boilerplate",
+    "html:comments"
+  ],
+  "xpReward": 30,
+  "sections": [
+    {
+      "id": "html-05-s1",
+      "heading": "Das komplette Dokument-Gerüst",
+      "bodyMarkdown": "Im Playground darfst du oft direkt loslegen – eine vollständige HTML-Datei hat aber immer ein festes Grundgerüst:\n\n1. `<!DOCTYPE html>` sagt dem Browser, dass modernes HTML5 folgt.\n2. `<html lang=\"de\">` umschließt die ganze Seite und nennt die Sprache (`de` = Deutsch).\n3. `<head>` enthält Metadaten wie `<title>` (erscheint im Browser-Tab).\n4. `<body>` enthält alles, was Besucherinnen und Besucher **sichtbar** auf der Seite sehen.",
+      "codeExample": {
+        "language": "html",
+        "code": "<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <title>Meine Seite</title>\n</head>\n<body>\n  <!-- Das ist ein Kommentar nur für dich -->\n  <h1>Hallo!</h1>\n</body>\n</html>",
+        "caption": "Alles Sichtbare gehört in den <body>."
+      }
+    },
+    {
+      "id": "html-05-s2",
+      "heading": "Kommentare für Notizen",
+      "bodyMarkdown": "Mit `<!-- Notiz -->` schreibst du **Kommentare**. Der Browser zeigt sie auf der Webseite nicht an – sie helfen dir oder anderen beim Lesen des Codes.",
+      "callout": {
+        "tone": "tip",
+        "text": "Du kannst Kommentare auch nutzen, um eine Zeile vorübergehend auszublenden, ohne sie zu löschen."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-05-t1",
+      "type": "parsons",
+      "title": "Grundgerüst richtig zusammensetzen",
+      "prompt": "Bringe die Bausteine eines vollständigen HTML5-Dokuments in die richtige Reihenfolge.",
+      "conceptTag": "html:boilerplate",
+      "hints": [
+        "Ganz oben steht immer `<!DOCTYPE html>`, gefolgt von `<html lang=\"de\">`.",
+        "Zuerst kommt der `<head>`-Bereich mit dem Titel, erst danach der sichtbare `<body>`."
+      ],
+      "explanation": "Perfekt! `<!DOCTYPE html>` → `<html>` → `<head>` → `<body>` → `</html>` ist das feste Gerüst jeder Webseite.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "<head><title>Start</title></head>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b2",
+          "code": "<!DOCTYPE html>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b3",
+          "code": "</html>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b4",
+          "code": "<body><h1>Hallo</h1></body>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b5",
+          "code": "<html lang=\"de\">",
+          "indentLevel": 0
+        }
+      ],
+      "solutionOrder": [
+        "b2",
+        "b5",
+        "b1",
+        "b4",
+        "b3"
+      ]
+    },
+    {
+      "id": "html-05-t2",
+      "type": "predict-output",
+      "title": "Was zeigt die Seite an?",
+      "prompt": "Was siehst du im **sichtbaren Seitenbereich** (nicht im Browser-Tab), wenn der Browser dieses Dokument öffnet?",
+      "conceptTag": "html:comments",
+      "hints": [
+        "Der `<title>` steht im Browser-Tab, nicht im Seiteninhalt.",
+        "HTML-Kommentare mit `<!-- ... -->` werden vom Browser komplett ausgeblendet."
+      ],
+      "explanation": "Der `<title>` erscheint im Tab, und der Kommentar bleibt im Quelltext versteckt. Im Seitenbereich erscheint also nur `Willkommen!`.",
+      "xpReward": 10,
+      "language": "html",
+      "code": "<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n  <title>Startseite</title>\n</head>\n<body>\n  <!-- Überschrift folgt gleich -->\n  <h1>Willkommen!</h1>\n</body>\n</html>",
+      "options": [
+        "Willkommen!",
+        "Startseite und Willkommen!",
+        "Überschrift folgt gleich und Willkommen!",
+        "Alle drei Texte untereinander"
+      ],
+      "expectedOutput": "Willkommen!"
+    },
+    {
+      "id": "html-05-t3",
+      "type": "fill-blank",
+      "title": "Kommentar und Body ergänzen",
+      "prompt": "Schließe den HTML-Kommentar richtig ab und öffne den sichtbaren `<body>`-Bereich.",
+      "conceptTag": "html:comments",
+      "hints": [
+        "Ein HTML-Kommentar endet immer mit `-->`.",
+        "Der sichtbare Bereich heißt `<body>`."
+      ],
+      "explanation": "Geschafft! Du kennst jetzt das komplette Grundgerüst und kannst deine HTML-Dateien mit Kommentaren übersichtlich halten.",
+      "xpReward": 10,
+      "language": "html",
+      "codeTemplate": "<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n  <title>Steckbrief</title>\n</head>\n{{openBody}}\n  <!-- Hauptbereich beginnt hier {{endComment}}\n  <h1>Steckbrief</h1>\n</body>\n</html>",
+      "blanks": [
+        {
+          "id": "openBody",
+          "acceptedAnswers": [
+            "<body>"
+          ],
+          "placeholder": "<body>",
+          "caseSensitive": false
+        },
+        {
+          "id": "endComment",
+          "acceptedAnswers": [
+            "-->"
+          ],
+          "placeholder": "Kommentar-Ende",
+          "caseSensitive": true
+        }
+      ]
+    }
+  ],
+  "summary": "Jedes Dokument startet mit `<!DOCTYPE html>` und trennt Metadaten (`<head>`) vom sichtbaren Inhalt (`<body>`). Kommentare (`<!-- ... -->`) bleiben nur im Code sichtbar."
+}

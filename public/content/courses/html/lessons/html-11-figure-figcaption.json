@@ -1,0 +1,125 @@
+{
+  "id": "html-11",
+  "unitId": "html-u3",
+  "courseId": "html",
+  "order": 2,
+  "title": "Bildunterschriften mit figure und figcaption",
+  "subtitle": "Grafiken und sichtbare Beschreibungen sauber miteinander verbinden",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:figure"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-11-s1",
+      "heading": "Bild + Bildunterschrift als eine Einheit",
+      "bodyMarkdown": "Das `alt`-Attribut eines Bildes ist normalerweise unsichtbar. Wenn du unter einem Bild zusätzlich eine **sichtbare Bildunterschrift** anzeigen möchtest, verpackst du beides gemeinsam in `<figure>`:\n\n- `<figure>` bildet den gemeinsamen Rahmen für das Bild (oder ein Diagramm).\n- `<figcaption>` steht direkt darin (meist unter dem `<img>`) und enthält die sichtbare Unterschrift.",
+      "codeExample": {
+        "language": "html",
+        "code": "<figure>\n  <img\n    src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI4IiBmaWxsPSIjMGE4NGZmIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0NiIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMjYgMTA0YzQtMjAgMTgtMzAgMzQtMzBzMzAgMTAgMzQgMzAiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=\"\n    alt=\"Blaues Profil-Symbol\"\n    width=\"96\"\n  />\n  <figcaption>Mein neues Profil-Icon</figcaption>\n</figure>",
+        "caption": "So gehören Grafik und Bildunterschrift auch technisch zusammen."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "`<figcaption>` ersetzt nicht das `alt`-Attribut! Das `<img>` braucht trotzdem immer ein sinnvolles `alt`."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-11-t1",
+      "type": "parsons",
+      "title": "Figure-Block richtig ordnen",
+      "prompt": "Baue aus diesen Zeilen eine gültige Bildgruppe mit Bildunterschrift zusammen. Ein Baustein passt nicht hinein.",
+      "conceptTag": "html:figure",
+      "hints": [
+        "Außen stehen `<figure>` und `</figure>`.",
+        "Für die sichtbare Unterschrift heißt das Tag `<figcaption>`, nicht `<caption>`."
+      ],
+      "explanation": "Perfekt! `<figure>` hält das `<img>` und die `<figcaption>` als zusammengehörige Einheit zusammen.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "  <img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMiIgZmlsbD0iI2UwZjJmZSIvPjwvc3ZnPg==\" alt=\"Himmel\" width=\"120\" />",
+          "indentLevel": 1
+        },
+        {
+          "id": "b2",
+          "code": "  <caption>Sonniger Tag</caption>",
+          "indentLevel": 1,
+          "isDistractor": true
+        },
+        {
+          "id": "b3",
+          "code": "<figure>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b4",
+          "code": "</figure>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b5",
+          "code": "  <figcaption>Blick in die Berge</figcaption>",
+          "indentLevel": 1
+        }
+      ],
+      "solutionOrder": [
+        "b3",
+        "b1",
+        "b5",
+        "b4"
+      ]
+    },
+    {
+      "id": "html-11-t2",
+      "type": "code-extend",
+      "title": "Bild in figure verpacken und beschriften",
+      "prompt": "Umschließe das vorhandene `<img>`-Element in `index.html` mit `<figure>...</figure>` und füge darunter eine `<figcaption>` mit dem Text `Morgensonne in den Bergen` ein.",
+      "conceptTag": "html:figure",
+      "hints": [
+        "Setze `<figure>` vor das `<img>` und `</figure>` ganz ans Ende.",
+        "Schreibe zwischen `<img>` und `</figure>` die Zeile `<figcaption>Morgensonne in den Bergen</figcaption>`."
+      ],
+      "explanation": "Klasse! Durch `<figure>` und `<figcaption>` sieht deine Bildunterschrift direkt ordentlich aus und bleibt semantisch mit dem Bild verknüpft.",
+      "xpReward": 15,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<img\n  src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMiIgZmlsbD0iI2UwZjJmZSIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iMjQiIHI9IjEwIiBmaWxsPSIjZjU5ZTBiIi8+PHBhdGggZD0iTTEwIDcyIEw0NiAzMiBMNzYgNjIgTDkyIDQ2IEwxMTIgNzIgWiIgZmlsbD0iIzAyODRjNyIvPjwvc3ZnPg==\"\n  alt=\"Berge unter gelber Sonne\"\n  width=\"180\"\n/>\n",
+        "styles.css": "figure {\n  margin: 0;\n  padding: 12px;\n  border: 1px solid #e2e8f0;\n  border-radius: 12px;\n  display: inline-block;\n}\nfigcaption {\n  margin-top: 8px;\n  font-size: 0.9rem;\n  color: #475569;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<figure>\n  <img\n    src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iODAiIHJ4PSIxMiIgZmlsbD0iI2UwZjJmZSIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iMjQiIHI9IjEwIiBmaWxsPSIjZjU5ZTBiIi8+PHBhdGggZD0iTTEwIDcyIEw0NiAzMiBMNzYgNjIgTDkyIDQ2IEwxMTIgNzIgWiIgZmlsbD0iIzAyODRjNyIvPjwvc3ZnPg==\"\n    alt=\"Berge unter gelber Sonne\"\n    width=\"180\"\n  />\n  <figcaption>Morgensonne in den Bergen</figcaption>\n</figure>\n",
+        "styles.css": "figure {\n  margin: 0;\n  padding: 12px;\n  border: 1px solid #e2e8f0;\n  border-radius: 12px;\n  display: inline-block;\n}\nfigcaption {\n  margin-top: 8px;\n  font-size: 0.9rem;\n  color: #475569;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "figure > img",
+          "minCount": 1,
+          "description": "<img> liegt direkt innerhalb von <figure>",
+          "failureHint": "Umschließe das `<img>`-Tag mit `<figure>...</figure>`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-text-contains",
+          "selector": "figure > figcaption",
+          "expected": "Morgensonne in den Bergen",
+          "description": "<figcaption> zeigt die gewünschte Bildunterschrift",
+          "failureHint": "Füge `<figcaption>Morgensonne in den Bergen</figcaption>` innerhalb von `<figure>` hinzu."
+        }
+      ]
+    }
+  ],
+  "summary": "`<figure>` verknüpft ein `<img>` mit einer sichtbaren `<figcaption>`-Bildunterschrift – das `alt`-Attribut bleibt am Bild trotzdem Pflicht."
+}

@@ -1,0 +1,132 @@
+{
+  "id": "ts-12-array-methoden",
+  "unitId": "ts-u3",
+  "courseId": "typescript",
+  "order": 4,
+  "title": "Array-Methoden: .push, .filter & .map",
+  "subtitle": "Listen erweitern, gezielt aussieben und Werte umwandeln",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:array-methods"],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "ts-12-sec-1",
+      "heading": "Einträge anhängen mit .push()",
+      "bodyMarkdown": "Arrays bringen eingebaute Werkzeuge (Methoden) mit, die dir Schleifen oft komplett ersparen. Mit `.push(neuerWert)` hängst du ein neues Element ans Ende einer Liste an.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const punkte: number[] = [10, 20];\npunkte.push(30);\nconsole.log(punkte); // [10, 20, 30]",
+        "caption": "`.push(30)` verändert das bestehende Array direkt."
+      }
+    },
+    {
+      "id": "ts-12-sec-2",
+      "heading": "Filtern und Umwandeln ohne das Original zu zerstören",
+      "bodyMarkdown": "Anders als `.push` lassen `.filter` und `.map` das ursprüngliche Array unverändert und geben jeweils ein **neues Array** zurück:\n\n- **`.filter(x => bedingung)`**: Behält nur die Elemente, für die die Bedingung `true` ergibt.\n- **`.map(x => neuerWert)`**: Verwandelt jedes Element eins zu eins in einen neuen Wert.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const werte: number[] = [4, 12, 8, 20];\nconst grosse: number[] = werte.filter((n) => n >= 10);  // [12, 20]\nconst verdoppelt: number[] = grosse.map((n) => n * 2); // [24, 40]",
+        "caption": "Erst filtern, dann umwandeln – klar lesbar von links nach rechts."
+      },
+      "callout": {
+        "tone": "note",
+        "text": "Die kurze Schreibweise `(n) => n >= 10` ist eine kleine Mini-Funktion („nimm `n` und prüfe `n >= 10`“). In Einheit 4 lernst du sie ganz genau kennen!"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-12-task-1",
+      "type": "predict-output",
+      "title": "Ergebnis von .filter und .map vorhersagen",
+      "prompt": "Was gibt `console.log(ergebnis.join(\", \"));` am Ende aus?",
+      "conceptTag": "ts:array-methods",
+      "language": "typescript",
+      "code": "const zahlen: number[] = [3, 6, 9, 12];\nconst gefiltert: number[] = zahlen.filter((n) => n > 5);\nconst ergebnis: number[] = gefiltert.map((n) => n + 1);\nconsole.log(ergebnis.join(\", \"));",
+      "expectedOutput": "7, 10, 13",
+      "hints": [
+        "Welche Zahlen sind größer als `5`?",
+        "Zu jeder dieser Zahlen wird danach `1` addiert."
+      ],
+      "explanation": "`.filter` behält `6, 9, 12`, und `.map` macht daraus `7, 10, 13`."
+    },
+    {
+      "id": "ts-12-task-2",
+      "type": "multiple-choice",
+      "title": ".filter() und .map() auseinanderhalten",
+      "prompt": "Du hast eine Liste von Namen `[\"lea\", \"tom\", \"mia\"]` und willst jeden Namen in Großbuchstaben (`\"LEA\"`, `\"TOM\"`, `\"MIA\"`) umwandeln. Welche Methode passt?",
+      "conceptTag": "ts:array-methods",
+      "options": [
+        {
+          "id": "opt-map",
+          "label": ".map()",
+          "feedback": "Richtig! `.map()` wandelt jedes Element in einen neuen Wert um – die Anzahl der Elemente bleibt gleich."
+        },
+        {
+          "id": "opt-filter",
+          "label": ".filter()",
+          "feedback": "Fast, aber `.filter()` wählt nur aus, *welche* Elemente bleiben dürfen, und verändert die Werte selbst nicht."
+        },
+        {
+          "id": "opt-push",
+          "label": ".push()",
+          "feedback": "`.push()` hängt nur ein einzelnes neues Element ans Ende der Liste."
+        }
+      ],
+      "correctOptionIds": ["opt-map"],
+      "allowMultiple": false,
+      "hints": [
+        "Willst du Elemente aussortieren oder jedes einzelne Element umformen?"
+      ],
+      "explanation": "`.map()` bildet jedes Element auf ein neues Ergebnis ab; `.filter()` entscheidet, wer drin bleibt."
+    },
+    {
+      "id": "ts-12-task-3",
+      "type": "code-extend",
+      "title": "Zahlenliste ergänzen, filtern und verdoppeln",
+      "prompt": "In `main.ts` existiert `const zahlen: number[] = [4, 15, 7];`. Hänge zuerst `12` mit `.push(12)` an. Erstelle dann `const abZehn: number[] = zahlen.filter(...)` für alle Zahlen `>= 10` und `const doppelt: number[] = abZehn.map(...)` (jede Zahl mal `2`). Gib schließlich `doppelt.join(\", \")` in der Konsole aus.",
+      "conceptTag": "ts:array-methods",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "const zahlen: number[] = [4, 15, 7];\n// 1. 12 per .push anhängen\n// 2. abZehn mit .filter (>= 10) bilden\n// 3. doppelt mit .map (* 2) bilden und doppelt.join(\", \") ausgeben\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const zahlen: number[] = [4, 15, 7];\nzahlen.push(12);\nconst abZehn: number[] = zahlen.filter((n) => n >= 10);\nconst doppelt: number[] = abZehn.map((n) => n * 2);\nconsole.log(doppelt.join(\", \"));\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts12-push",
+          "description": "Nutzt .push(12) auf zahlen",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "zahlen\\.push\\(\\s*12\\s*\\)",
+          "failureHint": "Ergänze `zahlen.push(12);`."
+        },
+        {
+          "id": "a-ts12-filter",
+          "description": "Nutzt .filter(...) und .map(...)",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "\\.filter\\([\\s\\S]*\\.map\\(",
+          "failureHint": "Filtere zuerst mit `.filter(...)` und wandle das Ergebnis mit `.map(...)` um."
+        },
+        {
+          "id": "a-ts12-out",
+          "description": "Gibt \"30, 24\" in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "30, 24",
+          "trim": true,
+          "failureHint": "Aus `[4, 15, 7, 12]` bleiben `15` und `12`; verdoppelt ergibt das `30, 24`."
+        }
+      ],
+      "hints": [
+        "`zahlen.push(12);` fügt `12` hinten an `[4, 15, 7]` an.",
+        "`zahlen.filter((n) => n >= 10)` liefert `[15, 12]`, und `.map((n) => n * 2)` macht daraus `[30, 24]`."
+      ],
+      "explanation": "Klasse! Mit `.push`, `.filter` und `.map` verarbeitest du ganze Listen in wenigen, klaren Zeilen."
+    }
+  ],
+  "summary": "`.push()` hängt Elemente an; `.filter()` wählt passende Elemente aus und `.map()` formt jedes Element in ein neues um."
+}

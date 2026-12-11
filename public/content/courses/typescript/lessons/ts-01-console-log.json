@@ -1,0 +1,121 @@
+{
+  "id": "ts-01-console-log",
+  "unitId": "ts-u1",
+  "courseId": "typescript",
+  "order": 1,
+  "title": "Erste Ausgaben mit console.log",
+  "subtitle": "Mit deinem Programm sprechen und Text in der Konsole anzeigen",
+  "estimatedMinutes": 4,
+  "conceptTags": ["ts:console-log"],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "ts-01-sec-1",
+      "heading": "Was ist TypeScript eigentlich?",
+      "bodyMarkdown": "Mit **HTML** baust du das Gerüst einer Webseite und mit **CSS** das Design. **TypeScript** bringt Logik ins Spiel: Es ist im Kern **JavaScript** – ergänzt um klare **Typen**, die dich frühzeitig vor Flüchtigkeitsfehlern schützen.\n\nDein erster Werkzeugkasten ist `console.log(...)`. Damit schreibst du Nachrichten direkt in die Entwickler-Konsole, um zu sehen, was dein Code gerade tut.",
+      "codeExample": {
+        "language": "typescript",
+        "code": "console.log(\"Hallo CodePfad!\");\nconsole.log(2026);",
+        "caption": "Texte stehen immer in Anführungszeichen, Zahlen einfach ohne."
+      }
+    },
+    {
+      "id": "ts-01-sec-2",
+      "heading": "Texte, Anführungszeichen und Kommentare",
+      "bodyMarkdown": "Wenn du normalen Text ausgeben möchtest, setzt du ihn in **doppelte `\"...\"`** oder **einfache `'...'`** Anführungszeichen. Zeilen, die mit `//` beginnen, sind **Kommentare** für Menschen – der Computer überspringt sie beim Ausführen einfach.",
+      "callout": {
+        "tone": "tip",
+        "text": "Mit einem Semikolon `;` am Ende jeder Anweisung bleibt dein Code schön übersichtlich – genau wie du es schon von CSS kennst."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-01-task-1",
+      "type": "multiple-choice",
+      "title": "Wozu dient console.log?",
+      "prompt": "Du schreibst `console.log(\"Test\");` in deine Datei `main.ts`. Was passiert beim Ausführen?",
+      "conceptTag": "ts:console-log",
+      "options": [
+        {
+          "id": "opt-console",
+          "label": "Das Wort „Test“ erscheint als Ausgabe in der Konsole",
+          "feedback": "Genau richtig! `console.log(...)` druckt den Wert zwischen den Klammern in die Konsole."
+        },
+        {
+          "id": "opt-h1",
+          "label": "Auf der Webseite wird automatisch eine große <h1>-Überschrift erstellt",
+          "feedback": "Fast gedacht, aber `console.log` schreibt nur in die Entwickler-Konsole. Wie du HTML-Elemente veränderst, lernst du später in Einheit 5."
+        },
+        {
+          "id": "opt-comment",
+          "label": "Die Zeile wird wie ein Kommentar komplett ignoriert",
+          "feedback": "Ignoriert werden nur Zeilen mit `//`. `console.log(...)` ist ein aktiver Befehl."
+        }
+      ],
+      "correctOptionIds": ["opt-console"],
+      "allowMultiple": false,
+      "hints": [
+        "Das englische Wort „log“ bedeutet hier „protokollieren“ oder „anzeigen“."
+      ],
+      "explanation": "`console.log(...)` ist dein wichtigstes Werkzeug, um Werte sichtbar zu machen und Programme Schritt für Schritt zu prüfen."
+    },
+    {
+      "id": "ts-01-task-2",
+      "type": "predict-output",
+      "title": "Konsolenausgabe vorhersagen",
+      "prompt": "Schau dir dieses kleine Programm an. Was gibt es genau in der Konsole aus? (Zeilenumbrüche einfach untereinander schreiben.)",
+      "conceptTag": "ts:console-log",
+      "language": "typescript",
+      "code": "// Begrüßung ausgeben\nconsole.log(\"Los gehts\");\n// console.log(\"Pause\");\nconsole.log(\"Fertig\");",
+      "options": [
+        "Los gehts\nFertig",
+        "Los gehts\nPause\nFertig",
+        "// Begrüßung ausgeben\nLos gehts\nFertig"
+      ],
+      "expectedOutput": "Los gehts\nFertig",
+      "hints": [
+        "Achte auf das `//` vor der mittleren `console.log`-Zeile."
+      ],
+      "explanation": "Alle Zeilen mit `//` sind Kommentare und werden nicht ausgeführt – deshalb erscheinen nur `Los gehts` und `Fertig`."
+    },
+    {
+      "id": "ts-01-task-3",
+      "type": "code-write",
+      "title": "Deine ersten zwei Konsolenzeilen",
+      "prompt": "Schreibe in `main.ts` zwei `console.log`-Aufrufe: Gib zuerst `\"Hallo TypeScript\"` und danach `\"Start geglückt!\"` aus.",
+      "conceptTag": "ts:console-log",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "// Gib hier deine zwei Nachrichten mit console.log aus\n"
+      },
+      "solutionFiles": {
+        "main.ts": "console.log(\"Hallo TypeScript\");\nconsole.log(\"Start geglückt!\");\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts01-hello",
+          "description": "Gibt \"Hallo TypeScript\" in der Konsole aus",
+          "kind": "stdout-contains",
+          "expected": "Hallo TypeScript",
+          "failureHint": "Schreibe `console.log(\"Hallo TypeScript\");`."
+        },
+        {
+          "id": "a-ts01-start",
+          "description": "Gibt \"Start geglückt!\" in der Konsole aus",
+          "kind": "stdout-contains",
+          "expected": "Start geglückt!",
+          "failureHint": "Füge als zweite Zeile `console.log(\"Start geglückt!\");` hinzu."
+        }
+      ],
+      "hints": [
+        "Vergiss die Anführungszeichen rund um den Text nicht.",
+        "Jede Nachricht bekommt ihr eigenes `console.log(\"...\");`."
+      ],
+      "explanation": "Super! Deine ersten beiden TypeScript-Anweisungen laufen sauber in der Konsole."
+    }
+  ],
+  "summary": "Mit `console.log(...)` gibst du Texte und Zahlen in der Konsole aus; Zeilen mit `//` bleiben reine Notizen."
+}

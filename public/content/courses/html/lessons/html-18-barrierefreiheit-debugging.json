@@ -1,0 +1,144 @@
+{
+  "id": "html-18",
+  "unitId": "html-u4",
+  "courseId": "html",
+  "order": 5,
+  "title": "Barrierefreiheit und HTML-Debugging",
+  "subtitle": "Typische Fehler sicher aufspüren und Webseiten für alle nutzbar machen",
+  "estimatedMinutes": 5,
+  "conceptTags": [
+    "html:accessibility",
+    "html:debugging"
+  ],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "html-18-s1",
+      "heading": "Die häufigsten HTML-Stolpersteine erkennen",
+      "bodyMarkdown": "Browser versuchen zwar, kaputtes HTML irgendwie anzuzeigen – das führt aber oft zu kaputtem Layout oder unlesbaren Seiten im Screenreader. Prüfe deinen Code deshalb immer auf diese 4 Punkte:\n\n1. **Sprache gesetzt?** `<html lang=\"de\">` stellt sicher, dass Screenreader richtig deutsch vorlesen.\n2. **Alle Tags sauber geschlossen?** Kein vergessenes `</p>` oder `</div>`.\n3. **Bilder beschrieben?** Jedes `<img>` besitzt ein sinnvolles `alt`-Attribut.\n4. **Interaktive Elemente & Labels?** Echte `<button>`- und `<a>`-Tags plus verknüpfte `<label for=\"...\">`.",
+      "codeExample": {
+        "language": "html",
+        "code": "<!-- Checkliste erfüllt: lang, Überschrift, alt-Text, verknüpftes Label -->\n<html lang=\"de\">\n  <body>\n    <main>\n      <h1>Kontakt</h1>\n      <label for=\"name\">Dein Name</label>\n      <input id=\"name\" type=\"text\" />\n    </main>\n  </body>\n</html>",
+        "caption": "Gutes HTML ist gleichzeitig robust und für alle Menschen zugänglich."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-18-t1",
+      "type": "predict-output",
+      "title": "Auswirkung eines fehlenden End-Tags",
+      "prompt": "Was passiert im Browser, wenn nach `<strong>Achtung:` das schließende `</strong>` vergessen wird?",
+      "conceptTag": "html:debugging",
+      "hints": [
+        "Solange ein Tag nicht geschlossen wurde, bleibt es für die nächsten Wörter aktiv.",
+        "Schau auf den Text nach `Achtung:`."
+      ],
+      "explanation": "Ohne `</strong>` bleibt die Fettschrift auch für den restlichen Text aktiv, bis der Absatz oder Container endet.",
+      "xpReward": 10,
+      "language": "html",
+      "code": "<p><strong>Achtung: Bitte zuerst das Handbuch lesen.</p>",
+      "options": [
+        "Der gesamte Absatz „Achtung: Bitte zuerst das Handbuch lesen.“ wird fett dargestellt.",
+        "Nur „Achtung:“ wird fett dargestellt.",
+        "Der Browser zeigt den Text überhaupt nicht an.",
+        "Nur das letzte Wort wird fett dargestellt."
+      ],
+      "expectedOutput": "Der gesamte Absatz „Achtung: Bitte zuerst das Handbuch lesen.“ wird fett dargestellt."
+    },
+    {
+      "id": "html-18-t2",
+      "type": "multiple-choice",
+      "title": "Barrierefreiheits-Check",
+      "prompt": "Welche Änderung verbessert die **Barrierefreiheit** einer Webseite für Screenreader und Tastaturnutzerinnen am stärksten?",
+      "conceptTag": "html:accessibility",
+      "hints": [
+        "Denke an Bilder, Formulare und Bedienelemente.",
+        "Schau, welche Option *nicht* nur optisch arbeitet, sondern echte Semantik liefert."
+      ],
+      "explanation": "Ein `<button>` statt eines anklickbaren `<div>` plus beschreibende `alt`-Texte und verknüpfte `<label>`-Elemente machen Seiten per Tastatur und Screenreader vollständig bedienbar.",
+      "xpReward": 10,
+      "options": [
+        {
+          "id": "opt-a",
+          "label": "Alle Abstände im HTML mit zehn leeren <p></p>-Absätzen vergrößern",
+          "feedback": "Leere `<p>`-Elemente verwirren Screenreader („leer, leer, leer“) und sollten durch CSS-Abstände ersetzt werden."
+        },
+        {
+          "id": "opt-b",
+          "label": "Überschriften als <p> schreiben und nur groß einfärben",
+          "feedback": "Screenreader orientieren sich an echten `<h1>`–`<h6>`-Tags, nicht an der Schriftgröße."
+        },
+        {
+          "id": "opt-c",
+          "label": "Echte <button>-Elemente statt <div class=\"btn\"> verwenden, alt-Texte ergänzen und <label for=\"...\"> verknüpfen",
+          "feedback": "Absolut richtig! Diese drei Maßnahmen bilden das Herzstück von barrierefreiem HTML."
+        },
+        {
+          "id": "opt-d",
+          "label": "Alle HTML-Kommentare löschen, damit die Seite schneller vorliest",
+          "feedback": "Kommentare (`<!-- ... -->`) werden von Screenreadern ohnehin ignoriert und schaden der Barrierefreiheit nicht."
+        }
+      ],
+      "correctOptionIds": [
+        "opt-c"
+      ],
+      "allowMultiple": false
+    },
+    {
+      "id": "html-18-t3",
+      "type": "debug",
+      "title": "Drei HTML-Fehler auf einmal beheben",
+      "prompt": "In `index.html` stecken drei kleine Probleme:\n1. Das `<img ...>` hat ein leeres `alt=\"\"` – ergänze `alt=\"Profil-Symbol\"`.\n2. Die Liste unten nutzt `<p>` statt `<li>` innerhalb von `<ul>`.\n3. Das `<label>` für die Suche verweist noch auf `for=\"suche-alt\"` statt `for=\"suche\"`.\nBehebe alle drei Punkte!",
+      "conceptTag": "html:accessibility",
+      "bugDescription": "Leeres `alt`-Attribut, `<p>` statt `<li>` in einer `<ul>`-Liste und falsche `for`-Verknüpfung beim `<label>`.",
+      "hints": [
+        "Setze `alt=\"Profil-Symbol\"` beim `<img>`-Element.",
+        "Ersetze in der `<ul>`-Liste `<p>` und `</p>` durch `<li>` und `</li>`, und passe `<label for=\"suche\">` an."
+      ],
+      "explanation": "Großartig! Du hast alle drei Fehler gefunden – damit bist du bestens vorbereitet für das Abschlussprojekt in dieser Einheit.",
+      "xpReward": 15,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<main>\n  <h1>Hilfe-Center</h1>\n  <img\n    src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI4IiBmaWxsPSIjMGE4NGZmIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0NiIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMjYgMTA0YzQtMjAgMTgtMzAgMzQtMzBzMzAgMTAgMzQgMzAiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=\"\n    alt=\"\"\n    width=\"72\"\n  />\n  <form>\n    <label for=\"suche-alt\">Suchbegriff</label>\n    <input id=\"suche\" type=\"text\" />\n  </form>\n  <ul>\n    <p>Erste Schritte</p>\n    <p>Häufige Fragen</p>\n  </ul>\n</main>\n",
+        "styles.css": "main { max-width: 480px; }\nimg { border-radius: 12px; margin-bottom: 12px; }\nform { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }\ninput { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }\n"
+      },
+      "solutionFiles": {
+        "index.html": "<main>\n  <h1>Hilfe-Center</h1>\n  <img\n    src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI4IiBmaWxsPSIjMGE4NGZmIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI0NiIgcj0iMjAiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMjYgMTA0YzQtMjAgMTgtMzAgMzQtMzBzMzAgMTAgMzQgMzAiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=\"\n    alt=\"Profil-Symbol\"\n    width=\"72\"\n  />\n  <form>\n    <label for=\"suche\">Suchbegriff</label>\n    <input id=\"suche\" type=\"text\" />\n  </form>\n  <ul>\n    <li>Erste Schritte</li>\n    <li>Häufige Fragen</li>\n  </ul>\n</main>\n",
+        "styles.css": "main { max-width: 480px; }\nimg { border-radius: 12px; margin-bottom: 12px; }\nform { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }\ninput { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-attribute",
+          "selector": "img",
+          "attribute": "alt",
+          "expected": "Profil-Symbol",
+          "description": "Das <img> hat alt=\"Profil-Symbol\"",
+          "failureHint": "Ergänze `alt=\"Profil-Symbol\"` am `<img>`-Tag."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-exists",
+          "selector": "form label[for='suche']",
+          "minCount": 1,
+          "description": "Das <label> ist über for=\"suche\" verknüpft",
+          "failureHint": "Ändere `for=\"suche-alt\"` auf `for=\"suche\"`."
+        },
+        {
+          "id": "a3",
+          "kind": "dom-exists",
+          "selector": "ul > li",
+          "minCount": 2,
+          "description": "Die <ul>-Liste enthält mindestens 2 <li>-Einträge",
+          "failureHint": "Ersetze `<p>...</p>` innerhalb von `<ul>` durch `<li>...</li>`."
+        }
+      ]
+    }
+  ],
+  "summary": "Sauberes, barrierefreies HTML prüft immer: geschlossene Tags, korrekte Verschachtelung, `alt`-Texte, echte `<button>`/`<a>`-Tags und verknüpfte `<label>`."
+}

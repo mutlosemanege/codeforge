@@ -1,0 +1,136 @@
+{
+  "id": "ts-08-union-null",
+  "unitId": "ts-u2",
+  "courseId": "typescript",
+  "order": 4,
+  "title": "Union-Typen & null sicher prüfen",
+  "subtitle": "Mit string | null arbeiten, ohne abzustürzen",
+  "estimatedMinutes": 5,
+  "conceptTags": ["ts:union-null"],
+  "xpReward": 35,
+  "sections": [
+    {
+      "id": "ts-08-sec-1",
+      "heading": "Manchmal ist ein Wert noch nicht da: null",
+      "bodyMarkdown": "Stell dir ein Suchfeld oder ein HTML-Element vor, das vielleicht existiert – oder eben nicht. Dafür besitzt TypeScript **Union-Typen** mit dem senkrechten Strich `|` (gesprochen: *oder*).\n\n`string | null` bedeutet: *Hier steckt entweder ein Text drin oder absichtlich nichts (`null`).*",
+      "codeExample": {
+        "language": "typescript",
+        "code": "const spitzname: string | null = null;\n\nif (spitzname !== null) {\n  console.log(spitzname.toUpperCase());\n} else {\n  console.log(\"Kein Spitzname\");\n}",
+        "caption": "Erst innerhalb von `if (spitzname !== null)` darfst du `.toUpperCase()` aufrufen."
+      }
+    },
+    {
+      "id": "ts-08-sec-2",
+      "heading": "TypeScript denkt im if-Block mit (Narrowing)",
+      "bodyMarkdown": "Sobald du `if (wert !== null)` prüfst, weiß TypeScript innerhalb der geschweiften Klammern ganz sicher: *Okay, hier kann `wert` nur noch ein `string` sein!* Dieses clevere Eingrenzen nennt man **Type Narrowing**. Du wirst es später beim Auslesen von HTML-Elementen ständig brauchen.",
+      "callout": {
+        "tone": "note",
+        "text": "Würdest du `.toUpperCase()` ohne Null-Check auf `string | null` aufrufen, warnt dich TypeScript sofort vor einem möglichen Absturz."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ts-08-task-1",
+      "type": "multiple-choice",
+      "title": "Was bedeutet string | null?",
+      "prompt": "Eine Variable ist mit `let suche: string | null = null;` typisiert. Was erlaubt TypeScript für `suche`?",
+      "conceptTag": "ts:union-null",
+      "options": [
+        {
+          "id": "opt-union",
+          "label": "Entweder einen Text (`string`) oder den leeren Zustand `null`",
+          "feedback": "Richtig! Der senkrechte Strich `|` verbindet zwei mögliche Typen zu einem Union-Typ."
+        },
+        {
+          "id": "opt-never",
+          "label": "Die Variable bleibt für immer `null` und darf keinen Text annehmen",
+          "feedback": "Sie wurde mit `let` angelegt und erlaubt sowohl `null` als auch jeden `string`."
+        },
+        {
+          "id": "opt-num",
+          "label": "Beliebige Zahlen, Texte und Booleans gleichzeitig",
+          "feedback": "Nein, nur die beiden genannten Typen (`string` oder `null`) sind erlaubt – keine Zahlen oder Booleans."
+        }
+      ],
+      "correctOptionIds": ["opt-union"],
+      "allowMultiple": false,
+      "hints": [
+        "Lies das `|` einfach als das Wort „oder“."
+      ],
+      "explanation": "Union-Typen wie `string | null` machen fehlende Werte im Code explizit und sicher."
+    },
+    {
+      "id": "ts-08-task-2",
+      "type": "parsons",
+      "title": "Sichere Null-Prüfung aufbauen",
+      "prompt": "Setze die Bausteine so zusammen, dass `benutzer` sicher auf `null` geprüft und großgeschrieben ausgegeben wird. Ein Baustein hat eine ungültige Typ-Syntax.",
+      "conceptTag": "ts:union-null",
+      "language": "typescript",
+      "checkIndentation": false,
+      "blocks": [
+        { "id": "b1", "code": "const benutzer: string | null = \"Alex\";", "indentLevel": 0 },
+        { "id": "b2", "code": "if (benutzer !== null) {", "indentLevel": 0 },
+        { "id": "b3", "code": "  console.log(benutzer.toUpperCase());", "indentLevel": 1 },
+        { "id": "b4", "code": "} else {", "indentLevel": 0 },
+        { "id": "b5", "code": "  console.log(\"Gast\");", "indentLevel": 1 },
+        { "id": "b6", "code": "}", "indentLevel": 0 },
+        { "id": "b-dist", "code": "const benutzer: string & null = \"Alex\";", "indentLevel": 0, "isDistractor": true }
+      ],
+      "solutionOrder": ["b1", "b2", "b3", "b4", "b5", "b6"],
+      "hints": [
+        "Für Union-Typen brauchst du `|`, nicht `&`.",
+        "Erst nach `if (benutzer !== null)` darf `.toUpperCase()` aufgerufen werden."
+      ],
+      "explanation": "Durch `if (benutzer !== null)` schützt du `.toUpperCase()` sauber vor `null`."
+    },
+    {
+      "id": "ts-08-task-3",
+      "type": "code-write",
+      "title": "Notiz nur bei vorhandenem Text ausgeben",
+      "prompt": "Lege `const notiz: string | null = \"Einkaufen\";` an. Prüfe mit `if (notiz !== null)`, gib dann `notiz.toUpperCase()` in der Konsole aus, und gib im `else`-Zweig `\"Leer\"` aus.",
+      "conceptTag": "ts:union-null",
+      "language": "typescript",
+      "starterFiles": {
+        "main.ts": "const notiz: string | null = \"Einkaufen\";\n// Prüfe auf null und gib notiz.toUpperCase() bzw. \"Leer\" aus\n"
+      },
+      "solutionFiles": {
+        "main.ts": "const notiz: string | null = \"Einkaufen\";\n\nif (notiz !== null) {\n  console.log(notiz.toUpperCase());\n} else {\n  console.log(\"Leer\");\n}\n"
+      },
+      "editableFiles": ["main.ts"],
+      "previewMode": "console",
+      "assertions": [
+        {
+          "id": "a-ts08-check",
+          "description": "Prüft explizit auf !== null",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "if\\s*\\(\\s*notiz\\s*!==\\s*null\\s*\\)",
+          "failureHint": "Schreibe `if (notiz !== null) { ... }`."
+        },
+        {
+          "id": "a-ts08-else",
+          "description": "Behandelt den else-Fall mit \"Leer\"",
+          "kind": "code-matches",
+          "file": "main.ts",
+          "pattern": "else\\s*\\{[^}]*Leer",
+          "failureHint": "Ergänze `else { console.log(\"Leer\"); }`."
+        },
+        {
+          "id": "a-ts08-out",
+          "description": "Gibt \"EINKAUFEN\" in der Konsole aus",
+          "kind": "stdout-equals",
+          "expected": "EINKAUFEN",
+          "trim": true,
+          "failureHint": "Rufe im `if`-Zweig `console.log(notiz.toUpperCase());` auf."
+        }
+      ],
+      "hints": [
+        "Mit `if (notiz !== null)` grenzt TypeScript den Typ automatisch auf `string` ein.",
+        "Im `if`-Block rufst du `console.log(notiz.toUpperCase());` auf."
+      ],
+      "explanation": "Perfekt! Dieses Muster aus Union-Typ + Null-Prüfung brauchst du bald direkt beim DOM."
+    }
+  ],
+  "summary": "Mit `string | null` erlaubst du fehlende Werte; eine Prüfung mit `if (wert !== null)` macht den Zugriff auf String-Methoden sicher."
+}

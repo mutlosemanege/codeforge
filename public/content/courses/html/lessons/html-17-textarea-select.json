@@ -1,0 +1,143 @@
+{
+  "id": "html-17",
+  "unitId": "html-u4",
+  "courseId": "html",
+  "order": 4,
+  "title": "Mehrzeilige Texte und Auswahlmenüs: textarea und select",
+  "subtitle": "Längere Nachrichten schreiben und feste Optionen auswählen",
+  "estimatedMinutes": 4,
+  "conceptTags": [
+    "html:textarea-select"
+  ],
+  "xpReward": 25,
+  "sections": [
+    {
+      "id": "html-17-s1",
+      "heading": "Mehr Platz mit <textarea> und <select>",
+      "bodyMarkdown": "Für kurze Zeilen reicht `<input>`, aber für Feedback oder feste Wahlmöglichkeiten hat HTML zwei weitere Formularelemente:\n\n- `<textarea id=\"nachricht\" rows=\"4\"></textarea>`: ein **mehrzeiliges** Textfeld (Achtung: anders als `<input>` braucht `<textarea>` immer ein schließendes Tag!).\n- `<select id=\"thema\">` mit `<option value=\"...\">`: ein **Auswahlmenü** (Dropdown), bei dem jede Antwort in einem `<option>`-Tag steht.",
+      "codeExample": {
+        "language": "html",
+        "code": "<label for=\"thema\">Thema</label>\n<select id=\"thema\">\n  <option value=\"frage\">Allgemeine Frage</option>\n  <option value=\"feedback\">Feedback zum Kurs</option>\n</select>\n\n<label for=\"nachricht\">Deine Nachricht</label>\n<textarea id=\"nachricht\" rows=\"3\"></textarea>",
+        "caption": "Beide Elemente werden genau wie <input> über for und id mit ihrem <label> verknüpft."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "html-17-t1",
+      "type": "parsons",
+      "title": "Dropdown-Auswahl richtig aufbauen",
+      "prompt": "Ordne die Bausteine zu einem gültigen `<select>`-Auswahlmenü samt Beschriftung. Ein Baustein nutzt ein falsches Tag für Auswahlpunkte.",
+      "conceptTag": "html:textarea-select",
+      "hints": [
+        "Zuerst kommt das `<label for=\"kurs\">`, dann `<select id=\"kurs\">`.",
+        "Die Punkte in `<select>` heißen `<option>`, nicht `<li>`."
+      ],
+      "explanation": "Super! Ein `<select>` enthält immer `<option>`-Elemente und wird über `for` und `id` mit dem `<label>` verbunden.",
+      "xpReward": 10,
+      "language": "html",
+      "checkIndentation": false,
+      "blocks": [
+        {
+          "id": "b1",
+          "code": "<select id=\"kurs\">",
+          "indentLevel": 0
+        },
+        {
+          "id": "b2",
+          "code": "  <li>HTML</li>",
+          "indentLevel": 1,
+          "isDistractor": true
+        },
+        {
+          "id": "b3",
+          "code": "<label for=\"kurs\">Lieblingskurs</label>",
+          "indentLevel": 0
+        },
+        {
+          "id": "b4",
+          "code": "  <option value=\"html\">HTML</option>",
+          "indentLevel": 1
+        },
+        {
+          "id": "b5",
+          "code": "  <option value=\"css\">CSS</option>",
+          "indentLevel": 1
+        },
+        {
+          "id": "b6",
+          "code": "</select>",
+          "indentLevel": 0
+        }
+      ],
+      "solutionOrder": [
+        "b3",
+        "b1",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    {
+      "id": "html-17-t2",
+      "type": "code-extend",
+      "title": "Kontaktformular um Nachricht und Thema erweitern",
+      "prompt": "Erweitere das Formular in `index.html` vor dem `<button>`: Füge ein `<label for=\"anliegen\">Anliegen</label>` mit `<select id=\"anliegen\">` (mindestens 2 `<option>`-Einträge) sowie `<label for=\"nachricht\">Nachricht</label>` mit `<textarea id=\"nachricht\" rows=\"3\"></textarea>` hinzu.",
+      "conceptTag": "html:textarea-select",
+      "hints": [
+        "Schreibe `<select id=\"anliegen\"><option value=\"frage\">Frage</option><option value=\"lob\">Lob</option></select>`.",
+        "Vergiss nicht das schließende `</textarea>` bei `<textarea id=\"nachricht\" rows=\"3\"></textarea>`."
+      ],
+      "explanation": "Sehr sauber! Dein Kontaktformular bietet jetzt strukturierte Auswahloptionen und Platz für ausführliche Nachrichten.",
+      "xpReward": 15,
+      "language": "html",
+      "starterFiles": {
+        "index.html": "<form>\n  <label for=\"email\">E-Mail</label>\n  <input id=\"email\" type=\"email\" required />\n  <!-- Ergänze hier <select> für „anliegen“ und <textarea> für „nachricht“ -->\n  <button type=\"submit\">Senden</button>\n</form>\n",
+        "styles.css": "form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 320px;\n}\ninput, select, textarea, button {\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  font: inherit;\n}\nbutton {\n  border: none;\n  background-color: #0a84ff;\n  color: #ffffff;\n  cursor: pointer;\n}\n"
+      },
+      "solutionFiles": {
+        "index.html": "<form>\n  <label for=\"email\">E-Mail</label>\n  <input id=\"email\" type=\"email\" required />\n  <label for=\"anliegen\">Anliegen</label>\n  <select id=\"anliegen\">\n    <option value=\"frage\">Frage</option>\n    <option value=\"feedback\">Feedback</option>\n  </select>\n  <label for=\"nachricht\">Nachricht</label>\n  <textarea id=\"nachricht\" rows=\"3\"></textarea>\n  <button type=\"submit\">Senden</button>\n</form>\n",
+        "styles.css": "form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-width: 320px;\n}\ninput, select, textarea, button {\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px solid #cbd5e1;\n  font: inherit;\n}\nbutton {\n  border: none;\n  background-color: #0a84ff;\n  color: #ffffff;\n  cursor: pointer;\n}\n"
+      },
+      "editableFiles": [
+        "index.html"
+      ],
+      "previewMode": "web",
+      "assertions": [
+        {
+          "id": "a1",
+          "kind": "dom-exists",
+          "selector": "form label[for='anliegen']",
+          "minCount": 1,
+          "description": "<label for=\"anliegen\"> ist vorhanden",
+          "failureHint": "Ergänze `<label for=\"anliegen\">Anliegen</label>`."
+        },
+        {
+          "id": "a2",
+          "kind": "dom-exists",
+          "selector": "form select#anliegen > option",
+          "minCount": 2,
+          "description": "<select id=\"anliegen\"> hat mindestens 2 <option>-Einträge",
+          "failureHint": "Lege in `<select id=\"anliegen\">` mindestens zwei `<option>`-Elemente an."
+        },
+        {
+          "id": "a3",
+          "kind": "dom-exists",
+          "selector": "form label[for='nachricht']",
+          "minCount": 1,
+          "description": "<label for=\"nachricht\"> ist vorhanden",
+          "failureHint": "Ergänze `<label for=\"nachricht\">Nachricht</label>`."
+        },
+        {
+          "id": "a4",
+          "kind": "dom-exists",
+          "selector": "form textarea#nachricht",
+          "minCount": 1,
+          "description": "<textarea id=\"nachricht\"> ist vorhanden",
+          "failureHint": "Füge `<textarea id=\"nachricht\" rows=\"3\"></textarea>` hinzu."
+        }
+      ]
+    }
+  ],
+  "summary": "`<textarea>...</textarea>` ermöglicht mehrzeiligen Text, `<select>` mit `<option>` bietet feste Auswahlpunkte – beide bekommen ein verknüpftes `<label>`."
+}
